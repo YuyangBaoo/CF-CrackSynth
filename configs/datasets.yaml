@@ -1,0 +1,216 @@
+﻿datasets:
+  - name: cfd
+    enabled: false
+    phase: phase1_minimal
+    task: binary_crack_segmentation
+    role: source_or_target_real
+    homepage: "https://github.com/cuilimeng/CrackForest-dataset"
+    license: "Research use; verify upstream license before redistribution."
+    citation: "CrackForest / CFD. Add BibTeX before submission."
+    raw_dir: database/raw/cfd
+    urls:
+      - url: "https://github.com/cuilimeng/CrackForest-dataset/archive/refs/heads/master.zip"
+        filename: cfd_github_master.zip
+        sha256: ""
+    extract: true
+    raw_layout:
+      type: paired_dirs
+      image_dirs: ["CrackForest-dataset-master/image", "image", "images"]
+      label_dirs: ["CrackForest-dataset-master/groundTruth", "groundTruth", "masks", "labels"]
+      label_extensions: [".mat"]
+      mat_key: groundTruth.Segmentation
+      split_dirs: false
+      split_ratios: {train: 0.7, val: 0.1, test: 0.2}
+      image_size: 512
+      mask_threshold: 0
+      foreground_values: [2]
+      invert_mask: false
+    canonical:
+      image_dir: database/canonical/images/cfd
+      label_dir: database/canonical/labels/cfd
+      control_dir: database/canonical/controls/cfd
+      manifest: database/canonical/manifests/cfd.jsonl
+      label_map: configs/label_maps/crack_binary.yaml
+    splits:
+      train: database/splits/cfd_train.txt
+      val: database/splits/cfd_val.txt
+      test: database/splits/cfd_test.txt
+
+  - name: s2ds_crack
+    enabled: false
+    phase: phase1_minimal
+    task: binary_crack_segmentation
+    role: target_real_unlabeled_or_eval
+    homepage: "https://github.com/ben-z-original/s2ds"
+    license: "Academic use; do not redistribute raw data."
+    citation: "S2DS. Add BibTeX before submission."
+    raw_dir: database/raw/s2ds_crack
+    manual_download: true
+    manual_note: "Download S2DS from the upstream Google Drive link, then place extracted images and labels under database/raw/s2ds_crack."
+    urls:
+      - url: "https://drive.google.com/file/d/1PQ50QKfy2vnDOHSmw5bpBFi33hZsSXuM/view?usp=sharing"
+        filename: S2DS.zip
+        downloader: gdown
+        sha256: ""
+    extract: true
+    raw_layout:
+      type: s2ds_flat_split
+      split_names: {train: train, val: val, test: test}
+      image_suffix: ".png"
+      label_suffix: "_lab.png"
+      image_size: 512
+      mask_threshold: 0
+      foreground_values: [[255, 255, 255]]
+      invert_mask: false
+      notes: "S2DS is multi-class. Run cf_cracksynth.scripts.inspect_labels first and set foreground_values or a dataset-specific converter if crack is not encoded as nonzero."
+    canonical:
+      image_dir: database/canonical/images/s2ds_crack
+      label_dir: database/canonical/labels/s2ds_crack
+      control_dir: database/canonical/controls/s2ds_crack
+      manifest: database/canonical/manifests/s2ds_crack.jsonl
+      label_map: configs/label_maps/crack_binary.yaml
+    splits:
+      train: database/splits/s2ds_crack_train.txt
+      val: database/splits/s2ds_crack_val.txt
+      test: database/splits/s2ds_crack_test.txt
+
+  - name: csf50k
+    enabled: false
+    phase: phase1_minimal
+    task: synthetic_binary_crack_segmentation
+    role: strong_synthetic_baseline
+    homepage: "https://github.com/BabakAsadi94/CrackSegFlow"
+    license: "Academic / non-commercial research use; do not redistribute raw data."
+    citation: "CrackSegFlow / CSF-50K. Add BibTeX before submission."
+    raw_dir: database/raw/csf50k
+    manual_download: true
+    manual_note: "Download CSF-50K from the CrackSegFlow Google Drive link and extract under database/raw/csf50k."
+    urls:
+      - url: "https://drive.google.com/file/d/1jewAXi5qwV1Ju7Hxe9GJ-Tn49hFAE0PL/view?usp=sharing"
+        filename: CSF-50K.zip
+        downloader: gdown
+        sha256: ""
+    extract: true
+    raw_layout:
+      type: split_dirs
+      split_names: {train: CSF-50K/training, val: CSF-50K/validation, test: CSF-50K/testing}
+      image_dirs: ["images", "image"]
+      label_dirs: ["masks", "labels", "mask"]
+      image_size: 256
+      max_samples_per_split: {train: 4000, val: 500, test: 500}
+      mask_threshold: 0
+      foreground_values: []
+      invert_mask: false
+    canonical:
+      image_dir: database/canonical/images/csf50k
+      label_dir: database/canonical/labels/csf50k
+      control_dir: database/canonical/controls/csf50k
+      manifest: database/canonical/manifests/csf50k.jsonl
+      label_map: configs/label_maps/crack_binary.yaml
+    splits:
+      train: database/splits/csf50k_train.txt
+      val: database/splits/csf50k_val.txt
+      test: database/splits/csf50k_test.txt
+
+  - name: cracktree260
+    enabled: false
+    phase: phase2_full_matrix
+    task: binary_crack_segmentation
+    role: real_benchmark
+    homepage: "https://github.com/qinnzou/DeepCrack"
+    license: "Verify upstream license and citation before use."
+    citation: "CrackTree260. Add BibTeX before submission."
+    raw_dir: database/raw/cracktree260
+    manual_download: true
+    manual_note: "Download from DeepCrack README links, then arrange images and masks under database/raw/cracktree260/images and database/raw/cracktree260/masks."
+    urls: []
+    extract: false
+    raw_layout:
+      type: paired_dirs
+      image_dirs: ["images", "image"]
+      label_dirs: ["masks", "labels", "groundTruth", "gt"]
+      split_dirs: false
+      split_ratios: {train: 0.7, val: 0.1, test: 0.2}
+      image_size: 512
+      mask_threshold: 0
+      foreground_values: []
+      invert_mask: false
+    canonical:
+      image_dir: database/canonical/images/cracktree260
+      label_dir: database/canonical/labels/cracktree260
+      control_dir: database/canonical/controls/cracktree260
+      manifest: database/canonical/manifests/cracktree260.jsonl
+      label_map: configs/label_maps/crack_binary.yaml
+    splits:
+      train: database/splits/cracktree260_train.txt
+      val: database/splits/cracktree260_val.txt
+      test: database/splits/cracktree260_test.txt
+
+  - name: crackls315
+    enabled: false
+    phase: phase2_full_matrix
+    task: binary_crack_segmentation
+    role: real_benchmark
+    homepage: "https://github.com/qinnzou/DeepCrack"
+    license: "Verify upstream license and citation before use."
+    citation: "CrackLS315. Add BibTeX before submission."
+    raw_dir: database/raw/crackls315
+    manual_download: true
+    manual_note: "Download from DeepCrack README links, then arrange images and masks under database/raw/crackls315/images and database/raw/crackls315/masks."
+    urls: []
+    extract: false
+    raw_layout:
+      type: paired_dirs
+      image_dirs: ["images", "image"]
+      label_dirs: ["masks", "labels", "groundTruth", "gt"]
+      split_dirs: false
+      split_ratios: {train: 0.7, val: 0.1, test: 0.2}
+      image_size: 512
+      mask_threshold: 0
+      foreground_values: []
+      invert_mask: false
+    canonical:
+      image_dir: database/canonical/images/crackls315
+      label_dir: database/canonical/labels/crackls315
+      control_dir: database/canonical/controls/crackls315
+      manifest: database/canonical/manifests/crackls315.jsonl
+      label_map: configs/label_maps/crack_binary.yaml
+    splits:
+      train: database/splits/crackls315_train.txt
+      val: database/splits/crackls315_val.txt
+      test: database/splits/crackls315_test.txt
+
+  - name: crack500
+    enabled: false
+    phase: phase2_full_matrix
+    task: binary_crack_segmentation
+    role: real_benchmark
+    homepage: "https://github.com/HqiTao/CT-crackseg"
+    license: "Verify upstream license and citation before use."
+    citation: "CRACK500. Add BibTeX before submission."
+    raw_dir: database/raw/crack500
+    manual_download: true
+    manual_note: "Download using CT-crackseg README instructions, then place train/val/test image and mask folders under database/raw/crack500."
+    urls: []
+    extract: false
+    raw_layout:
+      type: crack500_crop_dirs
+      root_candidates: ["CRACK500", "_uploaded/crack500_kaggle_api/CRACK500"]
+      split_names: {train: traincrop/traincrop, val: valcrop/valcrop, test: testcrop/testcrop}
+      image_suffix: ".jpg"
+      label_suffix: ".png"
+      image_size: 512
+      mask_threshold: 0
+      foreground_values: []
+      invert_mask: false
+    canonical:
+      image_dir: database/canonical/images/crack500
+      label_dir: database/canonical/labels/crack500
+      control_dir: database/canonical/controls/crack500
+      manifest: database/canonical/manifests/crack500.jsonl
+      label_map: configs/label_maps/crack_binary.yaml
+    splits:
+      train: database/splits/crack500_train.txt
+      val: database/splits/crack500_val.txt
+      test: database/splits/crack500_test.txt
+

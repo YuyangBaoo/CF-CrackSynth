@@ -1,0 +1,9 @@
+name: crack_binary
+classes:
+  background:
+    id: 0
+    aliases: ["background", "negative", "non-crack"]
+  crack:
+    id: 1
+    aliases: ["crack", "foreground", "defect"]
+

@@ -1,0 +1,19 @@
+project:
+  name: cf_cracksynth_demo
+  seed: 0
+
+data:
+  source_manifest: demo_data/manifest.csv
+  target_manifest: demo_data/manifest.csv
+  cf_manifest: demo_data/manifest.csv
+
+training:
+  image_size: 96
+  epochs: 1
+  batch_size: 2
+  learning_rate: 0.001
+  num_workers: 0
+  device: cpu
+
+output:
+  run_dir: runs/demo

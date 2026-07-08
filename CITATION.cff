@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "CF-CrackSynth: Counterfactual Crack Synthesis with Hard-Negative Target Backgrounds"
+message: "If you use this code, please cite the associated manuscript."
+type: software
+authors:
+  - family-names: Bao
+    given-names: Yuyang
+year: 2026
+repository-code: "https://github.com/YuyangBaoo/TRACE-SAM"
+license: MIT

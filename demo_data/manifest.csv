@@ -1,0 +1,11 @@
+sample_id,dataset,split,image,label,width,height
+toy_crack/train/000,toy_crack,train,demo_data/toy_crack/train/image/train_000.png,demo_data/toy_crack/train/label/train_000.png,96,96
+toy_crack/train/001,toy_crack,train,demo_data/toy_crack/train/image/train_001.png,demo_data/toy_crack/train/label/train_001.png,96,96
+toy_crack/train/002,toy_crack,train,demo_data/toy_crack/train/image/train_002.png,demo_data/toy_crack/train/label/train_002.png,96,96
+toy_crack/train/003,toy_crack,train,demo_data/toy_crack/train/image/train_003.png,demo_data/toy_crack/train/label/train_003.png,96,96
+toy_crack/train/004,toy_crack,train,demo_data/toy_crack/train/image/train_004.png,demo_data/toy_crack/train/label/train_004.png,96,96
+toy_crack/train/005,toy_crack,train,demo_data/toy_crack/train/image/train_005.png,demo_data/toy_crack/train/label/train_005.png,96,96
+toy_crack/val/000,toy_crack,val,demo_data/toy_crack/val/image/val_000.png,demo_data/toy_crack/val/label/val_000.png,96,96
+toy_crack/val/001,toy_crack,val,demo_data/toy_crack/val/image/val_001.png,demo_data/toy_crack/val/label/val_001.png,96,96
+toy_crack/test/000,toy_crack,test,demo_data/toy_crack/test/image/test_000.png,demo_data/toy_crack/test/label/test_000.png,96,96
+toy_crack/test/001,toy_crack,test,demo_data/toy_crack/test/image/test_001.png,demo_data/toy_crack/test/label/test_001.png,96,96

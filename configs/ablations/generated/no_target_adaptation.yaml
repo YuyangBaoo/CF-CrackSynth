@@ -1,0 +1,3 @@
+inherits: configs/paper_cf_cracksynth.yaml
+counterfactual:
+  use_target_unlabeled_backgrounds: false

@@ -1,0 +1,53 @@
+version: 1
+task: binary_crack_segmentation
+label_type: indexed_semantic_mask
+
+mask_encoding:
+  file_format: png
+  dtype: uint8
+  valid_values: [0, 1]
+  background_index: 0
+  crack_index: 1
+  ignore_index: null
+
+image_encoding:
+  file_format: png
+  color_mode: RGB
+
+control_encoding:
+  file_format: png
+  color_mode: RGB
+  default_stage1: replicated_binary_mask
+  planned_stage2: topology_condition_rgb
+  topology_channels:
+    red: distance_or_support
+    green: skeleton
+    blue: boundary_or_halo
+
+path_policy:
+  manifest_paths: project_relative
+  raw_data_mutable: false
+  absolute_paths_allowed: false
+
+classes:
+  - id: 0
+    name: background
+  - id: 1
+    name: crack
+
+metrics:
+  mandatory:
+    - mIoU
+    - Dice
+    - Precision
+    - Recall
+    - clDice
+    - Boundary-F1
+    - hard-negative-FP-rate
+  optional:
+    - AUPR
+    - HD95
+    - Betti-error
+    - FID
+    - KID
+
