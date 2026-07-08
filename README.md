@@ -28,11 +28,35 @@ samples, negative background samples, and outside-mask consistency so that it
 learns crack-specific visual evidence rather than texture shortcuts such as
 shadows, joints, stains, and rough background lines.
 
+## Method Overview
+
+<p align="center">
+  <a href="assets/fig01_hard_negative_supervision.png">
+    <img src="assets/fig01_hard_negative_supervision.png" alt="Hard-negative false-positive constrained supervision" width="100%">
+  </a>
+</p>
+
+**Hard-negative constrained motivation.** The method is designed to improve
+cross-domain Dice while keeping hard-background false positives under a
+deployment-oriented budget.
+
+<p align="center">
+  <a href="assets/fig02_counterfactual_learning_pipeline.png">
+    <img src="assets/fig02_counterfactual_learning_pipeline.png" alt="Counterfactual learning and hard-negative mining" width="100%">
+  </a>
+</p>
+
+**CF-CrackSynth framework.** The pipeline converts public crack datasets into a
+common manifest protocol, mines unlabeled target-domain hard-negative
+backgrounds, builds source crack mask banks, synthesizes counterfactual
+crack-free/crack-injected pairs, and trains a segmenter with counterfactual
+consistency.
+
 ## Release Contents
 
 ```text
 CF-CrackSynth/
-  assets/                         # figure placeholders and qualitative assets
+  assets/                         # manuscript figures and qualitative assets
   checkpoints/
     README.md
     manifest.json
@@ -69,8 +93,8 @@ CF-CrackSynth/
 ## Installation
 
 ```bash
-git clone https://github.com/YuyangBaoo/TRACE-SAM.git
-cd TRACE-SAM
+git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
+cd CF-CrackSynth
 
 python -m venv .venv
 source .venv/bin/activate
@@ -82,6 +106,9 @@ pip install -e .
 Windows PowerShell:
 
 ```powershell
+git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
+cd CF-CrackSynth
+
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -176,6 +203,70 @@ From the packaged verification summary:
 
 These CSVs are release evidence, not a replacement for rerunning the full
 protocol with the external datasets and exact training environment.
+
+### Result Figures
+
+<p align="center">
+  <a href="assets/fig06_baseline_comparison.png">
+    <img src="assets/fig06_baseline_comparison.png" alt="Baseline comparison" width="100%">
+  </a>
+</p>
+
+**Baseline comparison.** Summary of the public baselines and CF-CrackSynth
+under the unified evaluation protocol.
+
+<p align="center">
+  <a href="assets/fig07_source_target_gains.png">
+    <img src="assets/fig07_source_target_gains.png" alt="Source-target gains" width="100%">
+  </a>
+</p>
+
+**Source-target gains.** Cross-domain improvements across the five-dataset
+source-target matrix.
+
+<p align="center">
+  <a href="assets/fig08_target_summary.png">
+    <img src="assets/fig08_target_summary.png" alt="Target-domain summary" width="100%">
+  </a>
+</p>
+
+**Target-domain summary.** Target-wise performance profile over the formal
+benchmark datasets.
+
+<p align="center">
+  <a href="assets/fig09_statistical_summary.png">
+    <img src="assets/fig09_statistical_summary.png" alt="Statistical summary" width="100%">
+  </a>
+</p>
+
+**Statistical summary.** Aggregate evidence across seeds, datasets, and
+metrics.
+
+<p align="center">
+  <a href="assets/fig10_ablation_summary.png">
+    <img src="assets/fig10_ablation_summary.png" alt="Ablation summary" width="100%">
+  </a>
+</p>
+
+**Ablation summary.** Module-wise reductions for the formal ablation variants.
+
+<p align="center">
+  <a href="assets/fig11_hard_negative_examples.png">
+    <img src="assets/fig11_hard_negative_examples.png" alt="Hard-negative examples" width="100%">
+  </a>
+</p>
+
+**Hard-negative examples.** Typical target-domain confounders used to motivate
+hard-negative mining.
+
+<p align="center">
+  <a href="assets/fig12_counterfactual_mechanism.png">
+    <img src="assets/fig12_counterfactual_mechanism.png" alt="Counterfactual examples" width="100%">
+  </a>
+</p>
+
+**Counterfactual examples.** Crack-free/crack-injected pairs and masks used to
+explain the supervision signal.
 
 ## Checkpoints
 

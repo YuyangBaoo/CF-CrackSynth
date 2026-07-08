@@ -21,3 +21,13 @@ The verification summary reports:
 
 These summaries are evidence artifacts. Reproduce the paper tables by running
 the full protocol with the external datasets and exact configs.
+
+Related manuscript figures are stored in [`../../assets`](../../assets):
+
+- `fig06_baseline_comparison.png`
+- `fig07_source_target_gains.png`
+- `fig08_target_summary.png`
+- `fig09_statistical_summary.png`
+- `fig10_ablation_summary.png`
+- `fig11_hard_negative_examples.png`
+- `fig12_counterfactual_mechanism.png`
