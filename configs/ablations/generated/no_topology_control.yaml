@@ -1,3 +1,0 @@
-inherits: configs/paper_cf_cracksynth.yaml
-counterfactual:
-  topology_control: false

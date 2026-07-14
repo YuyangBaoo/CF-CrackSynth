@@ -1,0 +1,8 @@
+{
+  "file": "CF-Manuscript0714.docx",
+  "sha256": "80d38e15003dc449e847abd3d89adc18147529cc4b77fbdf336e0ac7230c104a",
+  "bytes": 14680901,
+  "last_modified_local": 1783995041.3233721,
+  "title": "CF-CrackGuard: False-Positive-Aware Adaptation with Unlabeled Target Backgrounds for Cross-Domain Crack Segmentation",
+  "role": "sole 0714 manuscript truth used to build this release candidate"
+}

@@ -21,9 +21,11 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$PRESET" == "dry" ]]; then
-  python tools/make_demo_dataset.py --out demo_data --image-size 96 --overwrite
-  python tools/run_full_pipeline.py --config configs/demo_cpu.yaml --device "$DEVICE" --dry-run
-else
-  python tools/run_full_pipeline.py --config configs/paper_cf_cracksynth.yaml --device "$DEVICE"
+if [[ "$PRESET" != "dry" ]]; then
+  echo "Only the synthetic dry-run preset is exposed by this public wrapper." >&2
+  echo "Use experiment_data/0714/code/frozen_experiment_scripts for V6 provenance." >&2
+  exit 2
 fi
+
+python tools/make_demo_dataset.py --out demo_data --image-size 96 --overwrite
+python tools/run_full_pipeline.py --config configs/demo_cpu.yaml --device "$DEVICE" --dry-run

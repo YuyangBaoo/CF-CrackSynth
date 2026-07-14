@@ -22,7 +22,7 @@ from cf_cracksynth.utils.paths import resolve_project_path  # noqa: E402
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Baseline/comparison runner placeholder.")
+    parser = argparse.ArgumentParser(description="Inspect a third-party baseline adapter config.")
     parser.add_argument("--method", required=True, help="Comparison method name.")
     parser.add_argument("--config", default="configs/local.yaml", help="Path relative to comparisons.")
     return parser.parse_args()
@@ -58,7 +58,8 @@ def main() -> None:
         print(f"Synthetic manifest: {synthetic_manifest}")
     print(f"Run dir: {run_dir}")
     print(f"Output dir: {output_dir}")
-    print("Wrap the selected baseline under third_party/.")
+    print("This command validates adapter paths; it does not execute a paper baseline.")
+    print("Obtain the selected baseline from its official repository before integration.")
 
 
 if __name__ == "__main__":

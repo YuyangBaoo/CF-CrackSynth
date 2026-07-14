@@ -1,0 +1,7 @@
+method_label,fp_budget,within_sampled_curve,component_recall_interp
+CF-CrackGuard,5.0,True,0.8204221605301792
+CF-CrackGuard,6.0,True,0.8307023796699738
+CSF-50K,5.0,True,0.7284688125755546
+CSF-50K,6.0,True,0.8242901740074922
+Self-training,5.0,False,
+Self-training,6.0,True,0.6992552354738332

@@ -1,10 +1,27 @@
 cff-version: 1.2.0
-title: "CF-CrackSynth: Counterfactual Crack Synthesis with Hard-Negative Target Backgrounds"
-message: "If you use this code, please cite the associated manuscript."
+message: "If you use this software or the 0714 evidence snapshot, please cite the associated manuscript."
+title: "CF-CrackGuard: False-Positive-Aware Adaptation with Unlabeled Target Backgrounds for Cross-Domain Crack Segmentation"
 type: software
+version: 0.2.0-rc1
 authors:
+  - family-names: Li
+    given-names: Baoxian
   - family-names: Bao
     given-names: Yuyang
-year: 2026
-repository-code: "https://github.com/YuyangBaoo/TRACE-SAM"
+  - family-names: Chen
+    given-names: Si
+  - family-names: Bao
+    given-names: Longsheng
+  - family-names: Zhao
+    given-names: Jiakang
+  - family-names: Yu
+    given-names: Ling
+  - family-names: Jing
+    given-names: Yang
+repository-code: "https://github.com/YuyangBaoo/CF-CrackSynth"
 license: MIT
+keywords:
+  - crack segmentation
+  - domain adaptation
+  - hard-negative mining
+  - false-positive control

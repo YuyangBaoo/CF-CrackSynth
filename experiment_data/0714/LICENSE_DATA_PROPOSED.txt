@@ -1,0 +1,12 @@
+
+Proposed data license for the final public release: Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+This proposed license applies only to author-owned numeric result tables,
+metadata, and original quantitative graphics. It does not grant rights over
+third-party datasets, source images, annotations, model assets, or trademarks.
+The corresponding author and institution should confirm this license before
+the release candidate is publicly deposited.

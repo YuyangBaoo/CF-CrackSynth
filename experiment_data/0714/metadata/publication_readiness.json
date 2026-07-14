@@ -1,0 +1,46 @@
+{
+  "status": "blocked_before_publication",
+  "quantitative_data_status": "passed",
+  "manuscript_sha256": "80d38e15003dc449e847abd3d89adc18147529cc4b77fbdf336e0ac7230c104a",
+  "blockers": [
+    {
+      "id": "B1_RDD_V6_MANUAL_AUDIT",
+      "status": "blocked",
+      "manuscript_claim": "600 unique candidates, 900 judgments, author-confirmed audit ledgers",
+      "evidence_status": "pending_author_review_for_new_v6_predictions",
+      "required_resolution": "Complete and publish a V6 human-review ledger, or remove/downgrade the manuscript audit claim."
+    },
+    {
+      "id": "B2_CRACKLS315_MASK_BANK_COUNT",
+      "status": "blocked",
+      "manuscript_value": 220,
+      "v6_usable_nonempty_masks": 215,
+      "required_resolution": "Write '220 training images / 215 usable non-empty masks' or change the mask-bank count to 215."
+    },
+    {
+      "id": "B3_FIG5_EMBEDDED_IMAGE",
+      "status": "blocked",
+      "manuscript_embedded_sha256": "f642d892bcbb7e37f81983d98812e08eafc6ba4ecb70789a574eb4f5d2d1cf88",
+      "correct_v6_sha256": "e307c1ccd4388860ff57add3aecae40543348cd3ce8bcfa1e6188c6d38132ca0",
+      "required_resolution": "Replace the current Word Fig. 5 with figures/final/fig5.png."
+    }
+  ],
+  "resolved_during_packaging": [
+    {
+      "id": "R1_PROCESSED_SPLIT_MANIFESTS",
+      "status": "passed",
+      "resolution": "Frozen benchmark split IDs and the 38,385-record RDD role manifest were exported from the 0714 server run; all image/path fields and third-party pixels were removed."
+    },
+    {
+      "id": "R2_RDD_OURS_SEED0_PER_IMAGE",
+      "status": "passed",
+      "resolution": "The five missing CF-CrackGuard seed-0 per-image CSVs were exported and combined with the retained seed-1/2 and h-neg-only results."
+    }
+  ],
+  "excluded_as_invalid_or_superseded": [
+    "09_0712 human-verified ledger for old predictions",
+    "supp_s3_main7_run_data.csv containing cf_crackguard_source_isolated_v4",
+    "old Fig. 12 field samples 000226, 000098, and 000239",
+    "V4/V5 Ours tables, old figures, TIFF duplicates, checkpoints, and third-party datasets"
+  ]
+}

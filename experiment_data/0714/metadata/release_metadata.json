@@ -1,0 +1,28 @@
+{
+  "title": "Experimental Results and Figure Source Data for CF-CrackGuard (0714)",
+  "version": "1.0.0-rc1",
+  "publication_status": "release_candidate",
+  "resource_type": "dataset",
+  "date": "2026-07-14",
+  "creators": [
+    "Baoxian Li",
+    "Yuyang Bao",
+    "Si Chen",
+    "Longsheng Bao",
+    "Jiakang Zhao",
+    "Ling Yu",
+    "Yang Jing"
+  ],
+  "corresponding_author": "Yuyang Bao",
+  "repository": "https://github.com/YuyangBaoo/CF-CrackSynth",
+  "recommended_archive": "Zenodo",
+  "recommended_data_license": "CC-BY-4.0 for author-owned numeric data and metadata",
+  "recommended_code_license": "MIT",
+  "keywords": [
+    "crack segmentation",
+    "domain adaptation",
+    "hard-negative mining",
+    "false-positive control",
+    "cross-domain generalization"
+  ]
+}
