@@ -1,0 +1,20 @@
+claim_id,paper_location,claim,source_file,row_or_filter,expected,observed,tolerance,status,manuscript_token_present,note
+M01,Abstract; Sec. 4.3; Conclusion,CF-CrackGuard macro Dice,results/main_benchmark/macro_8methods.csv,method_label=CF-CrackGuard,0.4297,0.4297,5e-05,PASS,True,
+M02,Abstract; Sec. 4.3; Conclusion,CSF-50K macro Dice,results/main_benchmark/macro_8methods.csv,method_label=CSF-50K,0.4258,0.4258,5e-05,PASS,True,
+M03,Abstract; Sec. 4.3; Conclusion,Self-training macro Dice,results/main_benchmark/macro_8methods.csv,method_label=Self-training,0.4352,0.4352,5e-05,PASS,True,
+M04,Abstract; Fig. 2; Sec. 4.3,Hard-background FP reduction versus CSF-50K (%),results/main_benchmark/macro_8methods.csv,1-Guard/CSF,56.0,56.0,0.05,PASS,True,
+M05,Abstract; Sec. 4.3,Hard-background FP reduction versus self-training (%),results/main_benchmark/macro_8methods.csv,1-Guard/Self-training,41.3,41.3,0.05,PASS,True,
+M06,Sec. 4.4; Fig. 5,Dice favorable cells versus CSF-50K,figures/source_data/fig5_v6_source_data.csv,off-diagonal delta_dice>0,13,13,exact,PASS,True,
+M07,Sec. 4.4; Fig. 5,clDice favorable cells versus CSF-50K,figures/source_data/fig5_v6_source_data.csv,off-diagonal delta_cldice>0,15,15,exact,PASS,True,
+M08,Sec. 4.4; Fig. 5,Hard-background FP favorable cells versus CSF-50K,figures/source_data/fig5_v6_source_data.csv,off-diagonal hard_fp_reduction>0,7,7,exact,PASS,True,
+M09,Sec. 4.5; Fig. 7,CF-CrackGuard component recall at 5 FP regions/image,results/independent_froc/budget_interpolation_6.csv,method=CF-CrackGuard; fp_budget=5,0.82,0.82,0.0005,PASS,True,
+M10,Sec. 4.5; Fig. 7,CSF-50K component recall at 5 FP regions/image,results/independent_froc/budget_interpolation_6.csv,method=CSF-50K; fp_budget=5,0.728,0.728,0.0005,PASS,True,
+M11,Sec. 4.5; Fig. 7,CF-CrackGuard component recall at 6 FP regions/image,results/independent_froc/budget_interpolation_6.csv,method=CF-CrackGuard; fp_budget=6,0.831,0.831,0.0005,PASS,True,
+M12,Sec. 4.5; Fig. 7,CSF-50K component recall at 6 FP regions/image,results/independent_froc/budget_interpolation_6.csv,method=CSF-50K; fp_budget=6,0.824,0.824,0.0005,PASS,True,
+M13,Sec. 4.5; Fig. 7,Self-training component recall at 6 FP regions/image,results/independent_froc/budget_interpolation_6.csv,method=Self-training; fp_budget=6,0.699,0.699,0.0005,PASS,True,
+M14,Abstract; Sec. 4.7; Fig. 9,CF-CrackGuard RDD FP regions/image,results/rdd2022_stress_test/macro_5methods.csv,method_label=CF-CrackGuard,3.434,3.434,0.0005,PASS,True,
+M15,Abstract; Sec. 4.7; Fig. 9,CF-CrackGuard RDD box recall,results/rdd2022_stress_test/macro_5methods.csv,method_label=CF-CrackGuard,0.1675,0.1675,5e-05,PASS,True,
+M16,Sec. 4.8; Fig. 10,Hard-negatives-only Dice,results/mechanism_ablation/macro_5variants.csv,variant_label=H-neg (reference),0.425,0.425,5e-05,PASS,True,
+M17,Sec. 4.8; Fig. 10,Full-system Dice,results/mechanism_ablation/macro_5variants.csv,variant_label=Full system,0.4265,0.4265,5e-05,PASS,True,
+M18,Sec. 3.2,CrackLS315 mask-bank count,results/pair_validity/route_qc_30.csv,source=crackls315; unique source_masks,220,215,exact,BLOCKED,True,220 is the training-image count; V6 used 215 non-empty masks.
+M19,Sec. 4.7; Discussion; Data availability,V6 author-reviewed audit ledger available,metadata/publication_readiness.json,manual_review_status,human_verified,pending_author_review_for_new_v6_predictions,exact,BLOCKED,False,The 09_0712 ledger belongs to superseded predictions and is intentionally excluded.

@@ -30,7 +30,7 @@
       label_dir: database/canonical/labels/cfd
       control_dir: database/canonical/controls/cfd
       manifest: database/canonical/manifests/cfd.jsonl
-      label_map: configs/label_maps/crack_binary.yaml
+      label_map: configs/crack_binary_label_map.yaml
     splits:
       train: database/splits/cfd_train.txt
       val: database/splits/cfd_val.txt
@@ -68,7 +68,7 @@
       label_dir: database/canonical/labels/s2ds_crack
       control_dir: database/canonical/controls/s2ds_crack
       manifest: database/canonical/manifests/s2ds_crack.jsonl
-      label_map: configs/label_maps/crack_binary.yaml
+      label_map: configs/crack_binary_label_map.yaml
     splits:
       train: database/splits/s2ds_crack_train.txt
       val: database/splits/s2ds_crack_val.txt
@@ -97,7 +97,7 @@
       image_dirs: ["images", "image"]
       label_dirs: ["masks", "labels", "mask"]
       image_size: 256
-      max_samples_per_split: {train: 4000, val: 500, test: 500}
+      max_samples_per_split: {train: 40000, val: 5000, test: 5000}
       mask_threshold: 0
       foreground_values: []
       invert_mask: false
@@ -106,7 +106,7 @@
       label_dir: database/canonical/labels/csf50k
       control_dir: database/canonical/controls/csf50k
       manifest: database/canonical/manifests/csf50k.jsonl
-      label_map: configs/label_maps/crack_binary.yaml
+      label_map: configs/crack_binary_label_map.yaml
     splits:
       train: database/splits/csf50k_train.txt
       val: database/splits/csf50k_val.txt
@@ -140,7 +140,7 @@
       label_dir: database/canonical/labels/cracktree260
       control_dir: database/canonical/controls/cracktree260
       manifest: database/canonical/manifests/cracktree260.jsonl
-      label_map: configs/label_maps/crack_binary.yaml
+      label_map: configs/crack_binary_label_map.yaml
     splits:
       train: database/splits/cracktree260_train.txt
       val: database/splits/cracktree260_val.txt
@@ -174,7 +174,7 @@
       label_dir: database/canonical/labels/crackls315
       control_dir: database/canonical/controls/crackls315
       manifest: database/canonical/manifests/crackls315.jsonl
-      label_map: configs/label_maps/crack_binary.yaml
+      label_map: configs/crack_binary_label_map.yaml
     splits:
       train: database/splits/crackls315_train.txt
       val: database/splits/crackls315_val.txt
@@ -185,7 +185,7 @@
     phase: phase2_full_matrix
     task: binary_crack_segmentation
     role: real_benchmark
-    homepage: "https://github.com/HqiTao/CT-crackseg"
+    homepage: "https://github.com/fyangneil/pavement-crack-detection"
     license: "Verify upstream license and citation before use."
     citation: "CRACK500. Add BibTeX before submission."
     raw_dir: database/raw/crack500
@@ -208,7 +208,7 @@
       label_dir: database/canonical/labels/crack500
       control_dir: database/canonical/controls/crack500
       manifest: database/canonical/manifests/crack500.jsonl
-      label_map: configs/label_maps/crack_binary.yaml
+      label_map: configs/crack_binary_label_map.yaml
     splits:
       train: database/splits/crack500_train.txt
       val: database/splits/crack500_val.txt

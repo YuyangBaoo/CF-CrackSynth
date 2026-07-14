@@ -1,0 +1,9 @@
+internal_method_key,paper_label,definition
+real_only,Real-only,source-only real training data
+real_aug,Real + Aug,source-only real data with benchmark augmentation
+crackgen_rrt_controlnet,CrackGen,CrackGen-style synthetic baseline
+copypaste_random4k,CopyPaste-R,random copy-blend baseline
+copypaste_hard4k,CopyPaste-H,hard-background copy-blend baseline
+csf50k_full40k,CSF-50K,CSF-50K synthetic anchor
+self_training_uda,Self-training,target-label-free self-training baseline
+cf_crackguard_native_safe_v6,CF-CrackGuard,0714 native-safe guard result

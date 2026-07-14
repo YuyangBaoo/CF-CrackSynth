@@ -1,286 +1,143 @@
-# CF-CrackSynth
+# CF-CrackGuard
 
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Results](https://img.shields.io/badge/results-release%20tables-informational)](docs/results/README.md)
+[![Code license: MIT](https://img.shields.io/badge/code%20license-MIT-green.svg)](LICENSE)
+[![0714 status](https://img.shields.io/badge/0714%20evidence-release%20candidate-orange)](experiment_data/0714/metadata/publication_readiness.json)
 
-Official research-code layout for **CF-CrackSynth**, a counterfactual crack
-synthesis and hard-negative learning framework for cross-domain infrastructure
-crack segmentation.
+> **Repository note.** This repository retains the historical CF-CrackSynth URL
+> and Python import namespace. The 0714 manuscript and evidence package use the
+> method name **CF-CrackGuard**.
 
-The repository follows the same public-release style as `TRACE-SAM`: a small
-root directory, importable Python package, reproducible configs, lightweight
-demo assets, documented dataset protocol, and selected paper-result summaries.
-Full datasets, generated counterfactual samples, checkpoints, and private
-experiment runs are intentionally excluded from git.
+Research code and evidence artifacts for:
 
-## Method Summary
+**CF-CrackGuard: False-Positive-Aware Adaptation with Unlabeled Target
+Backgrounds for Cross-Domain Crack Segmentation**
 
-CF-CrackSynth uses labeled source-domain crack data and unlabeled target-domain
-images to build paired counterfactual training samples:
+## 0714 release status
 
-- `I0`: a target-domain hard-negative background without injected cracks.
-- `I+`: the same background after crack injection.
-- `M`: the crack mask used for injection and segmentation supervision.
+The tracked 0714 quantitative snapshot passes row-count, protocol, and
+manuscript-crosswalk checks, but it is a **release candidate rather than the
+final dataset release**. Three manuscript/evidence alignment items remain:
 
-The segmenter is trained with source real samples, positive counterfactual
-samples, negative background samples, and outside-mask consistency so that it
-learns crack-specific visual evidence rather than texture shortcuts such as
-shadows, joints, stains, and rough background lines.
+1. the V6 RDD manual-review ledger is not yet complete;
+2. CrackLS315 has 220 training images but 215 usable non-empty masks; and
+3. the 0714 Word file still embeds an older Fig. 5, while this repository
+   contains the corrected V6 figure.
 
-## Method Overview
+See [publication_readiness.json](experiment_data/0714/metadata/publication_readiness.json)
+and the [claim-to-source crosswalk](experiment_data/0714/metadata/manuscript_result_crosswalk.csv).
+Do not cite this branch as the final data deposit or assign it a final DOI/tag.
 
 <p align="center">
-  <a href="assets/fig01_hard_negative_supervision.png">
-    <img src="assets/fig01_hard_negative_supervision.png" alt="Hard-negative false-positive constrained supervision" width="100%">
+  <a href="experiment_data/0714/figures/final/fig1.png">
+    <img src="experiment_data/0714/figures/final/fig1.png" alt="Cross-domain accuracy and hard-background false-positive operating positions" width="92%">
   </a>
 </p>
 
-**Hard-negative constrained motivation.** The method is designed to improve
-cross-domain Dice while keeping hard-background false positives under a
-deployment-oriented budget.
+## 0714 quantitative snapshot
 
-<p align="center">
-  <a href="assets/fig02_counterfactual_learning_pipeline.png">
-    <img src="assets/fig02_counterfactual_learning_pipeline.png" alt="Counterfactual learning and hard-negative mining" width="100%">
-  </a>
-</p>
+Values below are macro means over the 20 off-diagonal source-to-target cells
+after averaging three seeds within each cell.
 
-**CF-CrackSynth framework.** The pipeline converts public crack datasets into a
-common manifest protocol, mines unlabeled target-domain hard-negative
-backgrounds, builds source crack mask banks, synthesizes counterfactual
-crack-free/crack-injected pairs, and trains a segmenter with counterfactual
-consistency.
+| Method | Cross-domain Dice | Hard-background FP rate |
+| --- | ---: | ---: |
+| CF-CrackGuard | 0.4297 | 0.00719 |
+| Self-training | 0.4352 | 0.01225 |
+| CSF-50K | 0.4258 | 0.01633 |
 
-## Release Contents
+Relative to CSF-50K, CF-CrackGuard changes macro Dice by +0.0039 while
+reducing the hard-background FP rate by 56.0%. Relative to self-training, its
+macro Dice is lower by 0.00545 while its hard-background FP rate is 41.3%
+lower. The evidence supports a false-positive-control claim, not uniform
+superiority across every metric or source-target cell.
 
-```text
-CF-CrackSynth/
-  assets/                         # manuscript figures and qualitative assets
-  checkpoints/
-    README.md
-    manifest.json
-  configs/
-    demo_cpu.yaml
-    paper_cf_cracksynth.yaml
-    datasets.yaml
-    label_protocol.yaml
-    ablations/generated/
-  demo_data/
-    README.md
-    manifest.csv                  # generated by tools/make_demo_dataset.py
-  docs/
-    DATASET_PROTOCOL.md
-    MODEL_CARD.md
-    THIRD_PARTY_NOTICES.md
-    results/                      # selected final CSV summaries
-  scripts/
-    run_cf_cracksynth.sh
-    run_cf_cracksynth.ps1
-  cf_cracksynth/
-    data/                         # converters and topology controls
-    evaluation/                   # metric helpers
-    generation/                   # counterfactual generation namespace
-    scripts/                      # train/evaluate/generate command modules
-    training/
-    utils/
-  tools/                          # user-facing command wrappers
-  CITATION.cff
-  requirements.txt
-  pyproject.toml
-```
+The complete eight-method macro table is
+[macro_8methods.csv](experiment_data/0714/results/main_benchmark/macro_8methods.csv).
 
-## Installation
+## Repository contents
 
-```bash
-git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
-cd CF-CrackSynth
+    CF-CrackSynth/
+      cf_cracksynth/                 # importable research-code package
+      configs/                       # data conversion and smoke-test configs
+      demo_data/                     # author-generated toy data only
+      docs/                          # protocol, model card, license boundaries
+      experiment_data/0714/          # sanitized 0714 V6 evidence snapshot
+        metadata/                    # readiness state and manuscript crosswalk
+        protocol/                    # splits, manifests, metrics, configurations
+        results/                     # main, FROC, RDD, E3, and pair-QC tables
+        figures/                     # Fig. 1 and Fig. 3-10 data/scripts/exports
+        code/frozen_experiment_scripts/
+      tools/                         # user-facing wrappers and smoke utilities
 
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-```
+The historical package is retained for stable imports. The exact scripts
+frozen with the 0714 run are under
+[experiment_data/0714/code/frozen_experiment_scripts](experiment_data/0714/code/frozen_experiment_scripts).
+Those scripts expect the full project layout and separately obtained datasets;
+their presence is provenance, not a claim of bitwise end-to-end reproduction.
 
-Windows PowerShell:
+## Evidence map
 
-```powershell
-git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
-cd CF-CrackSynth
+| Evidence | Public file |
+| --- | --- |
+| Eight methods × 25 cells × 3 seeds | [run_level_600.csv](experiment_data/0714/results/main_benchmark/run_level_600.csv) |
+| Seed-averaged 200 cells | [cell_means_200.csv](experiment_data/0714/results/main_benchmark/cell_means_200.csv) |
+| Independent FROC core subset | [core_three_methods_offdiagonal_1620.csv](experiment_data/0714/results/independent_froc/core_three_methods_offdiagonal_1620.csv) |
+| RDD2022 75-run stress test | [run_level_75.csv](experiment_data/0714/results/rdd2022_stress_test/run_level_75.csv) |
+| Five-variant E3 experiment | [run_level_75.csv](experiment_data/0714/results/mechanism_ablation/run_level_75.csv) |
+| Thirty pair-construction routes | [route_qc_30.csv](experiment_data/0714/results/pair_validity/route_qc_30.csv) |
+| Figure-to-source mapping | [figures/README.md](experiment_data/0714/figures/README.md) |
 
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-```
+The 61.4 MiB uncompressed RDD per-image table is intentionally not committed
+to Git history. It remains in the integrity-checked 6.72 MiB full archive and
+will be attached to the final data release after the publication blockers are
+resolved. Its 30-run provenance is retained in
+[per_image_source_manifest_30.csv](experiment_data/0714/results/rdd2022_stress_test/per_image_source_manifest_30.csv).
 
-Install the PyTorch build that matches your CUDA version before running full
-training jobs.
+## Installation and smoke test
 
-## Quick Smoke Test
+    git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
+    cd CF-CrackSynth
+    python -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+    pip install -e .
+    python tools/make_demo_dataset.py --out demo_data --image-size 96 --overwrite
+    python -m cf_cracksynth.scripts.validate_canonical --manifest demo_data/manifest.csv --csv-manifest
+    python tools/run_full_pipeline.py --config configs/demo_cpu.yaml --device cpu --dry-run
+    python experiment_data/0714/code/verify_github_snapshot.py
 
-The demo data are synthetic toy cracks for software-path verification only.
-They are not used for paper metrics.
+The demo uses author-generated toy cracks only and does not produce paper
+metrics. Install a PyTorch build compatible with the local CUDA environment
+before full training or evaluation.
 
-```bash
-python tools/make_demo_dataset.py --out demo_data --image-size 96 --overwrite
-python -m cf_cracksynth.scripts.validate_canonical --manifest demo_data/manifest.csv --csv-manifest
-python tools/run_full_pipeline.py --config configs/demo_cpu.yaml --device cpu --dry-run
-```
+## Release boundaries
 
-PowerShell wrapper:
+This repository contains sanitized split manifests, numeric tables, frozen V6
+scripts, quantitative figure source data, and integrity metadata. It does not
+redistribute benchmark images, annotations, crops, masks, overlays,
+checkpoints, or other third-party pixels.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\run_cf_cracksynth.ps1 -Preset dry -Device cpu
-```
+Complete quantitative source data are provided for Fig. 1 and Fig. 3-10. For
+Fig. 11 and Fig. 12, only sample identifiers, hashes, selection metadata, and
+quality-control records are included. Reconstructing those panels requires
+separately licensed source datasets and locally generated predictions. Fig. 2
+is not redistributed in this data snapshot.
 
-## Dataset Protocol
+Dataset sources and redistribution constraints are documented in
+[Third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
-All public benchmarks are converted into project-relative manifests instead of
-being read directly from raw folders. See
-[docs/DATASET_PROTOCOL.md](docs/DATASET_PROTOCOL.md).
+## Citation and license
 
-Large datasets should be placed under `database/raw/` locally and must not be
-committed to git.
+Citation metadata are available in [CITATION.cff](CITATION.cff). Author-written
+source code is licensed under the [MIT License](LICENSE). The license for
+author-owned numeric results and metadata remains subject to final author and
+institutional confirmation; see
+[LICENSE_DATA_PROPOSED.txt](experiment_data/0714/LICENSE_DATA_PROPOSED.txt).
+Third-party datasets and assets remain governed by their original terms.
 
-## Main Workflow
+## Safety and intended use
 
-Prepare canonical manifests:
-
-```bash
-python -m cf_cracksynth.scripts.convert_dataset --dataset cfd --config configs/datasets.yaml
-python -m cf_cracksynth.scripts.convert_dataset --dataset s2ds_crack --config configs/datasets.yaml
-```
-
-Mine target-domain hard negatives:
-
-```bash
-python -m cf_cracksynth.scripts.mine_hard_negatives \
-  --target-manifest database/canonical/manifests/s2ds_crack.jsonl \
-  --out-dir runs/hard_negatives/s2ds_crack
-```
-
-Generate counterfactual copy-blend pairs:
-
-```bash
-python -m cf_cracksynth.scripts.generate_cf_pairs \
-  --background-manifest runs/hard_negatives/s2ds_crack/manifest.jsonl \
-  --mask-bank runs/mask_bank/cfd \
-  --out-dir runs/cf_pairs/cfd_to_s2ds_crack
-```
-
-Train the counterfactual segmenter:
-
-```bash
-python -m cf_cracksynth.scripts.train_counterfactual_segmenter \
-  --source-manifest database/canonical/manifests/cfd.jsonl \
-  --target-manifest database/canonical/manifests/s2ds_crack.jsonl \
-  --cf-manifest runs/cf_pairs/cfd_to_s2ds_crack/manifest.jsonl \
-  --out-dir runs/train/cfd_to_s2ds_crack_full \
-  --epochs 100 \
-  --batch-size 16 \
-  --augment \
-  --neg-weight 0.5 \
-  --consistency-weight 0.5
-```
-
-## Results
-
-Selected final summaries are included under [docs/results](docs/results).
-The final result package used three seeds over five source datasets and five
-target datasets.
-
-From the packaged verification summary:
-
-- Baseline rows: `450`
-- Ours rows: `75`
-- Source-target cells: `25`
-- Ours vs best baseline Dice wins: `22/25`
-- Ours vs best baseline clDice wins: `16/25`
-- Ours vs best baseline pixel AP wins: `20/25`
-
-These CSVs are release evidence, not a replacement for rerunning the full
-protocol with the external datasets and exact training environment.
-
-### Result Figures
-
-<p align="center">
-  <a href="assets/fig06_baseline_comparison.png">
-    <img src="assets/fig06_baseline_comparison.png" alt="Baseline comparison" width="100%">
-  </a>
-</p>
-
-**Baseline comparison.** Summary of the public baselines and CF-CrackSynth
-under the unified evaluation protocol.
-
-<p align="center">
-  <a href="assets/fig07_source_target_gains.png">
-    <img src="assets/fig07_source_target_gains.png" alt="Source-target gains" width="100%">
-  </a>
-</p>
-
-**Source-target gains.** Cross-domain improvements across the five-dataset
-source-target matrix.
-
-<p align="center">
-  <a href="assets/fig08_target_summary.png">
-    <img src="assets/fig08_target_summary.png" alt="Target-domain summary" width="100%">
-  </a>
-</p>
-
-**Target-domain summary.** Target-wise performance profile over the formal
-benchmark datasets.
-
-<p align="center">
-  <a href="assets/fig09_statistical_summary.png">
-    <img src="assets/fig09_statistical_summary.png" alt="Statistical summary" width="100%">
-  </a>
-</p>
-
-**Statistical summary.** Aggregate evidence across seeds, datasets, and
-metrics.
-
-<p align="center">
-  <a href="assets/fig10_ablation_summary.png">
-    <img src="assets/fig10_ablation_summary.png" alt="Ablation summary" width="100%">
-  </a>
-</p>
-
-**Ablation summary.** Module-wise reductions for the formal ablation variants.
-
-<p align="center">
-  <a href="assets/fig11_hard_negative_examples.png">
-    <img src="assets/fig11_hard_negative_examples.png" alt="Hard-negative examples" width="100%">
-  </a>
-</p>
-
-**Hard-negative examples.** Typical target-domain confounders used to motivate
-hard-negative mining.
-
-<p align="center">
-  <a href="assets/fig12_counterfactual_mechanism.png">
-    <img src="assets/fig12_counterfactual_mechanism.png" alt="Counterfactual examples" width="100%">
-  </a>
-</p>
-
-**Counterfactual examples.** Crack-free/crack-injected pairs and masks used to
-explain the supervision signal.
-
-## Checkpoints
-
-No trained weights are committed. Place local weights under `checkpoints/` or
-pass explicit paths through the YAML configs.
-
-## Third-party Code and Data
-
-This release contains wrappers and protocol files for public crack datasets and
-comparison methods, but it does not redistribute raw datasets or pretrained
-weights. See [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
-
-## License
-
-CF-CrackSynth-specific source code and release metadata are provided under the
-MIT License. Third-party datasets and baseline repositories retain their own
-licenses.
+This software and evidence package are for crack-segmentation research. They
+are not a substitute for engineering inspection and should not be used in
+safety-critical deployment without site-specific validation.

@@ -1,0 +1,49 @@
+{
+  "source": "frozen 0714 server manifests",
+  "third_party_pixels_included": false,
+  "path_fields_removed": true,
+  "manifests": [
+    {
+      "dataset": "cracktree260",
+      "records": 260,
+      "source_manifest_sha256": "004310c93bc2263e437be18c2e314f4326ddd7d372778834797df854f5165c21",
+      "released_manifest": "protocol/dataset_split_manifests/cracktree260.jsonl",
+      "released_manifest_sha256": "087255ec8b113508b61b57aa00407fd29b39687ad89193bda766bb7d5d2b6f7d"
+    },
+    {
+      "dataset": "crack500",
+      "records": 3368,
+      "source_manifest_sha256": "e3682a8b91cec8f61435a42c15f7d3c2436b4409d18799fd54a4237f204c2739",
+      "released_manifest": "protocol/dataset_split_manifests/crack500.jsonl",
+      "released_manifest_sha256": "147a446b8c4dbedd854dc1a4e4638acd334e06030c5d9b752dadaa41f095cb44"
+    },
+    {
+      "dataset": "crackls315",
+      "records": 315,
+      "source_manifest_sha256": "259f35b9964f16ffb75b3b94bee81d393726d5b1cf06b7cbdb8499bcb0dd9f1e",
+      "released_manifest": "protocol/dataset_split_manifests/crackls315.jsonl",
+      "released_manifest_sha256": "49a3f6737d7c53db2634ef9fbee263fee5b84145aa73e0764d532ca090a4a713"
+    },
+    {
+      "dataset": "cfd",
+      "records": 118,
+      "source_manifest_sha256": "daf977cf5ee197b0a71aed434f0e08c522b0e05f16e696a1d4eb69361053e0cb",
+      "released_manifest": "protocol/dataset_split_manifests/cfd.jsonl",
+      "released_manifest_sha256": "1b29c05705c9177e8d00b3cc21c8ca857184e10d88c78f79ed3b4f7013ce6243"
+    },
+    {
+      "dataset": "s2ds_crack",
+      "records": 188,
+      "source_manifest_sha256": "4cd80e9807ead8fdde45a95a5c942e7571cc65bba5814b98013d4a85ff0db382",
+      "released_manifest": "protocol/dataset_split_manifests/s2ds_crack.jsonl",
+      "released_manifest_sha256": "3098c1799afafa5c7e3444866f6a4df4b3676bed05fd611eef1d7dd3abdc6e95"
+    },
+    {
+      "dataset": "rdd2022",
+      "records": 38385,
+      "source_manifest_sha256": "7fcdef5bde47ecd5c9621ede3c3e1225d5c318eeace745e35f85cf6cb37f0aaf",
+      "released_manifest": "protocol/dataset_split_manifests/rdd2022_role_manifest.jsonl",
+      "released_manifest_sha256": "541c27f2d06c32aba8bba851e851fce93933f8936bea6d9f188464f2704a0e01"
+    }
+  ]
+}

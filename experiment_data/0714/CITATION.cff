@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "This is a release-candidate evidence snapshot; cite the final dataset record once published."
+title: "Experimental Results and Figure Source Data for CF-CrackGuard (0714)"
+type: dataset
+version: 1.0.0-rc1
+authors:
+  - family-names: Li
+    given-names: Baoxian
+  - family-names: Bao
+    given-names: Yuyang
+  - family-names: Chen
+    given-names: Si
+  - family-names: Bao
+    given-names: Longsheng
+  - family-names: Zhao
+    given-names: Jiakang
+  - family-names: Yu
+    given-names: Ling
+  - family-names: Jing
+    given-names: Yang
+repository-code: "https://github.com/YuyangBaoo/CF-CrackSynth"
+keywords:
+  - crack segmentation
+  - domain adaptation
+  - hard-negative mining
+  - false-positive control

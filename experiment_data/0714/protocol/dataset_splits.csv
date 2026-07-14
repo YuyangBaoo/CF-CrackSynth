@@ -1,0 +1,7 @@
+dataset,train,validation,test,total,release_note
+CrackTree260,182,26,52,260,third-party pixels excluded
+CRACK500,1896,348,1124,3368,third-party pixels excluded
+CrackLS315,220,31,64,315,215 non-empty source masks used by V6
+CFD,82,11,25,118,third-party pixels excluded
+S2DS-crack,139,22,27,188,crack-class view; third-party pixels excluded
+CSF-50K,40000,5000,5000,50000,third-party pixels excluded

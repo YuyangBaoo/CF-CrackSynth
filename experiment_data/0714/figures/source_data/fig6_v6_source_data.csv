@@ -1,0 +1,81 @@
+source,target,metric,effect
+cfd,crack500,Dice,0.0188872609210331
+cfd,crack500,clDice,0.0658953362796982
+cfd,crack500,Pixel AP,0.0181180090780896
+cfd,crack500,Hard-FP reduction,0.0709104883503946
+cfd,crackls315,Dice,0.0034011553894206
+cfd,crackls315,clDice,-0.0022914309060966
+cfd,crackls315,Pixel AP,-0.0006585536606797
+cfd,crackls315,Hard-FP reduction,-4.324777354166708e-06
+cfd,cracktree260,Dice,0.0059394142870309
+cfd,cracktree260,clDice,0.0014875348226709
+cfd,cracktree260,Pixel AP,-0.0063088986601627
+cfd,cracktree260,Hard-FP reduction,0.0003026411923841
+cfd,s2ds_crack,Dice,0.0139003747991496
+cfd,s2ds_crack,clDice,0.0097343479094039
+cfd,s2ds_crack,Pixel AP,0.012809761422572
+cfd,s2ds_crack,Hard-FP reduction,0.0010063008979398
+crack500,cfd,Dice,-0.0014455696546832
+crack500,cfd,clDice,0.0026714411140766
+crack500,cfd,Pixel AP,0.0013392872175678
+crack500,cfd,Hard-FP reduction,-4.443826223263312e-05
+crack500,crackls315,Dice,-0.0085273640046751
+crack500,crackls315,clDice,-0.023675994262678
+crack500,crackls315,Pixel AP,-0.0215990834557791
+crack500,crackls315,Hard-FP reduction,-0.0002066130643747
+crack500,cracktree260,Dice,-0.0129448284110936
+crack500,cracktree260,clDice,-0.0099254510879486
+crack500,cracktree260,Pixel AP,-0.046314216841399
+crack500,cracktree260,Hard-FP reduction,-0.0001568873062681
+crack500,s2ds_crack,Dice,0.0064262526774669
+crack500,s2ds_crack,clDice,0.0050605630976292
+crack500,s2ds_crack,Pixel AP,-0.0045534343469025
+crack500,s2ds_crack,Hard-FP reduction,-7.465376766993288e-05
+crackls315,cfd,Dice,0.0100616062332705
+crackls315,cfd,clDice,0.0182573194328471
+crackls315,cfd,Pixel AP,0.0145566206213902
+crackls315,cfd,Hard-FP reduction,-0.0003567741548072
+crackls315,crack500,Dice,0.0045220065103571
+crackls315,crack500,clDice,0.0686805568315244
+crackls315,crack500,Pixel AP,0.027615193925521
+crackls315,crack500,Hard-FP reduction,0.0617063782069559
+crackls315,cracktree260,Dice,-0.0087830607198042
+crackls315,cracktree260,clDice,0.0029663881921335
+crackls315,cracktree260,Pixel AP,-0.0037752646424251
+crackls315,cracktree260,Hard-FP reduction,-0.0003091804553478
+crackls315,s2ds_crack,Dice,0.0193281366712686
+crackls315,s2ds_crack,clDice,0.0045494690423844
+crackls315,s2ds_crack,Pixel AP,0.0186118058743869
+crackls315,s2ds_crack,Hard-FP reduction,0.0003859455376936
+cracktree260,cfd,Dice,0.0037911986831576
+cracktree260,cfd,clDice,0.0026371420941317
+cracktree260,cfd,Pixel AP,0.0040230073285103
+cracktree260,cfd,Hard-FP reduction,-8.181083679253357e-05
+cracktree260,crack500,Dice,0.0274876862724148
+cracktree260,crack500,clDice,0.0799029615233359
+cracktree260,crack500,Pixel AP,0.0274776008126209
+cracktree260,crack500,Hard-FP reduction,0.0422351778812455
+cracktree260,crackls315,Dice,0.0151259419368973
+cracktree260,crackls315,clDice,0.0251814864768707
+cracktree260,crackls315,Pixel AP,0.0086697428361264
+cracktree260,crackls315,Hard-FP reduction,-0.0002725115287924
+cracktree260,s2ds_crack,Dice,-0.0040586239605992
+cracktree260,s2ds_crack,clDice,-0.0174124945466107
+cracktree260,s2ds_crack,Pixel AP,-0.0080370142258847
+cracktree260,s2ds_crack,Hard-FP reduction,-0.0001059447873969
+s2ds_crack,cfd,Dice,0.0015154575097825
+s2ds_crack,cfd,clDice,0.0032940429569882
+s2ds_crack,cfd,Pixel AP,0.0109795629515124
+s2ds_crack,cfd,Hard-FP reduction,-0.0002509710132599
+s2ds_crack,crack500,Dice,0.0111996768505445
+s2ds_crack,crack500,clDice,0.0500308085746312
+s2ds_crack,crack500,Pixel AP,0.031113064486934
+s2ds_crack,crack500,Hard-FP reduction,0.0100359244264584
+s2ds_crack,crackls315,Dice,-0.0014956694395602
+s2ds_crack,crackls315,clDice,0.0079327339190801
+s2ds_crack,crackls315,Pixel AP,0.0051594096965832
+s2ds_crack,crackls315,Hard-FP reduction,-0.000302722658749
+s2ds_crack,cracktree260,Dice,-0.0264045124293113
+s2ds_crack,cracktree260,clDice,-0.0069906981853374
+s2ds_crack,cracktree260,Pixel AP,-0.0133499468054299
+s2ds_crack,cracktree260,Hard-FP reduction,-0.0015799742200987

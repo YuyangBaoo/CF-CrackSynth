@@ -1,0 +1,241 @@
+source,target,metric,metric_label,comparator,delta_favoring_guard
+cfd,crack500,dice,Dice,csf,0.0188872609210331
+cfd,crackls315,dice,Dice,csf,0.0034011553894206
+cfd,cracktree260,dice,Dice,csf,0.0059394142870309
+cfd,s2ds_crack,dice,Dice,csf,0.0139003747991496
+crack500,cfd,dice,Dice,csf,-0.0014455696546832
+crack500,crackls315,dice,Dice,csf,-0.0085273640046751
+crack500,cracktree260,dice,Dice,csf,-0.0129448284110936
+crack500,s2ds_crack,dice,Dice,csf,0.0064262526774669
+crackls315,cfd,dice,Dice,csf,0.0100616062332705
+crackls315,crack500,dice,Dice,csf,0.0045220065103571
+crackls315,cracktree260,dice,Dice,csf,-0.0087830607198042
+crackls315,s2ds_crack,dice,Dice,csf,0.0193281366712686
+cracktree260,cfd,dice,Dice,csf,0.0037911986831576
+cracktree260,crack500,dice,Dice,csf,0.0274876862724148
+cracktree260,crackls315,dice,Dice,csf,0.0151259419368973
+cracktree260,s2ds_crack,dice,Dice,csf,-0.0040586239605992
+s2ds_crack,cfd,dice,Dice,csf,0.0015154575097825
+s2ds_crack,crack500,dice,Dice,csf,0.0111996768505445
+s2ds_crack,crackls315,dice,Dice,csf,-0.0014956694395602
+s2ds_crack,cracktree260,dice,Dice,csf,-0.0264045124293113
+cfd,crack500,cldice,clDice,csf,0.0658953362796982
+cfd,crackls315,cldice,clDice,csf,-0.0022914309060966
+cfd,cracktree260,cldice,clDice,csf,0.0014875348226709
+cfd,s2ds_crack,cldice,clDice,csf,0.0097343479094039
+crack500,cfd,cldice,clDice,csf,0.0026714411140766
+crack500,crackls315,cldice,clDice,csf,-0.023675994262678
+crack500,cracktree260,cldice,clDice,csf,-0.0099254510879486
+crack500,s2ds_crack,cldice,clDice,csf,0.0050605630976292
+crackls315,cfd,cldice,clDice,csf,0.0182573194328471
+crackls315,crack500,cldice,clDice,csf,0.0686805568315244
+crackls315,cracktree260,cldice,clDice,csf,0.0029663881921335
+crackls315,s2ds_crack,cldice,clDice,csf,0.0045494690423844
+cracktree260,cfd,cldice,clDice,csf,0.0026371420941317
+cracktree260,crack500,cldice,clDice,csf,0.0799029615233359
+cracktree260,crackls315,cldice,clDice,csf,0.0251814864768707
+cracktree260,s2ds_crack,cldice,clDice,csf,-0.0174124945466107
+s2ds_crack,cfd,cldice,clDice,csf,0.0032940429569882
+s2ds_crack,crack500,cldice,clDice,csf,0.0500308085746312
+s2ds_crack,crackls315,cldice,clDice,csf,0.0079327339190801
+s2ds_crack,cracktree260,cldice,clDice,csf,-0.0069906981853374
+cfd,crack500,boundary_f1,Boundary F1,csf,0.0682307136061569
+cfd,crackls315,boundary_f1,Boundary F1,csf,0.0195459052729342
+cfd,cracktree260,boundary_f1,Boundary F1,csf,0.000818532498922
+cfd,s2ds_crack,boundary_f1,Boundary F1,csf,0.010723167279686
+crack500,cfd,boundary_f1,Boundary F1,csf,-0.0021008396156926
+crack500,crackls315,boundary_f1,Boundary F1,csf,0.0126936081806188
+crack500,cracktree260,boundary_f1,Boundary F1,csf,-0.0046690187283509
+crack500,s2ds_crack,boundary_f1,Boundary F1,csf,0.0040825631984161
+crackls315,cfd,boundary_f1,Boundary F1,csf,0.0036344494148204
+crackls315,crack500,boundary_f1,Boundary F1,csf,0.0767956239848055
+crackls315,cracktree260,boundary_f1,Boundary F1,csf,-0.0116774687925172
+crackls315,s2ds_crack,boundary_f1,Boundary F1,csf,0.0141274146656158
+cracktree260,cfd,boundary_f1,Boundary F1,csf,-0.0030155580043055
+cracktree260,crack500,boundary_f1,Boundary F1,csf,0.0692865987262288
+cracktree260,crackls315,boundary_f1,Boundary F1,csf,0.0335810447567253
+cracktree260,s2ds_crack,boundary_f1,Boundary F1,csf,0.0001677168938516
+s2ds_crack,cfd,boundary_f1,Boundary F1,csf,-0.0014482294994014
+s2ds_crack,crack500,boundary_f1,Boundary F1,csf,0.0480098774068555
+s2ds_crack,crackls315,boundary_f1,Boundary F1,csf,-0.0172370838616262
+s2ds_crack,cracktree260,boundary_f1,Boundary F1,csf,-0.0203838634506862
+cfd,crack500,pixel_ap,Pixel AP,csf,0.0181180090780896
+cfd,crackls315,pixel_ap,Pixel AP,csf,-0.0006585536606797
+cfd,cracktree260,pixel_ap,Pixel AP,csf,-0.0063088986601627
+cfd,s2ds_crack,pixel_ap,Pixel AP,csf,0.012809761422572
+crack500,cfd,pixel_ap,Pixel AP,csf,0.0013392872175678
+crack500,crackls315,pixel_ap,Pixel AP,csf,-0.0215990834557791
+crack500,cracktree260,pixel_ap,Pixel AP,csf,-0.046314216841399
+crack500,s2ds_crack,pixel_ap,Pixel AP,csf,-0.0045534343469025
+crackls315,cfd,pixel_ap,Pixel AP,csf,0.0145566206213902
+crackls315,crack500,pixel_ap,Pixel AP,csf,0.027615193925521
+crackls315,cracktree260,pixel_ap,Pixel AP,csf,-0.0037752646424251
+crackls315,s2ds_crack,pixel_ap,Pixel AP,csf,0.0186118058743869
+cracktree260,cfd,pixel_ap,Pixel AP,csf,0.0040230073285103
+cracktree260,crack500,pixel_ap,Pixel AP,csf,0.0274776008126209
+cracktree260,crackls315,pixel_ap,Pixel AP,csf,0.0086697428361264
+cracktree260,s2ds_crack,pixel_ap,Pixel AP,csf,-0.0080370142258847
+s2ds_crack,cfd,pixel_ap,Pixel AP,csf,0.0109795629515124
+s2ds_crack,crack500,pixel_ap,Pixel AP,csf,0.031113064486934
+s2ds_crack,crackls315,pixel_ap,Pixel AP,csf,0.0051594096965832
+s2ds_crack,cracktree260,pixel_ap,Pixel AP,csf,-0.0133499468054299
+cfd,crack500,fp_rate,Overall FP reduction,csf,0.0557834710300252
+cfd,crackls315,fp_rate,Overall FP reduction,csf,2.275707994446683e-05
+cfd,cracktree260,fp_rate,Overall FP reduction,csf,0.0008138296225456
+cfd,s2ds_crack,fp_rate,Overall FP reduction,csf,0.0006881113323375
+crack500,cfd,fp_rate,Overall FP reduction,csf,-0.000307860733926
+crack500,crackls315,fp_rate,Overall FP reduction,csf,-1.5058376584599529e-05
+crack500,cracktree260,fp_rate,Overall FP reduction,csf,-0.0002339883156233
+crack500,s2ds_crack,fp_rate,Overall FP reduction,csf,0.0003336906412302
+crackls315,cfd,fp_rate,Overall FP reduction,csf,-0.0008298379001289
+crackls315,crack500,fp_rate,Overall FP reduction,csf,0.0580025905116277
+crackls315,cracktree260,fp_rate,Overall FP reduction,csf,-0.000400833986744
+crackls315,s2ds_crack,fp_rate,Overall FP reduction,csf,0.0007068671348004
+cracktree260,cfd,fp_rate,Overall FP reduction,csf,-7.998338318432677e-06
+cracktree260,crack500,fp_rate,Overall FP reduction,csf,0.0395711636374722
+cracktree260,crackls315,fp_rate,Overall FP reduction,csf,-0.0008719265012924
+cracktree260,s2ds_crack,fp_rate,Overall FP reduction,csf,0.0002974578775785
+s2ds_crack,cfd,fp_rate,Overall FP reduction,csf,-0.0002679123175742
+s2ds_crack,crack500,fp_rate,Overall FP reduction,csf,0.0097008143592846
+s2ds_crack,crackls315,fp_rate,Overall FP reduction,csf,-0.0009476603042277
+s2ds_crack,cracktree260,fp_rate,Overall FP reduction,csf,-0.0023359246105259
+cfd,crack500,hard_bg_fp_rate,Hard-FP reduction,csf,0.0709104883503946
+cfd,crackls315,hard_bg_fp_rate,Hard-FP reduction,csf,-4.324777354166708e-06
+cfd,cracktree260,hard_bg_fp_rate,Hard-FP reduction,csf,0.0003026411923841
+cfd,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,csf,0.0010063008979398
+crack500,cfd,hard_bg_fp_rate,Hard-FP reduction,csf,-4.443826223263312e-05
+crack500,crackls315,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0002066130643747
+crack500,cracktree260,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0001568873062681
+crack500,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,csf,-7.465376766993288e-05
+crackls315,cfd,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0003567741548072
+crackls315,crack500,hard_bg_fp_rate,Hard-FP reduction,csf,0.0617063782069559
+crackls315,cracktree260,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0003091804553478
+crackls315,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,csf,0.0003859455376936
+cracktree260,cfd,hard_bg_fp_rate,Hard-FP reduction,csf,-8.181083679253357e-05
+cracktree260,crack500,hard_bg_fp_rate,Hard-FP reduction,csf,0.0422351778812455
+cracktree260,crackls315,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0002725115287924
+cracktree260,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0001059447873969
+s2ds_crack,cfd,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0002509710132599
+s2ds_crack,crack500,hard_bg_fp_rate,Hard-FP reduction,csf,0.0100359244264584
+s2ds_crack,crackls315,hard_bg_fp_rate,Hard-FP reduction,csf,-0.000302722658749
+s2ds_crack,cracktree260,hard_bg_fp_rate,Hard-FP reduction,csf,-0.0015799742200987
+cfd,crack500,dice,Dice,self,-0.027234032476489
+cfd,crackls315,dice,Dice,self,-0.0149004804540792
+cfd,cracktree260,dice,Dice,self,-0.0143263228132808
+cfd,s2ds_crack,dice,Dice,self,0.0014455596994071
+crack500,cfd,dice,Dice,self,0.0118073161883542
+crack500,crackls315,dice,Dice,self,0.0031632423657236
+crack500,cracktree260,dice,Dice,self,0.0294878591686226
+crack500,s2ds_crack,dice,Dice,self,0.000984704689297
+crackls315,cfd,dice,Dice,self,0.0291982453622633
+crackls315,crack500,dice,Dice,self,-0.0250661898960246
+crackls315,cracktree260,dice,Dice,self,-0.0111094762087941
+crackls315,s2ds_crack,dice,Dice,self,0.0037629953918892
+cracktree260,cfd,dice,Dice,self,0.0038480444881133
+cracktree260,crack500,dice,Dice,self,-0.0419461088301017
+cracktree260,crackls315,dice,Dice,self,-0.0049217444482125
+cracktree260,s2ds_crack,dice,Dice,self,-0.0062463221469258
+s2ds_crack,cfd,dice,Dice,self,0.0089599109111413
+s2ds_crack,crack500,dice,Dice,self,-0.0680301205028552
+s2ds_crack,crackls315,dice,Dice,self,0.0217884832893442
+s2ds_crack,cracktree260,dice,Dice,self,-0.0097187590475584
+cfd,crack500,cldice,clDice,self,0.0483293913950605
+cfd,crackls315,cldice,clDice,self,-0.0285535116125629
+cfd,cracktree260,cldice,clDice,self,-0.0025214093400166
+cfd,s2ds_crack,cldice,clDice,self,-0.0087194225368602
+crack500,cfd,cldice,clDice,self,0.0024194978593367
+crack500,crackls315,cldice,clDice,self,-0.003901145266438
+crack500,cracktree260,cldice,clDice,self,0.0075274325138628
+crack500,s2ds_crack,cldice,clDice,self,-0.0009103606120978
+crackls315,cfd,cldice,clDice,self,0.0491882671152172
+crackls315,crack500,cldice,clDice,self,0.0785895105289268
+crackls315,cracktree260,cldice,clDice,self,-0.0117367009562928
+crackls315,s2ds_crack,cldice,clDice,self,-0.0137857350231982
+cracktree260,cfd,cldice,clDice,self,0.0123663370041741
+cracktree260,crack500,cldice,clDice,self,0.0326999867605357
+cracktree260,crackls315,cldice,clDice,self,0.016206209143401
+cracktree260,s2ds_crack,cldice,clDice,self,-0.0246381431203135
+s2ds_crack,cfd,cldice,clDice,self,-0.0051146132106953
+s2ds_crack,crack500,cldice,clDice,self,0.0233701288285094
+s2ds_crack,crackls315,cldice,clDice,self,0.021351773366337
+s2ds_crack,cracktree260,cldice,clDice,self,-0.0069176609417151
+cfd,crack500,boundary_f1,Boundary F1,self,0.0740070591046948
+cfd,crackls315,boundary_f1,Boundary F1,self,-0.0021800004167925
+cfd,cracktree260,boundary_f1,Boundary F1,self,-0.007242620860403
+cfd,s2ds_crack,boundary_f1,Boundary F1,self,-0.0012430896648034
+crack500,cfd,boundary_f1,Boundary F1,self,0.0138131181288724
+crack500,crackls315,boundary_f1,Boundary F1,self,0.0106385219217468
+crack500,cracktree260,boundary_f1,Boundary F1,self,0.0147272315729641
+crack500,s2ds_crack,boundary_f1,Boundary F1,self,0.0030260193663848
+crackls315,cfd,boundary_f1,Boundary F1,self,0.0152532016923796
+crackls315,crack500,boundary_f1,Boundary F1,self,0.088938622919324
+crackls315,cracktree260,boundary_f1,Boundary F1,self,-0.0040839768130335
+crackls315,s2ds_crack,boundary_f1,Boundary F1,self,-0.0003889918021978
+cracktree260,cfd,boundary_f1,Boundary F1,self,-0.0051290170503746
+cracktree260,crack500,boundary_f1,Boundary F1,self,0.0550462474893455
+cracktree260,crackls315,boundary_f1,Boundary F1,self,0.0515757447470017
+cracktree260,s2ds_crack,boundary_f1,Boundary F1,self,-0.0122857274788708
+s2ds_crack,cfd,boundary_f1,Boundary F1,self,0.012130708860996
+s2ds_crack,crack500,boundary_f1,Boundary F1,self,0.0646848538277926
+s2ds_crack,crackls315,boundary_f1,Boundary F1,self,0.0364378567359948
+s2ds_crack,cracktree260,boundary_f1,Boundary F1,self,-0.0072991782648781
+cfd,crack500,pixel_ap,Pixel AP,self,-0.0361417153864556
+cfd,crackls315,pixel_ap,Pixel AP,self,-0.0226172679440103
+cfd,cracktree260,pixel_ap,Pixel AP,self,-0.0046390162752022
+cfd,s2ds_crack,pixel_ap,Pixel AP,self,-0.0148616888267034
+crack500,cfd,pixel_ap,Pixel AP,self,0.0552686673675527
+crack500,crackls315,pixel_ap,Pixel AP,self,0.0134014621885236
+crack500,cracktree260,pixel_ap,Pixel AP,self,0.010956371170335
+crack500,s2ds_crack,pixel_ap,Pixel AP,self,0.0117429993072405
+crackls315,cfd,pixel_ap,Pixel AP,self,0.0454570011316238
+crackls315,crack500,pixel_ap,Pixel AP,self,-0.0162249177524477
+crackls315,cracktree260,pixel_ap,Pixel AP,self,-0.0168472793556765
+crackls315,s2ds_crack,pixel_ap,Pixel AP,self,0.0038669385678685
+cracktree260,cfd,pixel_ap,Pixel AP,self,0.0407438410696726
+cracktree260,crack500,pixel_ap,Pixel AP,self,-0.0386023134291802
+cracktree260,crackls315,pixel_ap,Pixel AP,self,0.0035575159074127
+cracktree260,s2ds_crack,pixel_ap,Pixel AP,self,-0.0269845465132667
+s2ds_crack,cfd,pixel_ap,Pixel AP,self,0.0312870401120554
+s2ds_crack,crack500,pixel_ap,Pixel AP,self,-0.0538605043474327
+s2ds_crack,crackls315,pixel_ap,Pixel AP,self,0.020244050635693
+s2ds_crack,cracktree260,pixel_ap,Pixel AP,self,-0.0069419179143943
+cfd,crack500,fp_rate,Overall FP reduction,self,0.0450691005784751
+cfd,crackls315,fp_rate,Overall FP reduction,self,-0.0001820954280079
+cfd,cracktree260,fp_rate,Overall FP reduction,self,-0.0015779958573741
+cfd,s2ds_crack,fp_rate,Overall FP reduction,self,0.0001107241776264
+crack500,cfd,fp_rate,Overall FP reduction,self,0.000289187478721
+crack500,crackls315,fp_rate,Overall FP reduction,self,3.966727571143389e-05
+crack500,cracktree260,fp_rate,Overall FP reduction,self,0.0032086450337259
+crack500,s2ds_crack,fp_rate,Overall FP reduction,self,-0.0003104516658718
+crackls315,cfd,fp_rate,Overall FP reduction,self,-0.0035140708169353
+crackls315,crack500,fp_rate,Overall FP reduction,self,0.0391747591701315
+crackls315,cracktree260,fp_rate,Overall FP reduction,self,-0.000139483834621
+crackls315,s2ds_crack,fp_rate,Overall FP reduction,self,0.0004275307204211
+cracktree260,cfd,fp_rate,Overall FP reduction,self,-0.0012293882270488
+cracktree260,crack500,fp_rate,Overall FP reduction,self,0.0103470983224319
+cracktree260,crackls315,fp_rate,Overall FP reduction,self,-0.0007980909626744
+cracktree260,s2ds_crack,fp_rate,Overall FP reduction,self,0.0004481480431572
+s2ds_crack,cfd,fp_rate,Overall FP reduction,self,0.0018451633338162
+s2ds_crack,crack500,fp_rate,Overall FP reduction,self,0.0316742328285185
+s2ds_crack,crackls315,fp_rate,Overall FP reduction,self,-7.343385338006748e-05
+s2ds_crack,cracktree260,fp_rate,Overall FP reduction,self,-0.0007460179566628
+cfd,crack500,hard_bg_fp_rate,Hard-FP reduction,self,0.0392319945225893
+cfd,crackls315,hard_bg_fp_rate,Hard-FP reduction,self,-8.844890563096679e-05
+cfd,cracktree260,hard_bg_fp_rate,Hard-FP reduction,self,-0.0010122376156401
+cfd,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,self,-0.0005299405495934
+crack500,cfd,hard_bg_fp_rate,Hard-FP reduction,self,-0.0002779907659546
+crack500,crackls315,hard_bg_fp_rate,Hard-FP reduction,self,-0.000271331538513
+crack500,cracktree260,hard_bg_fp_rate,Hard-FP reduction,self,0.0019228090495033
+crack500,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,self,-0.00115141096671
+crackls315,cfd,hard_bg_fp_rate,Hard-FP reduction,self,-0.002312513317049
+crackls315,crack500,hard_bg_fp_rate,Hard-FP reduction,self,0.031597015413707
+crackls315,cracktree260,hard_bg_fp_rate,Hard-FP reduction,self,-0.0005218930654144
+crackls315,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,self,-0.0009787374113462
+cracktree260,cfd,hard_bg_fp_rate,Hard-FP reduction,self,-0.0012693208378822
+cracktree260,crack500,hard_bg_fp_rate,Hard-FP reduction,self,0.0050095504044507
+cracktree260,crackls315,hard_bg_fp_rate,Hard-FP reduction,self,-0.0002908910703933
+cracktree260,s2ds_crack,hard_bg_fp_rate,Hard-FP reduction,self,-0.0010910234681658
+s2ds_crack,cfd,hard_bg_fp_rate,Hard-FP reduction,self,0.0018406927211448
+s2ds_crack,crack500,hard_bg_fp_rate,Hard-FP reduction,self,0.031668265068182
+s2ds_crack,crackls315,hard_bg_fp_rate,Hard-FP reduction,self,0.0002656135809692
+s2ds_crack,cracktree260,hard_bg_fp_rate,Hard-FP reduction,self,-0.0005761953705587

@@ -1,0 +1,131 @@
+{
+  "core_conclusion": "V6 pairing changes only a valid bounded support while preserving surrounding benchmark and field backgrounds.",
+  "archetype": "image plate + integrity control",
+  "backend": "Python/matplotlib only",
+  "sample_set_changed": true,
+  "field_replacements": {
+    "crackls315_to_rdd2022_field": {
+      "old": "000226",
+      "new": "000254",
+      "candidate_rank": 2
+    },
+    "cfd_to_rdd2022_field": {
+      "old": "000098",
+      "new": "000252",
+      "candidate_rank": 3
+    }
+  },
+  "model_rerun_required": false,
+  "field_display_change": "Both RDD2022 rows use a fixed 224 x 224-pixel injection-centred crop across all six evidence columns; a small full-scene inset preserves placement context.",
+  "rows": [
+    {
+      "sample_id": "cfd_to_s2ds_crack/train/000003",
+      "display": "full_frame",
+      "crop_xyxy": null,
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    },
+    {
+      "sample_id": "crack500_to_crackls315/train/000009",
+      "display": "full_frame",
+      "crop_xyxy": null,
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    },
+    {
+      "sample_id": "crackls315_to_cfd/train/000135",
+      "display": "full_frame",
+      "crop_xyxy": null,
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    },
+    {
+      "sample_id": "cracktree260_to_crack500/train/000476",
+      "display": "full_frame",
+      "crop_xyxy": null,
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    },
+    {
+      "sample_id": "s2ds_crack_to_cracktree260/train/000006",
+      "display": "full_frame",
+      "crop_xyxy": null,
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    },
+    {
+      "sample_id": "crackls315_to_rdd2022_field/train/000254",
+      "display": "matched_field_crop",
+      "crop_xyxy": [
+        0,
+        271,
+        224,
+        495
+      ],
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    },
+    {
+      "sample_id": "cfd_to_rdd2022_field/train/000252",
+      "display": "matched_field_crop",
+      "crop_xyxy": [
+        70,
+        264,
+        294,
+        488
+      ],
+      "support_ignore_overlap": 0.0,
+      "outside_support_changed": 0,
+      "target_labels_used": false,
+      "outcome_metrics_used": false
+    }
+  ],
+  "checks": {
+    "seven_frozen_qc_passed_pairs_retained": true,
+    "field_crop_identical_across_columns": true,
+    "all_support_ignore_overlap_zero": true,
+    "all_outside_support_change_zero": true,
+    "target_labels_not_used": true,
+    "outcome_metrics_not_used": true,
+    "all_pass": true
+  },
+  "outputs": {
+    "png": {
+      "sha256": "f72432f6fb2cd89b6e1786bcfaa4ab8eede9b4914ca33eca02534dff45ca1217",
+      "bytes": 2485212,
+      "file": "fig12_scale_consistent.png"
+    },
+    "pdf": {
+      "sha256": "1626c6bd834a0b2a9767f5b74d2d61c60a2ed0dc7bbdea7edcb079c10605ce5e",
+      "bytes": 491857,
+      "file": "fig12_scale_consistent.pdf"
+    },
+    "svg": {
+      "sha256": "b43b938e447e8d0657da19461e499c95fe296fda2f18e0d9e83f2858c2b77def",
+      "bytes": 723049,
+      "file": "fig12_scale_consistent.svg"
+    },
+    "tiff": {
+      "sha256": "b019481fc574b0914495a84cc6284654bbdafe4a4be2c551dc4fd7927118da26",
+      "bytes": 85536206,
+      "file": "fig12_scale_consistent.tiff"
+    }
+  },
+  "selection_csv": {
+    "sha256": "ee6ca6380024a784d6de72dfec148ccf01fb77fb352ddde3627485ee6acbf5fd",
+    "rows": 7,
+    "file": "fig12_scale_consistent_selection.csv"
+  }
+}

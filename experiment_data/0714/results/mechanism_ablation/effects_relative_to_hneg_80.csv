@@ -1,0 +1,81 @@
+variant,variant_label,source,target,metric,effect
+h_pair_no_cf,Paired H-neg,cfd,s2ds_crack,dice,0.0099545116856869
+h_pair_no_cf,Paired H-neg,crack500,crackls315,dice,0.0072818104163527
+h_pair_no_cf,Paired H-neg,crackls315,cfd,dice,-0.0015816733970704
+h_pair_no_cf,Paired H-neg,cracktree260,crack500,dice,0.0004726305689294
+h_pair_no_cf,Paired H-neg,s2ds_crack,cracktree260,dice,-0.0026544521240118
+h_pair_no_cf,Paired H-neg,cfd,s2ds_crack,cldice,0.0020487734990947
+h_pair_no_cf,Paired H-neg,crack500,crackls315,cldice,0.0024457877256316
+h_pair_no_cf,Paired H-neg,crackls315,cfd,cldice,-0.0001616394855905
+h_pair_no_cf,Paired H-neg,cracktree260,crack500,cldice,0.0016138755996379
+h_pair_no_cf,Paired H-neg,s2ds_crack,cracktree260,cldice,-0.0013412619727737
+h_pair_no_cf,Paired H-neg,cfd,s2ds_crack,boundary_f1,0.009166565334617
+h_pair_no_cf,Paired H-neg,crack500,crackls315,boundary_f1,0.0140929937377189
+h_pair_no_cf,Paired H-neg,crackls315,cfd,boundary_f1,-0.0010189357533894
+h_pair_no_cf,Paired H-neg,cracktree260,crack500,boundary_f1,-0.0008580835805631
+h_pair_no_cf,Paired H-neg,s2ds_crack,cracktree260,boundary_f1,-0.000926031149172
+h_pair_no_cf,Paired H-neg,cfd,s2ds_crack,hard_bg_fp_rate,0.0011023495827379
+h_pair_no_cf,Paired H-neg,crack500,crackls315,hard_bg_fp_rate,6.099114215143346e-05
+h_pair_no_cf,Paired H-neg,crackls315,cfd,hard_bg_fp_rate,-0.0001746014621652
+h_pair_no_cf,Paired H-neg,cracktree260,crack500,hard_bg_fp_rate,0.0008221372694195
+h_pair_no_cf,Paired H-neg,s2ds_crack,cracktree260,hard_bg_fp_rate,-0.0001770404537714
+h_pair_neg_cf,+ CF consistency,cfd,s2ds_crack,dice,0.0065503079906685
+h_pair_neg_cf,+ CF consistency,crack500,crackls315,dice,0.0073028866229435
+h_pair_neg_cf,+ CF consistency,crackls315,cfd,dice,-0.0015839698699263
+h_pair_neg_cf,+ CF consistency,cracktree260,crack500,dice,-0.0038750283649474
+h_pair_neg_cf,+ CF consistency,s2ds_crack,cracktree260,dice,-0.0026810954247617
+h_pair_neg_cf,+ CF consistency,cfd,s2ds_crack,cldice,0.0014383863428774
+h_pair_neg_cf,+ CF consistency,crack500,crackls315,cldice,0.0022050059703886
+h_pair_neg_cf,+ CF consistency,crackls315,cfd,cldice,-0.0001253607005087
+h_pair_neg_cf,+ CF consistency,cracktree260,crack500,cldice,-0.0017516652760833
+h_pair_neg_cf,+ CF consistency,s2ds_crack,cracktree260,cldice,-0.0013189165835253
+h_pair_neg_cf,+ CF consistency,cfd,s2ds_crack,boundary_f1,0.0067759300763807
+h_pair_neg_cf,+ CF consistency,crack500,crackls315,boundary_f1,0.0143030035362994
+h_pair_neg_cf,+ CF consistency,crackls315,cfd,boundary_f1,-0.001034915515682
+h_pair_neg_cf,+ CF consistency,cracktree260,crack500,boundary_f1,-0.0002637316677528
+h_pair_neg_cf,+ CF consistency,s2ds_crack,cracktree260,boundary_f1,-0.0009877259770231
+h_pair_neg_cf,+ CF consistency,cfd,s2ds_crack,hard_bg_fp_rate,0.0008103787882694
+h_pair_neg_cf,+ CF consistency,crack500,crackls315,hard_bg_fp_rate,6.917064275316679e-05
+h_pair_neg_cf,+ CF consistency,crackls315,cfd,hard_bg_fp_rate,-0.0001723022526692
+h_pair_neg_cf,+ CF consistency,cracktree260,crack500,hard_bg_fp_rate,0.0019545799628999
+h_pair_neg_cf,+ CF consistency,s2ds_crack,cracktree260,hard_bg_fp_rate,-0.0001798185927056
+h_pair_neg_cf_fp,+ FP-aware loss,cfd,s2ds_crack,dice,0.0087426783945447
+h_pair_neg_cf_fp,+ FP-aware loss,crack500,crackls315,dice,0.0070348698121311
+h_pair_neg_cf_fp,+ FP-aware loss,crackls315,cfd,dice,-0.0015699009890114
+h_pair_neg_cf_fp,+ FP-aware loss,cracktree260,crack500,dice,-0.0038845096013779
+h_pair_neg_cf_fp,+ FP-aware loss,s2ds_crack,cracktree260,dice,-0.002717646782556
+h_pair_neg_cf_fp,+ FP-aware loss,cfd,s2ds_crack,cldice,0.0009724537360179
+h_pair_neg_cf_fp,+ FP-aware loss,crack500,crackls315,cldice,0.0009419505585356
+h_pair_neg_cf_fp,+ FP-aware loss,crackls315,cfd,cldice,-0.0001164325861044
+h_pair_neg_cf_fp,+ FP-aware loss,cracktree260,crack500,cldice,-0.0017418062677172
+h_pair_neg_cf_fp,+ FP-aware loss,s2ds_crack,cracktree260,cldice,-0.0013105554079165
+h_pair_neg_cf_fp,+ FP-aware loss,cfd,s2ds_crack,boundary_f1,0.0082021333958067
+h_pair_neg_cf_fp,+ FP-aware loss,crack500,crackls315,boundary_f1,0.0137790244134552
+h_pair_neg_cf_fp,+ FP-aware loss,crackls315,cfd,boundary_f1,-0.0010010814424852
+h_pair_neg_cf_fp,+ FP-aware loss,cracktree260,crack500,boundary_f1,-0.0002760609603138
+h_pair_neg_cf_fp,+ FP-aware loss,s2ds_crack,cracktree260,boundary_f1,-0.0009892472387346
+h_pair_neg_cf_fp,+ FP-aware loss,cfd,s2ds_crack,hard_bg_fp_rate,0.0010093025740549
+h_pair_neg_cf_fp,+ FP-aware loss,crack500,crackls315,hard_bg_fp_rate,6.551972541820011e-05
+h_pair_neg_cf_fp,+ FP-aware loss,crackls315,cfd,hard_bg_fp_rate,-0.0001723022526692
+h_pair_neg_cf_fp,+ FP-aware loss,cracktree260,crack500,hard_bg_fp_rate,0.0019594149755068
+h_pair_neg_cf_fp,+ FP-aware loss,s2ds_crack,cracktree260,hard_bg_fp_rate,-0.0001820670312843
+full_clean,Full system,cfd,s2ds_crack,dice,0.0085968923400121
+full_clean,Full system,crack500,crackls315,dice,0.0072270499298511
+full_clean,Full system,crackls315,cfd,dice,-0.0015719952003433
+full_clean,Full system,cracktree260,crack500,dice,-0.0038979063767365
+full_clean,Full system,s2ds_crack,cracktree260,dice,-0.002426480584298
+full_clean,Full system,cfd,s2ds_crack,cldice,0.000855493481768
+full_clean,Full system,crack500,crackls315,cldice,-0.0020635285179376
+full_clean,Full system,crackls315,cfd,cldice,-0.0001063650245236
+full_clean,Full system,cracktree260,crack500,cldice,-0.0017182191355513
+full_clean,Full system,s2ds_crack,cracktree260,cldice,-0.001060670940983
+full_clean,Full system,cfd,s2ds_crack,boundary_f1,0.0080933467512278
+full_clean,Full system,crack500,crackls315,boundary_f1,0.0138783386395999
+full_clean,Full system,crackls315,cfd,boundary_f1,-0.0009754326535975
+full_clean,Full system,cracktree260,crack500,boundary_f1,-0.0002453033089179
+full_clean,Full system,s2ds_crack,cracktree260,boundary_f1,-0.0008401768913136
+full_clean,Full system,cfd,s2ds_crack,hard_bg_fp_rate,0.0009918616817604
+full_clean,Full system,crack500,crackls315,hard_bg_fp_rate,7.894502268249995e-05
+full_clean,Full system,crackls315,cfd,hard_bg_fp_rate,-0.0001733602018348
+full_clean,Full system,cracktree260,crack500,hard_bg_fp_rate,0.0019703587276288
+full_clean,Full system,s2ds_crack,cracktree260,hard_bg_fp_rate,-0.000169873225582

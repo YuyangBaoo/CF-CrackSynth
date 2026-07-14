@@ -1,33 +1,18 @@
-# Result Summaries
+# 0714 result evidence
 
-This folder contains selected final CSV/JSON summaries from the packaged
-CF-CrackSynth experiments.
+The superseded V4/V5 summary tables previously stored in this directory have
+been removed. The auditable 0714 V6 evidence is now organized under
+[experiment_data/0714/results](../../experiment_data/0714/results).
 
-Included files:
+Start with:
 
-- `baseline_mean_std_by_source_method_target.csv`
-- `ours_mean_std_by_source_target.csv`
-- `ablation_mean_std_by_cell_variant.csv`
-- `ours_vs_best_baseline_by_source_target.csv`
-- `verification_summary.json`
+- [main benchmark](../../experiment_data/0714/results/main_benchmark/);
+- [independent FROC](../../experiment_data/0714/results/independent_froc/);
+- [RDD2022 stress test](../../experiment_data/0714/results/rdd2022_stress_test/);
+- [E3 mechanism experiment](../../experiment_data/0714/results/mechanism_ablation/); and
+- [pair-validity QC](../../experiment_data/0714/results/pair_validity/).
 
-The verification summary reports:
-
-- `450` baseline rows across three seeds.
-- `75` Ours rows across three seeds and 25 source-target cells.
-- Dice wins over the best baseline in `22/25` cells.
-- clDice wins over the best baseline in `16/25` cells.
-- pixel AP wins over the best baseline in `20/25` cells.
-
-These summaries are evidence artifacts. Reproduce the paper tables by running
-the full protocol with the external datasets and exact configs.
-
-Related manuscript figures are stored in [`../../assets`](../../assets):
-
-- `fig06_baseline_comparison.png`
-- `fig07_source_target_gains.png`
-- `fig08_target_summary.png`
-- `fig09_statistical_summary.png`
-- `fig10_ablation_summary.png`
-- `fig11_hard_negative_examples.png`
-- `fig12_counterfactual_mechanism.png`
+The snapshot is a release candidate. Its quantitative checks pass, but the
+publication blockers listed in
+[publication_readiness.json](../../experiment_data/0714/metadata/publication_readiness.json)
+remain open.

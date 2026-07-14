@@ -4,13 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cf-cracksynth"
-version = "0.1.0"
-description = "Counterfactual crack synthesis and hard-negative learning for cross-domain crack segmentation."
+version = "0.2.0rc1"
+description = "CF-CrackGuard research code and 0714 release-candidate evidence for cross-domain crack segmentation."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-  {name = "Yuyang Bao"}
+  {name = "Baoxian Li"},
+  {name = "Yuyang Bao"},
+  {name = "Si Chen"},
+  {name = "Longsheng Bao"},
+  {name = "Jiakang Zhao"},
+  {name = "Ling Yu"},
+  {name = "Yang Jing"}
 ]
 dependencies = [
   "PyYAML>=6.0",
