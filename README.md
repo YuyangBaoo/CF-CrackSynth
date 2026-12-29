@@ -1,286 +1,38 @@
 # CF-CrackSynth
 
-[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Results](https://img.shields.io/badge/results-release%20tables-informational)](docs/results/README.md)
+**Do two aligned views help a segmenter learn more than the inserted labels alone?** This repository contains the controlled evaluation of that question and the earlier demonstration from which it grew.
 
-Official research-code layout for **CF-CrackSynth**, a counterfactual crack
-synthesis and hard-negative learning framework for cross-domain infrastructure
-crack segmentation.
+[Study and reproduction guide](study/) · [Results by source and target](study/records/analysis/A/direction.csv) · [First CiF decisions](study/records/analysis/C/decision.csv) · [Split map](study/records/catalog/CPENG9187-INDEX.csv) · [Pair replay](study/records/PAIR_REPLAY.md)
 
-The repository follows the same public-release style as `TRACE-SAM`: a small
-root directory, importable Python package, reproducible configs, lightweight
-demo assets, documented dataset protocol, and selected paper-result summaries.
-Full datasets, generated counterfactual samples, checkpoints, and private
-experiment runs are intentionally excluded from git.
+## Recalculate the main comparisons
 
-## Method Summary
+From a clone of this repository, run the following command with Python 3.11 or newer. It needs no graphics processor, network request, image files or third-party packages.
 
-CF-CrackSynth uses labeled source-domain crack data and unlabeled target-domain
-images to build paired counterfactual training samples:
+~~~sh
+python -B study/check.py
+~~~
 
-- `I0`: a target-domain hard-negative background without injected cracks.
-- `I+`: the same background after crack injection.
-- `M`: the crack mask used for injection and segmentation supervision.
+The check verifies the archived inputs, repeats the selection on separate development data, checks the S2DS split, reads 6,400 intervention records and reconstructs the contrasts from individual outcomes. It also checks equal realized false-region counts within matched comparisons. The experiment archive distinguishes numerical reproduction from fitting the models.
 
-The segmenter is trained with source real samples, positive counterfactual
-samples, negative background samples, and outside-mask consistency so that it
-learns crack-specific visual evidence rather than texture shortcuts such as
-shadows, joints, stains, and rough background lines.
+## What changes at equal pixel false-positive rate?
 
-## Method Overview
+The entries below are pixel recall in percent at a 1% pixel false-positive rate. The final column is the difference in percentage points between the two versions that see identical insertions. Rounding follows aggregation.
 
-<p align="center">
-  <a href="assets/fig01_hard_negative_supervision.png">
-    <img src="assets/fig01_hard_negative_supervision.png" alt="Hard-negative false-positive constrained supervision" width="100%">
-  </a>
-</p>
+| Evaluation | Hard negatives | Labeled insertion | Paired losses | Added by the two losses |
+|---|---:|---:|---:|---:|
+| Twenty transfers, real-only starts | 27.284 | 32.620 | 32.690 | +0.070 |
+| Twenty transfers, archived mixed starts | 64.234 | 63.223 | 63.178 | −0.045 |
+| Twenty transfers, matched mixed starts and screens | 54.696 | 51.974 | 51.923 | −0.051 |
+| Released U-MiT starting point | 62.744 | 49.551 | 49.293 | −0.258 |
+| First CiF evaluation, 480 photographs | 3.017 | 2.905 | 2.906 | +0.001 |
+| Later DeepCrack evaluation, 236 images | 34.193 | 43.887 | 43.962 | +0.075 |
 
-**Hard-negative constrained motivation.** The method is designed to improve
-cross-domain Dice while keeping hard-background false positives under a
-deployment-oriented budget.
+The largest real-only change occurs before the pixel comparisons are added. Its sign depends on the initial model and training bank. Neither compound superiority criterion passed on the initial CiF sample. The later study and the diagnostics cannot replace that first result. None of these numbers establishes inspection safety.
 
-<p align="center">
-  <a href="assets/fig02_counterfactual_learning_pipeline.png">
-    <img src="assets/fig02_counterfactual_learning_pipeline.png" alt="Counterfactual learning and hard-negative mining" width="100%">
-  </a>
-</p>
+## Earlier demonstration
 
-**CF-CrackSynth framework.** The pipeline converts public crack datasets into a
-common manifest protocol, mines unlabeled target-domain hard-negative
-backgrounds, builds source crack mask banks, synthesizes counterfactual
-crack-free/crack-injected pairs, and trains a segmenter with counterfactual
-consistency.
+The [legacy guide](LEGACY.md) preserves the original tools, images and benchmark summaries. The original target-dependent settings used benchmark feedback. Those results cannot be interpreted as held-out estimates. Use `study/` to reproduce the controlled experiments. Existing paths for the demonstration remain available.
 
-## Release Contents
+## Data and rights
 
-```text
-CF-CrackSynth/
-  assets/                         # manuscript figures and qualitative assets
-  checkpoints/
-    README.md
-    manifest.json
-  configs/
-    demo_cpu.yaml
-    paper_cf_cracksynth.yaml
-    datasets.yaml
-    label_protocol.yaml
-    ablations/generated/
-  demo_data/
-    README.md
-    manifest.csv                  # generated by tools/make_demo_dataset.py
-  docs/
-    DATASET_PROTOCOL.md
-    MODEL_CARD.md
-    THIRD_PARTY_NOTICES.md
-    results/                      # selected final CSV summaries
-  scripts/
-    run_cf_cracksynth.sh
-    run_cf_cracksynth.ps1
-  cf_cracksynth/
-    data/                         # converters and topology controls
-    evaluation/                   # metric helpers
-    generation/                   # counterfactual generation namespace
-    scripts/                      # train/evaluate/generate command modules
-    training/
-    utils/
-  tools/                          # user-facing command wrappers
-  CITATION.cff
-  requirements.txt
-  pyproject.toml
-```
-
-## Installation
-
-```bash
-git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
-cd CF-CrackSynth
-
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-```
-
-Windows PowerShell:
-
-```powershell
-git clone https://github.com/YuyangBaoo/CF-CrackSynth.git
-cd CF-CrackSynth
-
-py -3.10 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-pip install -e .
-```
-
-Install the PyTorch build that matches your CUDA version before running full
-training jobs.
-
-## Quick Smoke Test
-
-The demo data are synthetic toy cracks for software-path verification only.
-They are not used for paper metrics.
-
-```bash
-python tools/make_demo_dataset.py --out demo_data --image-size 96 --overwrite
-python -m cf_cracksynth.scripts.validate_canonical --manifest demo_data/manifest.csv --csv-manifest
-python tools/run_full_pipeline.py --config configs/demo_cpu.yaml --device cpu --dry-run
-```
-
-PowerShell wrapper:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\run_cf_cracksynth.ps1 -Preset dry -Device cpu
-```
-
-## Dataset Protocol
-
-All public benchmarks are converted into project-relative manifests instead of
-being read directly from raw folders. See
-[docs/DATASET_PROTOCOL.md](docs/DATASET_PROTOCOL.md).
-
-Large datasets should be placed under `database/raw/` locally and must not be
-committed to git.
-
-## Main Workflow
-
-Prepare canonical manifests:
-
-```bash
-python -m cf_cracksynth.scripts.convert_dataset --dataset cfd --config configs/datasets.yaml
-python -m cf_cracksynth.scripts.convert_dataset --dataset s2ds_crack --config configs/datasets.yaml
-```
-
-Mine target-domain hard negatives:
-
-```bash
-python -m cf_cracksynth.scripts.mine_hard_negatives \
-  --target-manifest database/canonical/manifests/s2ds_crack.jsonl \
-  --out-dir runs/hard_negatives/s2ds_crack
-```
-
-Generate counterfactual copy-blend pairs:
-
-```bash
-python -m cf_cracksynth.scripts.generate_cf_pairs \
-  --background-manifest runs/hard_negatives/s2ds_crack/manifest.jsonl \
-  --mask-bank runs/mask_bank/cfd \
-  --out-dir runs/cf_pairs/cfd_to_s2ds_crack
-```
-
-Train the counterfactual segmenter:
-
-```bash
-python -m cf_cracksynth.scripts.train_counterfactual_segmenter \
-  --source-manifest database/canonical/manifests/cfd.jsonl \
-  --target-manifest database/canonical/manifests/s2ds_crack.jsonl \
-  --cf-manifest runs/cf_pairs/cfd_to_s2ds_crack/manifest.jsonl \
-  --out-dir runs/train/cfd_to_s2ds_crack_full \
-  --epochs 100 \
-  --batch-size 16 \
-  --augment \
-  --neg-weight 0.5 \
-  --consistency-weight 0.5
-```
-
-## Results
-
-Selected final summaries are included under [docs/results](docs/results).
-The final result package used three seeds over five source datasets and five
-target datasets.
-
-From the packaged verification summary:
-
-- Baseline rows: `450`
-- Ours rows: `75`
-- Source-target cells: `25`
-- Ours vs best baseline Dice wins: `22/25`
-- Ours vs best baseline clDice wins: `16/25`
-- Ours vs best baseline pixel AP wins: `20/25`
-
-These CSVs are release evidence, not a replacement for rerunning the full
-protocol with the external datasets and exact training environment.
-
-### Result Figures
-
-<p align="center">
-  <a href="assets/fig06_baseline_comparison.png">
-    <img src="assets/fig06_baseline_comparison.png" alt="Baseline comparison" width="100%">
-  </a>
-</p>
-
-**Baseline comparison.** Summary of the public baselines and CF-CrackSynth
-under the unified evaluation protocol.
-
-<p align="center">
-  <a href="assets/fig07_source_target_gains.png">
-    <img src="assets/fig07_source_target_gains.png" alt="Source-target gains" width="100%">
-  </a>
-</p>
-
-**Source-target gains.** Cross-domain improvements across the five-dataset
-source-target matrix.
-
-<p align="center">
-  <a href="assets/fig08_target_summary.png">
-    <img src="assets/fig08_target_summary.png" alt="Target-domain summary" width="100%">
-  </a>
-</p>
-
-**Target-domain summary.** Target-wise performance profile over the formal
-benchmark datasets.
-
-<p align="center">
-  <a href="assets/fig09_statistical_summary.png">
-    <img src="assets/fig09_statistical_summary.png" alt="Statistical summary" width="100%">
-  </a>
-</p>
-
-**Statistical summary.** Aggregate evidence across seeds, datasets, and
-metrics.
-
-<p align="center">
-  <a href="assets/fig10_ablation_summary.png">
-    <img src="assets/fig10_ablation_summary.png" alt="Ablation summary" width="100%">
-  </a>
-</p>
-
-**Ablation summary.** Module-wise reductions for the formal ablation variants.
-
-<p align="center">
-  <a href="assets/fig11_hard_negative_examples.png">
-    <img src="assets/fig11_hard_negative_examples.png" alt="Hard-negative examples" width="100%">
-  </a>
-</p>
-
-**Hard-negative examples.** Typical target-domain confounders used to motivate
-hard-negative mining.
-
-<p align="center">
-  <a href="assets/fig12_counterfactual_mechanism.png">
-    <img src="assets/fig12_counterfactual_mechanism.png" alt="Counterfactual examples" width="100%">
-  </a>
-</p>
-
-**Counterfactual examples.** Crack-free/crack-injected pairs and masks used to
-explain the supervision signal.
-
-## Checkpoints
-
-No trained weights are committed. Place local weights under `checkpoints/` or
-pass explicit paths through the YAML configs.
-
-## Third-party Code and Data
-
-This release contains wrappers and protocol files for public crack datasets and
-comparison methods, but it does not redistribute raw datasets or pretrained
-weights. See [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md).
-
-## License
-
-CF-CrackSynth-specific source code and release metadata are provided under the
-MIT License. Third-party datasets and baseline repositories retain their own
-licenses.
+The repository includes author-written code, research measurements, checksums and reconstruction records. Obtain original photographs, annotations, CSF data and the independent U-MiT weights directly from their providers. See the [data guide](study/records/RESTORE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md). The MIT license applies to the project code. Upstream materials retain their own conditions.

@@ -1,5 +1,7 @@
 # Checkpoints
 
+> Legacy demonstration. These files document an earlier benchmark-informed procedure. See the [controlled study](../study/) for the fixed protocol and reanalysis.
+
 No model weights are committed to this repository.
 
 Expected local placement:

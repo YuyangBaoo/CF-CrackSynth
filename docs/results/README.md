@@ -1,5 +1,7 @@
 # Result Summaries
 
+> Legacy demonstration. These files document an earlier benchmark-informed procedure. See the [controlled study](../../study/) for the fixed protocol and reanalysis.
+
 This folder contains selected final CSV/JSON summaries from the packaged
 CF-CrackSynth experiments.
 

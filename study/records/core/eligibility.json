@@ -1,0 +1,21 @@
+{
+  "project": "CPENG-9187",
+  "revision_design": "phase 3 validation feasibility, internal not registry",
+  "created_before": "retained validation on other 18 transfers",
+  "development_exposed": [
+    [
+      "cracktree260",
+      "crack500"
+    ],
+    [
+      "cfd",
+      "s2ds_crack"
+    ]
+  ],
+  "tuning": "Fixed TUT real only K=64 rho=1. The new observer uses 64 RGB scenes with no interpolation. Neither rho nor cap retuned. Pre-existing benchmark development is disclosed.",
+  "population": "Off-diagonal source-only real final-epoch seed 0, grouped training and retained target validation, 20 total including 2 development transfers; never benchmark test here.",
+  "model": "probe: 5-scale lowest positive dark ridge energy surplus (maximum on nonpositive), preselected 4×4 widths and attenuation at 64 unique target training scenes, no target labels, displacement mean of 13 channels, unit-background-scale nonnegative covariance-adjusted direction with standardized diagonal ridge 0.1; score link native .99-centered, source validation thresholds only. Mean is invariant to re-pairing for fixed samples. Unit-direction control depends on pairing.",
+  "gate": "Other 18, paired probe minus grouped anchor. Require finite results, no data failure, mean delta recall at FPR .01 > .02, wins >=10, median delta AP >=0, mean delta recall positive in >=2 targets and leave CRACK500 out mean >=0. Also report automatic ridge detector and simple controls. Failure removes broad method claim. Evaluation and reviewer comparisons stand on their own.",
+  "scope": "Conditional validation feasibility, never prospective or confirmatory. No external testing until weights, thresholds and code are fixed.",
+  "selection": "No target-specific coefficient, scale or checkpoint search. Report all 20 including failures. Source model sees only its train split. Source validation for deployment grid 0.10:0.05:0.90. One training seed until feasibility is assessed."
+}

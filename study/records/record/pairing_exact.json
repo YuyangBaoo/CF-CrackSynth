@@ -1,0 +1,25 @@
+{
+  "cases": 31250,
+  "levels": [
+    0,
+    2,
+    5,
+    8,
+    10
+  ],
+  "permutation_assignments": 250000,
+  "signs_of_G_minus_J": {
+    "absolute": {
+      "negative": 5880,
+      "positive": 6120,
+      "zero": 3625
+    },
+    "hinge": {
+      "negative": 5928,
+      "positive": 6252,
+      "zero": 3445
+    }
+  },
+  "units": "integer tenths, sixfold weight, shared loss denominator omitted",
+  "values_with_both_gradients": 62500
+}

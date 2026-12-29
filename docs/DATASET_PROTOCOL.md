@@ -1,5 +1,7 @@
 # Dataset Protocol
 
+> Legacy demonstration. These files document an earlier benchmark-informed procedure. See the [controlled study](../study/) for the fixed protocol and reanalysis.
+
 CF-CrackSynth uses project-relative manifest files as the only training and
 evaluation interface.
 

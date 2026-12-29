@@ -1,0 +1,134 @@
+{
+  "paper": "CPENG-9187",
+  "phase": "internal record after two pilot validation directions, before historical test rerun and independent CiF test access",
+  "precedence": "Supersedes the earlier exploratory planning decisions where noted. Source training, global development selection and controlled loss are carried over from protocol.json.",
+  "family": "reassessment of paired supervision and perturbation calibration",
+  "original_fixed": {
+    "fusion": 1,
+    "cap": 64,
+    "source_validation": "TUT only, 45 source-dev entries, three seeds, maximize mean R@1%, within 0.001 use smaller K then rho. No retuning on a destination.",
+    "anchor_rule": "train-only grouped real, AdamW 0.001 x 120 epochs, batch 16, final epoch",
+    "training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "ranking": 1,
+    "screening": 0,
+    "role_restriction": "No target training labels in estimation, no test data for fitting or selection."
+  },
+  "pilot": "eligibility.json records the previously fixed single-seed validation gate. The historical collection was already used for development in previous versions. All five historical domains remain retrospective.",
+  "historical": {
+    "A": [
+      "anchor",
+      "H",
+      "H_edge",
+      "native_H",
+      "v6_unlinked",
+      "v6",
+      "st",
+      "replay",
+      "random_v6",
+      "v6_no_zero",
+      "random_H",
+      "native_random_H",
+      "native_random_plain_negative",
+      "probe_H"
+    ],
+    "analytic": [
+      "probe",
+      "ridge",
+      "brightness",
+      "pyramid",
+      "equal",
+      "photo",
+      "net_only",
+      "native_mean",
+      "angular",
+      "permuted",
+      "response_noise",
+      "fixed_width"
+    ],
+    "B": [
+      "anchor",
+      "H",
+      "H_edge",
+      "native_H",
+      "v6_unlinked",
+      "v6",
+      "st",
+      "replay",
+      "random_v6"
+    ],
+    "B_context": "Conditional historical plus 40000 CSF pairs, 64 additional CSF training IDs for replay. No independence claim.",
+    "fallback": "Log rendering or eligibility failure and keep the frozen source model for affected arms. No substitution of directions. Other failures require transparent technical repair.",
+    "scope": "20 directed off-diagonal cells x seed 0,1,2. Aggregate within a model, then average models. Equal cell weight. Target and leave-one-target-out. Source validation Dice thresholds only, both empty skipped, grid 0.10 to 0.90 by 0.05, smallest maximizing.",
+    "budget": "pixel R and P at 0.005,0.01,0.02, exact interpolated ties and feasible sensitivity, exact non-interpolated AP, deployment Dice, clDice, BF1, P/R/FPR. 512 grid regional legacy (9 steps) and fixed candidate queue, budgets 1 to 6, retain coverage, no extrapolation.",
+    "contrasts": [
+      "v6 minus H",
+      "v6 minus v6_unlinked",
+      "probe minus anchor",
+      "probe minus probe_H",
+      "probe minus ridge"
+    ],
+    "secondary": "All other paired deltas are descriptive. Preserve negative results. No claims based on selective targets.",
+    "uncertainty": "Retrospective descriptive interval 2000 resamples of parent IDs within each target (seed 9187 + target index), equal routes and seeds, exact floats and ties. Paired disagreement over seeds reported separately."
+  },
+  "observer": {
+    "source": "Frozen U-Net at three resolutions. 64 target RGB training scenes by hash without replacement. Source training mask silhouettes only. Threshold calibrated on source validation after estimation.",
+    "readout": "13 raw descriptors. Lowest positive signed dark/bright squared ridge excess over flank distances 2,4,8,16,32. Lowest maximizer on no positive. Four widths (0.55,0.75,1,1.35) times stride x four attenuation levels (0.14,0.24,0.36,0.52), four scenes per cell. 128 paired core positions, 512 random native positions per scene. Nonnegative covariance-adjusted mean with ridge 0.1 after native standardization. If degenerate use the first network feature and flag. The mean is invariant under re-pairing.",
+    "link": "sigmoid centered at native score 0.99 quantile, divided by native SD. No probability-calibration assumption, upper-tail reference contains possible positives.",
+    "attribution": "Ordinary mean plus covariance of native descriptors does not depend on alignment once all sampled vectors are fixed. Report numerical permutation check, variance of scene differences relative to random pairing, angular per-pixel contrast and fixed cross-scene shift. Do not attribute all detector gains to pairing."
+  },
+  "cif": {
+    "preselected_shards": "panel.json and cif_manifest_source.json, 8 train 20 test full image, unmodified hashes. No replacement. Decode EXIF orientation per HF image loader. Full dimensions must match; otherwise choose raw dimensions if they match the metadata and flag this. Failure when neither fits.",
+    "train": "Only train RGB and non-label context. Cache metadata and selected 256 crop per full image. No training or human annotations commissioned.",
+    "input": "1024 windows at step 768, append last start, edge replicate, bilinear to 256. Bilinear probabilities back to native, equal overlap averaging, discard padded region. No evaluation-time fitting.",
+    "classes": "2,3,4 union versus all other valid. Ignore crowd. Sensitivities 2 and 2+3 with omitted crack types ignored outside kept types. Existing COCO polygons, native reference grid.",
+    "overlap": "Before scoring labels, check display RGB digests, IDs and 24x24 luminance NCC >0.995 against training and six historical data pools. Quarantine conflicts, retain first of any exact repeated test identity by predetermined shard order then ID. No substitutions. Report counts and site overlap and avoid site-independent language.",
+    "panel_arms": [
+      "anchor",
+      "H",
+      "H_edge",
+      "native_H",
+      "v6_unlinked",
+      "v6",
+      "st",
+      "probe_H",
+      "probe",
+      "ridge",
+      "photo",
+      "angular",
+      "permuted"
+    ],
+    "models": "A only. Five fixed real source domains x three fixed seeds. All states, reader, calibration and code fingerprinted before fetching any test shard. One joint assessment. Re-execution of identical models only for technical errors, recorded.",
+    "primary": "Micro R at 1% pixel FPR on all eligible original images for each model, then equal weight over source and seed. Round mean score to nearest uint16 after reconstruction, exact tie ROC and grouped AP at that resolution. Continuous score for deployment.",
+    "contrasts": [
+      [
+        "v6",
+        "H"
+      ],
+      [
+        "v6",
+        "v6_unlinked"
+      ],
+      [
+        "probe",
+        "anchor"
+      ],
+      [
+        "probe",
+        "probe_H"
+      ],
+      [
+        "probe",
+        "ridge"
+      ]
+    ],
+    "interval": "Paired two-sided 99% percentile intervals (five Bonferroni contrasts), 95% descriptive intervals. 10000 parent-image resamples for primary contrasts, seed 9187. Same parent multiplicities across models. Report seed, shard and site sensitivities where estimable, 2000 draws for sensitivities. No positive statistical decision for an interval with missing resamples. Conditional on models and cohort.",
+    "decision": "No paired-supervision benefit claim unless both V6 contrasts have positive 99% lower limits. No strong observer superiority claim unless all three observer comparisons do. Report operational discrepancies, strongest controls and adverse domains even if primary rule passes.",
+    "audit": "Once locked, apply each seed-0 teacher to a deterministic hash-selected window from each eligible full test parent. Four flips and exact old V. Use pre-existing native union resampled with nearest neighbor, exclude padding and crowd. Report V intersect Y divided by Y and by V. Optional diagnostic, never a training input."
+  },
+  "workload": "Added before formal test access. Secondary screening analysis only. Partition each scored parent into a nonoverlapping 16 by 16 array of nearly equal cells. Rank the full cohort by mean unthresholded score per cell, ties by fixed parent and row-major order, inspect exactly 5N cells and 6N sensitivity for N images. Evaluation counts captured reference pixels, reached positive images and cells without annotated cracks. Exclude void pixels in references, never in ranking. Same number of cells, no claim of equal physical area, time or economic savings.",
+  "status": "Internal analysis plan, no public preregistration or claim of external audit. No email, submission or repository publication is authorized by the computation."
+}

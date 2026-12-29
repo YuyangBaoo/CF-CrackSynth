@@ -1,0 +1,231 @@
+{
+ "development": {
+  "cap": 64,
+  "grid_hash": "55560edcb72a03c06318f887a18487b825c5bf6665df9016abf3aa4e5061a43a",
+  "maximum_mean": 0.8054803566352756,
+  "rho": 1,
+  "selected_mean": 0.8045407321623403
+ },
+ "environment": {
+  "cuda": "12.8",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "platform": "Linux-5.15.0-94-generic-x86_64-with-glibc2.35",
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "versions": {
+   "duckdb": "1.4.3",
+   "numpy": "2.3.2",
+   "opencv-python-headless": "4.11.0.86",
+   "pillow": "11.3.0",
+   "pycocotools": "2.0.11",
+   "scikit-image": "0.25.2",
+   "scipy": "1.16.3",
+   "segmentation-models-pytorch": "0.5.0",
+   "timm": "1.0.22",
+   "torch": "2.8.0+cu128",
+   "torchvision": "0.23.0+cu128"
+  }
+ },
+ "feasibility": true,
+ "files": {
+  "anchors.py": "3d4c98d83ab4916391a75ef9924840e9cce412ff4f98573458eb77f4e90b3811",
+  "angular.py": "06b0dc8214defffb40a0f6044891d70ca819f4c20306d5e2822a30ed2d069cfa",
+  "audit_archive.py": "8e26baebfa4ba40ceb7bd49fbfb9520913875e28142c335814aab72d07a095aa",
+  "bridge.py": "2a444e4b647e1c51c1144ea58910a4eae184f228d350eb5543060951cda3bef9",
+  "cif_full.py": "222e0e9d498f2c1f515f23ecb3a39a327116f43db3a85fc9d20895e8aad80f45",
+  "cif_manifest_source.json": "ccfbbca2ac9b52172757588c62dd9fe630e2c1393824b2e4c6b1802dc883281f",
+  "cluster.py": "e1c09efad6b2de1c8cd2550b330bc006736d027e94f7c5917847b61b60101a63",
+  "develop.py": "094d504df7b1ec3c137656b19370a977dd79f9807950ce315b8516d5d951d211",
+  "eligibility.json": "e7f73108d03b126cf191689094c7e227ad3120afea2e1f70e5474fe337c32661",
+  "evaluate.py": "26d69d5ef46377af0d6d2cc50f0bb96575592315fa56381ec571250a67e2d89c",
+  "external_cache.py": "32a65943ce67b7e25a9758e18c99e1e3385c4fdf86940bc721a863c35096a2ba",
+  "external_eval.py": "c808853636a4432ba7c3722c745177f22eddad3c30c1c4c6d7c5cb4ac0efb631",
+  "factorial_loss.py": "d498143a45ab5a52b2411e3599ffcdcf27d67f9c4bc05848deefaf3c9a6e2ea0",
+  "factorial_views.py": "381c97c31075356351be91b4f17bf5031288fe56906c572e873c19abfe370a04",
+  "fastregion.py": "ed3b4d53c55063f28146a45c6b1e0c59a10d7e37de039f8480c339b1c83b4494",
+  "fastscore.py": "11494209ff7159b1bdd6008fd55a02a03d0c7a297c1e77c9f0e63891fdb6ee64",
+  "fingerprint_rgb.py": "fd7a2181ead06188e8c405b8a8175ac8aeaa26fec088d8c077a94b5fef4a4603",
+  "folds.py": "bcb156cc7cf6c5bc444400f7b8bc9a2968f8a5a1390d5c29079acbe7b5530e88",
+  "gate_report.py": "5e94594c8b8b9c9ac0e4a52af7e7813ce3c0522e8850dcb256f41ab255c85ea4",
+  "ground_truth.py": "256147edd5a0182bec05beb2340c2988b0f5d528322930be6ab635369a5fb43b",
+  "intervention.py": "c4368c972a7d868bce8b4415613bb785824c5a3f7c5776fd8297817624310624",
+  "manifest_check.py": "5d0179fa3716ed214b913c8145bef7a34c4af01f42e801b6937a3f24ba49e0bd",
+  "material.py": "bd5cfb0c63c8d8c6b0da46d139c793a731a58c7ab7275e2b5256c6d107127c04",
+  "matrix.py": "3d653a588dfa014b04307b66e91313c9f977051d8eaec96cca62b85e7abd5da3",
+  "metrics_ref.py": "43f732ebf3bc45a8c91b3c28eab72bbd266f91ee6c1a2e07d04471bc1f3f5070",
+  "more_anchors.py": "449b4ce90b67b8056b69a027b6146a82b7f2fa730b67bfeb6079909a3df60fdf",
+  "observer.py": "f0de37bcb3fd0e77f833a6e27aa2806312501e6b176d905a7dd9778b4cc0877e",
+  "paired_roc.py": "20ab08167d7ee6a4bf48a2d88c7e2ace45bdc9e4cd8169fcd935a900e6f85628",
+  "panel.json": "6d3b85f5bb321f7c37ab3d5b6e717ee0b4ef27e55926109a6161a6be2904bd79",
+  "panel_metrics.py": "d9628cd0295dcd9161860329a19e29e3c7401667b9bd3f9d487628d2b5bc3b06",
+  "panel_run.py": "c9fd845789313c15092cb17d5235960eb6e9d74c4c43d1cc53ec1fec5ab5f567",
+  "pilot20.py": "2113311121c4cb8ed31c18afd65c732e11503cee0f112b1703435280782bb5cc",
+  "portable.py": "12989189c4c1851e6abc4c8ca9254923138bc53b79d62903716d26e030ee02c4",
+  "preflight3.py": "3fdb303d050f94de497a11d62142dfe3394f13b21186c0548cf4baa58b0b29fd",
+  "pressure.py": "9aa60b920ac27d3d6e1c0b67fd178dbd26b2c6d060f73fa8deabd659a72af8db",
+  "protocol.json": "85d8b74c07775906085b9cfef737377f8c1a7212cec006365b0a416c5cf87d35",
+  "protocol3.json": "34d1c2437ae32125c564e3533602bb01268d0f94374e1e836c741310c2a48c80",
+  "protocol_checks.py": "76bb4bb32526b9763a2833ca779a3f062222f3b09d49b1b5fd38cba933b13d92",
+  "reviewload.py": "d0ad3c7a40465db62d226cdf03fdf76476097513aaded365c121f1b08b6848af",
+  "ridge.py": "7612f157e6e68cdb4ef450f9a0c998868cfe97b5ef3c48d2733d7b87fda78391",
+  "ruler.py": "cf6a8b801648c192f16045745f6930eff522ebfa5d7f3276898cb7961bd93065",
+  "scalecheck.py": "3d4f679c10075c4f11edf18b99d81b97772e9a7d2d9c76269f7bdfecd5ab024a",
+  "scenes.py": "247cf7b94183464f9e194112197dc6019bd99706fd569c7c61cf34b6e4a5d155",
+  "scorelab.py": "8117b01697f6acfb4299d68e624beb4acd5071aaf7419c989db2601bc0cfb624",
+  "seal.py": "b612796ac30c827b81ccda031fa96df833fa74415663a8b9a659256c7110d0a8",
+  "seal3.py": "9792f230692995d443ce8456da9b5a861c3d3b8bf6906dd803b601e4e9843a50",
+  "spectral.py": "90b6e6186333132f00a6e5e497b04442901a92fdc8da6aae04766ed4a664d08d",
+  "startup.py": "fd1d488c94ac45214ae024d79952edfc13e36a1f71b7c9090415a51e0aa05bba",
+  "summarize_matrix.py": "0b264233dea7e914231b855d8d8b6c6b9837782a2251d77fe17038887f06761d",
+  "summarize_truth.py": "1e37e16901d237b8b9001011e5053d14688d42af459315cd52c711ea85eba076",
+  "test_accel.py": "0f6803802a6e6536090eb826adf1bd982f9bb3acc889bfc53f606bf5e57f873a",
+  "test_external3.py": "584619eac994453c1fe008f9cf7d4d89f0f786ed4130fb05af352edc94a9a203",
+  "test_factorial.py": "a6f8dbe8e8a4a3dd3ea8b18487f50171268814ecf7a175f2415c7e0b23376474",
+  "test_field.py": "0e1a4cee6bf83db53fcc9e45a9f16f052abe715d3556df2e3ba6973887213ad5",
+  "test_metrics.py": "e1005c1e303ad4f21e9c71848a142de3b2ad2f8189ede1ca71f85d00d12bff8a",
+  "test_observer.py": "6ad95ad49d70c02d4f8f0317f7858710c0ffeedf6bf3ed1a0097dbb41406896a",
+  "test_protocol.py": "289e7bc2596842c59338102e3fef5a9b5b5acc18ef1d5f20e9db9d5ff770ccf2",
+  "test_roc.py": "b1379c38d0a8e3d01427c1d390f3182aa7c3f58681fc29bb21766a1c65b383b8",
+  "test_scope.py": "eca94ec096b76a23198bd2ed4f1020fef97d38b19d19bcd9063006e57bcb4a03",
+  "test_views.py": "768594655bb6ce2e071ba888ae3d19633058113913c005bc238b4a402df02f85",
+  "trainlab.py": "d5f5c402be04a917347a0823c2c6201995abb33665028a36ca8b25ca65a13623",
+  "verify_real.py": "b8544867e39eebc71bcc2b08bd918cc9507dca3829de08cbee4530859e9dc70e"
+ },
+ "gate": "b560cdee253141265580a1aab5d51a2426e11ea2b148e5f609c62c93c4a1d19a",
+ "protocol": {
+  "cif": {
+   "audit": "Once locked, apply each seed-0 teacher to a deterministic hash-selected window from each eligible full test parent. Four flips and exact old V. Use pre-existing native union resampled with nearest neighbor, exclude padding and crowd. Report V intersect Y divided by Y and by V. Optional diagnostic, never a training input.",
+   "classes": "2,3,4 union versus all other valid. Ignore crowd. Sensitivities 2 and 2+3 with omitted crack types ignored outside kept types. Existing COCO polygons, native reference grid.",
+   "contrasts": [
+    [
+     "v6",
+     "H"
+    ],
+    [
+     "v6",
+     "v6_unlinked"
+    ],
+    [
+     "probe",
+     "anchor"
+    ],
+    [
+     "probe",
+     "probe_H"
+    ],
+    [
+     "probe",
+     "ridge"
+    ]
+   ],
+   "decision": "No paired-supervision benefit claim unless both V6 contrasts have positive 99% lower limits. No strong observer superiority claim unless all three observer comparisons do. Report operational discrepancies, strongest controls and adverse domains even if primary rule passes.",
+   "input": "1024 windows at step 768, append last start, edge replicate, bilinear to 256. Bilinear probabilities back to native, equal overlap averaging, discard padded region. No evaluation-time fitting.",
+   "interval": "Paired two-sided 99% percentile intervals (five Bonferroni contrasts), 95% descriptive intervals. 10000 parent-image resamples for primary contrasts, seed 9187. Same parent multiplicities across models. Report seed, shard and site sensitivities where estimable, 2000 draws for sensitivities. No positive statistical decision for an interval with missing resamples. Conditional on models and cohort.",
+   "models": "A only. Five fixed real source domains x three fixed seeds. All states, reader, calibration and code fingerprinted before fetching any test shard. One joint assessment. Re-execution of identical models only for technical errors, recorded.",
+   "overlap": "Before scoring labels, check display RGB digests, IDs and 24x24 luminance NCC >0.995 against training and six historical data pools. Quarantine conflicts, retain first of any exact repeated test identity by predetermined shard order then ID. No substitutions. Report counts and site overlap and avoid site-independent language.",
+   "panel_arms": [
+    "anchor",
+    "H",
+    "H_edge",
+    "native_H",
+    "v6_unlinked",
+    "v6",
+    "st",
+    "probe_H",
+    "probe",
+    "ridge",
+    "photo",
+    "angular",
+    "permuted"
+   ],
+   "preselected_shards": "panel.json and cif_manifest_source.json, 8 train 20 test full image, unmodified hashes. No replacement. Decode EXIF orientation per HF image loader. Full dimensions must match; otherwise choose raw dimensions if they match the metadata and flag this. Failure when neither fits.",
+   "primary": "Micro R at 1% pixel FPR on all eligible original images for each model, then equal weight over source and seed. Round mean score to nearest uint16 after reconstruction, exact tie ROC and grouped AP at that resolution. Continuous score for deployment.",
+   "train": "Only train RGB and non-label context. Cache metadata and selected 256 crop per full image. No training or human annotations commissioned."
+  },
+  "family": "reassessment of paired supervision and perturbation calibration",
+  "historical": {
+   "A": [
+    "anchor",
+    "H",
+    "H_edge",
+    "native_H",
+    "v6_unlinked",
+    "v6",
+    "st",
+    "replay",
+    "random_v6",
+    "v6_no_zero",
+    "random_H",
+    "native_random_H",
+    "native_random_plain_negative",
+    "probe_H"
+   ],
+   "B": [
+    "anchor",
+    "H",
+    "H_edge",
+    "native_H",
+    "v6_unlinked",
+    "v6",
+    "st",
+    "replay",
+    "random_v6"
+   ],
+   "B_context": "Conditional historical plus 40000 CSF pairs, 64 additional CSF training IDs for replay. No independence claim.",
+   "analytic": [
+    "probe",
+    "ridge",
+    "brightness",
+    "pyramid",
+    "equal",
+    "photo",
+    "net_only",
+    "native_mean",
+    "angular",
+    "permuted",
+    "response_noise",
+    "fixed_width"
+   ],
+   "budget": "pixel R and P at 0.005,0.01,0.02, exact interpolated ties and feasible sensitivity, exact non-interpolated AP, deployment Dice, clDice, BF1, P/R/FPR. 512 grid regional legacy (9 steps) and fixed candidate queue, budgets 1 to 6, retain coverage, no extrapolation.",
+   "contrasts": [
+    "v6 minus H",
+    "v6 minus v6_unlinked",
+    "probe minus anchor",
+    "probe minus probe_H",
+    "probe minus ridge"
+   ],
+   "fallback": "Log rendering or eligibility failure and keep the frozen source model for affected arms. No substitution of directions. Other failures require transparent technical repair.",
+   "scope": "20 directed off-diagonal cells x seed 0,1,2. Aggregate within a model, then average models. Equal cell weight. Target and leave-one-target-out. Source validation Dice thresholds only, both empty skipped, grid 0.10 to 0.90 by 0.05, smallest maximizing.",
+   "secondary": "All other paired deltas are descriptive. Preserve negative results. No claims based on selective targets.",
+   "uncertainty": "Retrospective descriptive interval 2000 resamples of parent IDs within each target (seed 9187 + target index), equal routes and seeds, exact floats and ties. Paired disagreement over seeds reported separately."
+  },
+  "observer": {
+   "attribution": "Ordinary mean plus covariance of native descriptors does not depend on alignment once all sampled vectors are fixed. Report numerical permutation check, variance of scene differences relative to random pairing, angular per-pixel contrast and fixed cross-scene shift. Do not attribute all detector gains to pairing.",
+   "link": "sigmoid centered at native score 0.99 quantile, divided by native SD. No probability-calibration assumption, upper-tail reference contains possible positives.",
+   "readout": "13 raw descriptors. Lowest positive signed dark/bright squared ridge excess over flank distances 2,4,8,16,32. Lowest maximizer on no positive. Four widths (0.55,0.75,1,1.35) times stride x four attenuation levels (0.14,0.24,0.36,0.52), four scenes per cell. 128 paired core positions, 512 random native positions per scene. Nonnegative covariance-adjusted mean with ridge 0.1 after native standardization. If degenerate use the first network feature and flag. The mean is invariant under re-pairing.",
+   "source": "Frozen U-Net at three resolutions. 64 target RGB training scenes by hash without replacement. Source training mask silhouettes only. Threshold calibrated on source validation after estimation."
+  },
+  "original_fixed": {
+   "anchor_rule": "train-only grouped real, AdamW 0.001 x 120 epochs, batch 16, final epoch",
+   "cap": 64,
+   "fusion": 1,
+   "ranking": 1,
+   "role_restriction": "No target training labels in estimation, no test data for fitting or selection.",
+   "screening": 0,
+   "source_validation": "TUT only, 45 source-dev entries, three seeds, maximize mean R@1%, within 0.001 use smaller K then rho. No retuning on a destination.",
+   "training_seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  "paper": "CPENG-9187",
+  "phase": "internal record after two pilot validation directions, before historical test rerun and independent CiF test access",
+  "pilot": "eligibility.json records the previously fixed single-seed validation gate. The historical collection was already used for development in previous versions. All five historical domains remain retrospective.",
+  "precedence": "Supersedes the earlier exploratory planning decisions where noted. Source training, global development selection and controlled loss are carried over from protocol.json.",
+  "status": "Internal analysis plan, no public preregistration or claim of external audit. No email, submission or repository publication is authorized by the computation.",
+  "workload": "Added before formal test access. Secondary screening analysis only. Partition each scored parent into a nonoverlapping 16 by 16 array of nearly equal cells. Rank the full cohort by mean unthresholded score per cell, ties by fixed parent and row-major order, inspect exactly 5N cells and 6N sensitivity for N images. Evaluation counts captured reference pixels, reached positive images and cells without annotated cracks. Exclude void pixels in references, never in ranking. Same number of cells, no claim of equal physical area, time or economic savings."
+ },
+ "stage": "retrospective_protocol",
+ "utc": "2026-12-28T18:14:33.113229+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "mean_recall": 0.11184365178164359,
+  "wins": 12,
+  "median_ap": 0.06682715817698431,
+  "leave500": 0.07253403249056677,
+  "targets": {
+    "cracktree260": 0.11473822800495663,
+    "crack500": 0.3083917482370277,
+    "crackls315": -0.14901004728132386,
+    "cfd": 0.09283588217181568,
+    "s2ds_crack": 0.28458474525890254
+  },
+  "mean_vs_ridge": 0.10899431443424072,
+  "wins_vs_ridge": 16,
+  "fail": false,
+  "max_error": 0.0,
+  "pass": true,
+  "signatures": {
+    "cracktree260_to_crack500.json": "15365e1d3252e06e00581b323aecf69633f71acf36010c4bbd0ba03e3d28a14f",
+    "cracktree260_to_crackls315.json": "3f30f0d53a93c80d4cd0b1724dcf52780335d4f40c798c561da2f3454a45334e",
+    "cracktree260_to_cfd.json": "11cb8560e2f6dde694e7eab73591a3609407ab49979feae8dfe2954e0059d7d2",
+    "cracktree260_to_s2ds_crack.json": "1ab9995a55303e0da172f983d4e71be6266ee0ba3c5572081f668da89597ef64",
+    "crack500_to_cracktree260.json": "f95574eba7ec0f12b898256c8906c98b222c283bade0ca273e8be784328a3ad6",
+    "crack500_to_crackls315.json": "604523fb33ca6ce8459ec7774dbdc17fd2a9bc2d3389336e9d546b1f7ccdad9e",
+    "crack500_to_cfd.json": "c89790fceec3ceb8341d2aa7dbb92d8b584771174dbd1b540737c193a7ae5e83",
+    "crack500_to_s2ds_crack.json": "9eed725927cebd0f272e0daf80116e42148d00da9c0f85824bc69373fd398f6f",
+    "crackls315_to_cracktree260.json": "3ee6ae2fbf7b799cb9cecb9f74d38724c2bf69c43dd7f9226ff275a45d10c427",
+    "crackls315_to_crack500.json": "449a56f5da99418b92876af776d836abdaf7f46646bd81f407e72364d57bb170",
+    "crackls315_to_cfd.json": "296d608ef3892da92ef8e853c766d9904dcfbe4258bd411d17cc67e34bb95c0a",
+    "crackls315_to_s2ds_crack.json": "724abd5cf5d0368a4415394a2cd26badd1b6aa6e4bb08b41485663274694a68e",
+    "cfd_to_cracktree260.json": "26bdceb22c4b6924dc59d264995054229f8873e2166754936cb5720e1e453029",
+    "cfd_to_crack500.json": "6546371c6caa87ee82b59d6275a9a38a05d711405cc19df4dfef7dfa9a05dfbb",
+    "cfd_to_crackls315.json": "164bafce1f46f36f537fbb8ce31f7b16d366a3fcf35fb1997a76434bc40cd3f7",
+    "cfd_to_s2ds_crack.json": "bf29a7ac879a789dbe7c44458f0a6a580d60980c0a9e1b3aae1cb047a8a70a18",
+    "s2ds_crack_to_cracktree260.json": "25857a7dda05d1d7ec2a127dd9d865ea11703516e5a52e7b8b981fdde8af971d",
+    "s2ds_crack_to_crack500.json": "c9c577144516664ad549f17d013c355253e1ee094a51778d84c6fe5f27924d87",
+    "s2ds_crack_to_crackls315.json": "00810d8051335410ed9e737580cd4a05240810bd450963c05966dd5179b7570b",
+    "s2ds_crack_to_cfd.json": "787df169d176efc556dda88d31da01bfd08591c212ef4602025a66df313daab3"
+  },
+  "rule": "e7f73108d03b126cf191689094c7e227ad3120afea2e1f70e5474fe337c32661"
+}

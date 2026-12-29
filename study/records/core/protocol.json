@@ -1,0 +1,186 @@
+{
+  "paper": "CPENG-9187",
+  "stage": "post-development plan, no prospective evaluation and no external registration",
+  "version": "2026-12-28.2",
+  "selected": {
+    "cap": 64,
+    "rho": 1.0,
+    "source": "TUT development validation only",
+    "selected_mean": 0.8045407321623403,
+    "maximum_mean": 0.8054803566352756
+  },
+  "global_selection": {
+    "cap_candidates": [
+      64,
+      128,
+      256
+    ],
+    "fusion_candidates": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "tie_epsilon": 0.001,
+    "tie_order": [
+      "smaller cap",
+      "smaller rho"
+    ]
+  },
+  "source_training": {
+    "input_size": 256,
+    "epochs": 120,
+    "batch": 16,
+    "lr": 0.001,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "shuffle": "numpy 41713 + seed",
+    "initialization": "random",
+    "anchor": "final epoch",
+    "criterion": "BCE(pos 1.15) + per-image Tversky loss, alpha .27, beta .73",
+    "augment": false
+  },
+  "adaptation": {
+    "steps": 100,
+    "lr": 5e-05,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "source_batch": 8,
+    "scene_batch": 8,
+    "seed": [
+      0,
+      1,
+      2
+    ],
+    "norm": "freeze running buffers; affine trainable",
+    "teacher": "aligned max, four flips",
+    "ranker": 1,
+    "max_backgrounds": 96,
+    "safe_probability_max": 0.05,
+    "ignore_min": 0.1,
+    "dilation_512": 5,
+    "pooling": "2x2 all valid",
+    "min_L1_radius_256": 32,
+    "QC": "full generated support in V, visible contrast >=2 levels; no widening V or relaxation",
+    "cap_semantics": "maximum distinct accepted pair records; reuse in fixed steps; CSF replay subset in B also capped",
+    "masks": "source real train only",
+    "failure": "record it, retain anchor for a failed arm, state explicitly, no favorable substitution or dropped directions"
+  },
+  "arms": {
+    "A": "grouped real training throughout; no CSF",
+    "B": "archived real + 40k CSF anchors, conditional retrospective only",
+    "native_H": "rank only, no feasibility filter, no injection; gamma=0",
+    "H": "exact matched backgrounds, no positive pass, gamma=0",
+    "H_edge": "matched gamma=1",
+    "v6": "standardized objective with common new renderer and support, not a numerical replication of the paper",
+    "v6_weights": [
+      0.2,
+      0.08,
+      1,
+      0.03,
+      0.03
+    ],
+    "v6_margin": 0.2,
+    "four_weights": [
+      0.2,
+      0.1,
+      0.1,
+      0.05
+    ],
+    "lift_headroom": 0.2,
+    "four_unlinked": "same inputs and core BCE with all inter-view weights zero",
+    "st": "0.20 x masked BCE+Tversky for teacher pixels with max score <=.05 or >=.95; internal reference"
+  },
+  "retrospective": {
+    "domains": 5,
+    "directions": 20,
+    "seeds": 3,
+    "deployment_grid": [
+      0.1,
+      0.9,
+      0.05
+    ],
+    "threshold": "source validation per image Dice, skip both empty, smallest maximizing; prediction >= t",
+    "comparisons": [
+      "micro recall and precision at FPR 0.005/0.01/0.02",
+      "rank AP",
+      "frozen deployment confusion",
+      "corrected clDice and BF1",
+      "H vs standardized V6 at same FP region allowance across all directions",
+      "leave-one-target-out and absolute per-domain contrasts"
+    ],
+    "budget_extrapolation": false
+  },
+  "external": {
+    "source": "ibm-research/cif-dataset",
+    "revision": "758cdc9295456971027ee44553c2db013a60993b",
+    "train_shards": 8,
+    "test_shards": 20,
+    "source_id_hash": "CPENG-9187/v1|path",
+    "original_manual_access_confirmed_absent_by_author": true,
+    "test_shards_opened_in_this_pilot": false,
+    "role": "only branch A",
+    "separate_human_readers": 0,
+    "preexisting_annotations": true,
+    "classes": [
+      2,
+      3,
+      4
+    ],
+    "sensitivity": [
+      [
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "ignore": "crowd and omitted crack classes unless also retained; crowd always ignored",
+    "window": 1024,
+    "step": 768,
+    "padding": "edge replicate, discard padding",
+    "score": "mean overlap probabilities then round to nearest uint16. AP and ROC exact for stored score, not raw float AP. Deployment uses float probabilities.",
+    "primary_endpoint": "micro recall at FPR .01 per fixed model, then equal mean over 5 sources x 3 seeds",
+    "challenger": "v6",
+    "primary_references": [
+      "v6_unlinked",
+      "H"
+    ],
+    "additional_references": [
+      "native_H",
+      "H_edge",
+      "st",
+      "anchor"
+    ],
+    "CI": [
+      0.95,
+      0.975
+    ],
+    "paired_draws": 2000,
+    "draw_seed": 9187,
+    "unit": "original full image conditional on panel, shard and identifiable site sensitivity",
+    "condition_for_positive_mechanism_claim": "both two-sided 97.5% paired lower limits > 0; report conflicts with native_H, ST or site sensitivity; no generalization to new sites or field efficacy",
+    "test_access": "after full model and threshold inventory, one evaluation; local hash guard is not access control or public preregistration"
+  },
+  "disposition": {
+    "rdd": "remove external and human reliability claims, give historical details in response",
+    "human_annotation": "none commissioned; published dataset labels are the independent reference; no new reader agreement claim",
+    "anomaly": "terminate affected scoring on identity or schema conflicts, preserve records and report protocol deviations",
+    "four": "retain negative and mixed findings as development diagnostics only. Do not scale or swap in after CiF access.",
+    "primary_update": "After TUT development and before prospective access, use standardized V6 versus identical inputs without linkage and true H. The primary choice is an internal design decision."
+  },
+  "next_phase": {
+    "default": "one route and seed 0 by bridge.py",
+    "authorized_full_run_now": false,
+    "full_executable_requires_explicit_switch": true,
+    "four_status": "do not promote",
+    "formal_core_if_later_activated": "A 13 arms, B 9 arms, 3 seeds only after feasibility, prospective 7 arms per 5 sources and 3 seeds"
+  }
+}

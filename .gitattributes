@@ -4,3 +4,9 @@
 *.yml text eol=lf
 *.csv text eol=lf
 *.json text eol=lf
+
+# Preserve the byte content of the research snapshot on all platforms.
+study/records/** -text
+study/check.py -text
+study/diagnostics/** -text
+study/FILES.sha256 -text

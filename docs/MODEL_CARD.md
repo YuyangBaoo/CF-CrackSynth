@@ -1,5 +1,7 @@
 # Model Card
 
+> Legacy demonstration. These files document an earlier benchmark-informed procedure. See the [controlled study](../study/) for the fixed protocol and reanalysis.
+
 ## Model
 
 CF-CrackSynth trains a crack segmenter with source real images and
