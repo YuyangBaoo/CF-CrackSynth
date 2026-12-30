@@ -1,0 +1,101 @@
+{
+ "cohort_sha256": "157d88c3ac8a126b002afaa68068027b037380fcab36d2fa4835a3545f437f30",
+ "files": {
+  "ONE_PROTOCOL.md": "4b9632cf8ecde19f1e959fd25e9cbbe42b66000abb63e98b9fe86e59b90554f2",
+  "dev_match.py": "2c7b75aa60ffa997874d1ef313de604f5f66adfabf862f0f5b3747fdf71357d6",
+  "field_values.py": "8d1877483f9fc73e9ed2d224cd86102d64841efaa64d0ef2b3207a5a90ce8e80",
+  "group_summary.py": "6555a584adfb1b172b6c23482cecafd422aca6a3379a7974dd48246f9fade8db",
+  "later_profile_plan.json": "39d923d9585e579313c1ecaea0b2b2d8e35f08319d7ca365d9ddda922cadd45e",
+  "one_checks.py": "56cb14a8eeca8c316eb55fb59ba945569fc5f4c38a3882a4b568bdf53f2015dd",
+  "one_gate.py": "add3dddfdfb1fd01b4f094547db3ecf4f626553df8cc8d1d4fb4638af2a2c77c",
+  "one_identity.py": "6b27e4b3d08ce8b9ee3feed35233468bfc87132bc3271673b0cc1691f6ef2177",
+  "one_native.py": "165ca676f709741b33feb58968147f3f50eedefa20da635929eac86be4f708ef",
+  "one_plan.json": "625ab1660b18a10ba116079501762a96756fdeccbbaae5c520984a8e41c32834",
+  "one_reader.py": "ec11af5d89617803cdfc7df7d8ecac5e2fe0d066124080b61bbac1b74c887af1",
+  "one_result.py": "92f3070dd4d9a2e5a7a4ca325236b4cf307d62d177000f8631f468958367c2e9",
+  "one_score.py": "22e088aa7adbd6f2898414e486bdf8d46f306bf1342dcfc213d93791eb41c9ca",
+  "one_speed.py": "28bd2a44c6a44be545cf034d6e4f2138d1247c759eb7516f7a3abc252cb828d8",
+  "one_states.json": "86aaeeae4161e277f6c467bed4c762ea33b0f9ae867fada2dcae57327274a54b",
+  "one_support.py": "e8f2da47d4b281aaecf49af5d12de1501abc3e0b05fbda22906516cbae95c5ef",
+  "one_view.py": "bb3a9c81b942d45540500af04de699fd7ecf12ea36566713462c22fc5ed414bd",
+  "paired_history.py": "b2debf333a858da933bff9fc39f104ca8f021b1d5d779914a2e5514b16e01ff2",
+  "pilot_exact.json": "c1ab5456b490a6e168eea50e534f8147cac1383c386922db18fbd3d8394920d0",
+  "screen_loss.py": "b4efd900f7bde2be14b50a2a49d4adf794a1378ac2c901e3f85efdd15600f928",
+  "single_decision.json": "8a747f33fc7cac4bf7b580f410f8197d6819912ede392d11c8fa8c478368979f",
+  "validate_one.py": "6496c5453794df39ea5284a8ebc8cf21f8f77fed7e4916e72e609f5224155a08"
+ },
+ "prior": {
+  "evaluation": "8e8c38a8d5d80fdeaed232574f8649ca41927a74a86a57ab4c32d83f4e600cec",
+  "fields": {
+   "bridge": {
+    "descriptors": "81a76fb77e0b6b1c1811d603b186339ccb533ae41dc3789fa54cf2a2bd137990",
+    "n": 975,
+    "record": "4ba0252ea0bda1f81e591d1cb6463741d8b49ffbafd65ab85a70cad376dfd68e"
+   },
+   "bridge_support": {
+    "descriptors": "75a5dc454ee78e3e10ad911ef5506c41a36bd3521475b02ec3e5fcc96ec0fb9c",
+    "n": 64,
+    "record": "780b715f692483641b40e6d7f8a8d4724aaf7c03fd63edba290d6105c550488c"
+   },
+   "lsu": {
+    "descriptors": "93bbd7ee6d6fb5132e879594e4fcb7c7ff4a581f2d1c848b628e3daaf0aed655",
+    "n": 112,
+    "record": "d3aab0cee3c2b7ddbe7e8926cf9852ba4676dd24cb944586efd2c444a41e82f5"
+   },
+   "lsu_support": {
+    "descriptors": "cac66ef926e9205d39a0584ba06f8d92bc33486d16cec58385fd030d66bc9bc5",
+    "n": 64,
+    "record": "6e6894eea804406c761847e9c1dc1bfbabd68f5d96f87fed76aa672b61668756"
+   },
+   "nccd": {
+    "descriptors": "4255680ac0b3e2982c47fe55d84f6b7259c7bee07989580dca912bb27ea94f16",
+    "n": 5388,
+    "record": "41bdeab821db34ac263cbaf48343eda5faea85f947620011334b7dd7b72ee6c4"
+   },
+   "uk": {
+    "descriptors": "65174c45307e07f912a6536ca7b4cec63e4dbb2f8cfabac6f0cffa9ea7c419ea",
+    "n": 100,
+    "record": "aa80d5fe0a1b5d28e0d7778584a877303480def3d8dc79a69c524df93b7688ec"
+   }
+  },
+  "models": "018a9a7a9bbe8685451a8d4ae6b6f9408e2dba61043f30eb6184e68075d3c2c9",
+  "registration": "001dbe5559fd3b15217c92ed05b46d8cc699cde48da94a4ebd416c99889efa85"
+ },
+ "rules": {
+  "arms": [
+   "single/one_conf",
+   "single/one_direct",
+   "common/union"
+  ],
+  "bounds": [
+   0,
+   -0.005
+  ],
+  "cost_ratio": 0.8,
+  "domain": "concrete",
+  "draws": 10000,
+  "fpr": 0.01,
+  "grid": 256,
+  "larger_than": 0.01,
+  "minimum_joint": 9500,
+  "n": {
+   "concrete": 379,
+   "distress": 231
+  },
+  "others": [
+   "distress"
+  ],
+  "percentiles": [
+   0.0125,
+   0.9875
+  ],
+  "rank_metric": "R1",
+  "retain_at_least": 0.9,
+  "streams": {
+   "concrete": 918731,
+   "distress": 918732
+  }
+ },
+ "stage": "Before acquiring images or masks.",
+ "study": "Single-view reduction. Additional independent test of resource and transfer criteria."
+}

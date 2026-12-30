@@ -1,0 +1,19 @@
+{
+ "timeUTC": "2026-12-30 10:40:39 UTC",
+ "question": "Retrospective development only, after the first registered primary and comparator field results. Can shared latent labels be optimized directly and can we remove the second forward view? The original 45 primary models, decisions and conclusions are immutable.",
+ "derivation": "Profile pooled Tversky over all complete binary masks consistent with the two interventions for credit variants. Evidence variants credit only observed positives and profile weighted misclassification on the rest. diag_full gives two independent confidence losses masked only at each respective trace. diag_solo uses only the first output and is an algebraic pilot, still evaluates the second view until the single-view timing experiment.",
+ "fit": [
+  "diag_full",
+  "optimistic",
+  "optimistic_sep",
+  "optimistic_shuffle",
+  "evidence",
+  "evidence_sep",
+  "evidence_shuffle",
+  "diag_solo"
+ ],
+ "inputs": "Use the existing TUT carrier seed 0 bank. Evaluate on all 20 grouped validation directions in the historical five domains only. Use frozen Paired, Confidence, Direct, Shuffled and Screened Direct as controls. Do not use new or old test images to rank methods.",
+ "paired_gate": "To propose new evidence of a benefit from coupling, require R1 at 1% FPR and AP both higher than the respective separate and shuffled fits. Require ≥1 point R1 over the separate variant, higher R1 and AP than the two pre-existing Direct and Confidence controls and at least 11 wins in 20 over the new corresponding independent variant. Keep all failures.",
+ "simplification": "If there is no such improvement, test the one-view reduction for practical value. Its average R1 and AP should each be no more than 0.50 percentage point below the corresponding two-view confidence estimate and should exceed Direct in each mean. Measure single-view wall time and training memory with a true one-view implementation if promising.",
+ "scope": "This development check makes no independent generalization claim. Distinguish a formal and diagnostic contribution from predictive gains. Do not introduce any extra confirmatory test to replace a failure."
+}

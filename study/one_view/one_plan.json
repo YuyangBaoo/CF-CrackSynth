@@ -1,0 +1,17 @@
+{
+ "created": "2026-12-30 11:11:26 UTC",
+ "trigger": "The assembly checks and 2 of 10 real single-view fits exist. No real single-view validation metric yet. There were 18×20 earlier validation comparisons, including a two-output simulation using only the first view. diag_solo passed later_profile_plan.json. Neither newly profiled coupling variant passed.",
+ "mechanism": "Each component separately. The strongest symmetric separable floor for nonnegative loss L(p,q) expressible as u(p)+u(q) is u(p)=L(p,p)/2, whenever L(p,q) ≥ [L(p,p)+L(q,q)]/2. Cauchy-Schwarz gives this for collision cross-entropy. The squared prediction gap gives it for total directed contradictory mass. There is no corresponding claim about separately normalized Tversky ratios or different support. Apply those two self terms to a single edited view and its own unmarked region. At twice its per-view weight the objective and gradient agree with feeding two identical copies into the paired loss. For the equal-weight sum of separate unary losses only, a uniformly random view at double weight is unbiased for objective and gradient. It is not an unbiased estimator of the Paired loss.",
+ "feasibility": "Require one_conf within −0.50 pp of diag_full on both mean R1 and AP across 20 grouped validation directions and R1 gain >1 point, AP >0 versus one_direct. Check bit-exact first images, masks and pixel transform across all five starts. If qualified, fit seeds 1 and 2 and compute descriptive ablations. If unsuccessful, preserve all and do not launch a new confirmatory study of this rule.",
+ "arms": [
+  "one_conf",
+  "one_direct",
+  "one_pos",
+  "one_entropy",
+  "one_noratio",
+  "one_nolog",
+  "one_positive_ratio"
+ ],
+ "ablation": "Additional preprocessing checks and already-fitted source, Hard, replay, self-training, Paired, Confidence, Direct, Screened Direct and Shuffled. Evaluate frozen historical 20 directions for comparison after development. Already read test results may not be described as prospective.",
+ "scope": "After the earlier prospective experiment, a separate operational question is whether discarding the second view reduces resource use and preserves performance. Additional field plan requires a new timestamp before file acquisition, specifying operational criteria, sensitivity tests and exclusions. No further exploration using prior field results. All pilot results retained regardless of direction. No change to original criteria."
+}

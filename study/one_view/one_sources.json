@@ -1,0 +1,26 @@
+[
+ {
+  "collection": "concrete",
+  "name": "Concrete400.zip",
+  "bytes": 331793026,
+  "md5": "39c0943e512c47c58ba0c27d2fe8d023",
+  "record": "21193945",
+  "urls": [
+   "https://zenodo.org/api/records/21193945/files/Concrete400.zip/content",
+   "https://zenodo.org/records/21193945/files/Concrete400.zip?download=1",
+   "https://zenodo.org/records/21193945/files/Concrete400.zip"
+  ]
+ },
+ {
+  "collection": "distress",
+  "name": "Pavement_Crack_Segmentation_Dataset.zip",
+  "bytes": 1406283443,
+  "md5": "4b530eba05708a195355a0064e520db4",
+  "record": "20040434",
+  "urls": [
+   "https://zenodo.org/api/records/20040434/files/Pavement_Crack_Segmentation_Dataset.zip/content",
+   "https://zenodo.org/records/20040434/files/Pavement_Crack_Segmentation_Dataset.zip?download=1",
+   "https://zenodo.org/records/20040434/files/Pavement_Crack_Segmentation_Dataset.zip"
+  ]
+ }
+]

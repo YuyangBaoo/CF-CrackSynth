@@ -20,3 +20,5 @@ study/evaluation/** -text
 study/evaluation/*.csv whitespace=cr-at-eol
 study/primary/** -text
 study/primary/*.csv whitespace=cr-at-eol
+study/one_view/** -text
+study/one_view/*.csv whitespace=cr-at-eol
