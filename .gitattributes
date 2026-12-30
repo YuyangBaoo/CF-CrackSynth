@@ -33,3 +33,7 @@ study/audit_protocol/** -text
 study/audit_protocol/**/*.csv whitespace=cr-at-eol
 study/audit_cutoff/** -text
 study/audit_cutoff/**/*.csv whitespace=cr-at-eol
+study/audit_inputs/** -text
+study/audit_inputs/**/*.csv whitespace=cr-at-eol
+study/audit_windows/** -text
+study/audit_windows/**/*.csv whitespace=cr-at-eol

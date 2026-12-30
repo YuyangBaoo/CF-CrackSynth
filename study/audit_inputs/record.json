@@ -1,0 +1,28 @@
+{
+ "eligibility": "ede7ae158e9ac47935a143e2bee3071687af38a8f897a0268bcedfe69ae32908",
+ "history": 16300,
+ "prior": "a46486bcdde6897c26110b64d1eb975082e4978e4d2dfe9593e02691ea07e61e",
+ "roster": "9326173a7c3ac072e5058704b9cfdea72e95ba4f3b08176b9dd09c5763fe466e",
+ "test": {
+  "sz": {
+   "inspect": 713,
+   "manifest": "754196a0b98c8eca6854d6ac9dde2fb72af5813f51b33fe5866bfae687ed0506",
+   "n": 1407,
+   "reference": {
+    "inspect.npz": "c66a64ea9319a4a16931df06575747a01b797b77b490a12bb6402842b131f646",
+    "pos.npy": "6e0e5a32999c5f7f581188ee0cc16637f00ce05a8e8526be542b2e5aef23449b",
+    "probes.npz": "42903da9cb4d560c66281f45a4716cf46a19ebef121279ae7cb36f275e5c1582"
+   }
+  },
+  "tunnel": {
+   "inspect": 141,
+   "manifest": "fd20233bc9286d6b02a5fd0b6e101393b4808d6858b59cd936b289c1ff2a99fb",
+   "n": 292,
+   "reference": {
+    "inspect.npz": "8887c7df637a134570788c3701012ec32f79809624031d0911a41095e6f20c72",
+    "pos.npy": "c9973590dca50b4c9f7d59c4d60dbc60dc0acb782487b95d21811ef68dbaded6",
+    "probes.npz": "4987d80bc20c853891e67834fc2c2637357dd62ff5f65a8bfb4c8a90d51d1989"
+   }
+  }
+ }
+}
