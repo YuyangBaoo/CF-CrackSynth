@@ -1,46 +1,53 @@
 # CF-CrackSynth
 
-**Do two aligned views help a segmenter learn more than the inserted labels alone?** This repository contains the controlled evaluation of that question and the earlier demonstration from which it grew.
+**When does pairing synthetic cracks help, and can we tell whether to adopt the update before labeling a complete survey?**
 
-[Study and reproduction guide](study/) · [Results by source and target](study/records/analysis/A/direction.csv) · [First CiF decisions](study/records/analysis/C/decision.csv) · [Split map](study/records/catalog/CPENG9187-INDEX.csv) · [Pair replay](study/records/PAIR_REPLAY.md)
+A synthetic insertion identifies its own crack pixels. The same wall or road may already contain a crack. The study asks which labels two insertions determine, tests what the training loss adds, and compares two fixed detectors at the same pixel false-positive rate with partial reference labels.
 
-[Versioned code, data and weights](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/study-v1.0.0) · [Spatial and operating controls](study/diagnostics/) · [Nine figures and case checks](study/figures/) · [Halo sensitivity](study/halo/) · [Download guide](study/DOWNLOADS.md)
+[Study guide](study/CURRENT.md) · [Six figures](study/plates/) · [Split index](study/records/catalog/CPENG9187-INDEX.csv) · [Downloads and hashes](study/archives.csv) · [Earlier demonstration](LEGACY.md)
 
-## Recalculate the main comparisons
+## Check the reported decisions
 
-From a clone of this repository, run the following commands with Python 3.11 or newer. Neither check requires a graphics processor, internet connection, input images or third-party packages.
+From a full checkout run the following with Python 3.11 or later. The first command uses only the standard library. For the second install NumPy, SciPy, Pillow and DuckDB. Neither downloads data, trains a network or requires a GPU.
 
-~~~sh
-python -B study/check.py
-python -B study/diagnostics/check_tables.py
-~~~
+```sh
+python -B study/check_current.py
+python -B study/check_current.py --numerical
+```
 
-The first check verifies the archived inputs, repeats the selection on separate development data, checks the S2DS split, reads 6,400 intervention records and reconstructs the contrasts from individual outcomes. It also checks equal realized false-region counts within matched comparisons. The second checks 640 additional pair recipes, the loss identity, spatial controls, threshold effects and sensitivity to padding. The numerical checks work without refitting the models.
+The first command checks 13 sets of records, from the original splits and model identities to the released decisions and later full-mask comparisons. The second adds four tests, including independent arithmetic replay of the two field decisions and simulations with tied scores. The [guide](study/CURRENT.md) gives separate instructions to recompute the tables, verify model files and regenerate predictions with provider data.
 
-## What changes at equal pixel false-positive rate?
+## Run a model on one photograph
 
-The entries below are pixel recall in percent at a 1% pixel false-positive rate. The final column is the difference in percentage points between the two versions that see identical insertions. Rounding follows aggregation.
+Download [common_0.zip](https://github.com/YuyangBaoo/CF-CrackSynth/releases/download/registered-pairs-v2.0.0/common_0.zip). Follow the [CPU setup](study/CURRENT.md#try-a-model-with-a-single-archive) for the fitted network and the [Figure 5 comparison](study/CURRENT.md#recompute-the-examples-in-figure-5) for two real examples. From the root, with the ZIP and your own image, run
 
-| Evaluation | Hard negatives | Labeled insertion | Paired losses | Added by the two losses |
-|---|---:|---:|---:|---:|
-| Twenty transfers, real-only starts | 27.284 | 32.620 | 32.690 | +0.070 |
-| Twenty transfers, archived mixed starts | 64.234 | 63.223 | 63.178 | −0.045 |
-| Twenty transfers, matched mixed starts and screens | 54.696 | 51.974 | 51.923 | −0.051 |
-| Released U-MiT starting point | 62.744 | 49.551 | 49.293 | −0.258 |
-| First CiF evaluation, 480 photographs | 3.017 | 2.905 | 2.906 | +0.001 |
-| Later DeepCrack evaluation, 236 images | 34.193 | 43.887 | 43.962 | +0.075 |
+```sh
+python -B study/predict.py common_0.zip --key 0_0_union --image example.jpg --out prediction.npz
+```
 
-The largest real-only change occurs before the pixel comparisons are added. Its sign depends on the initial model and training bank. Neither compound superiority criterion passed on the initial CiF sample. The later study and the diagnostics cannot replace that first result. None of these numbers establishes inspection safety.
+The example writes a score grid and a mask at the source cutoff. It requires no training data. The survey comparisons below use a target false-positive allowance and need label information.
 
-### What depends on matching locations?
+## What the experiments established
 
-For real-only starts, the paired loss added 0.070 percentage points over insertion. Replacing each score match with the exact mean over all within-image permutations retained 0.057. The remaining estimate was +0.013 points with a descriptive 95% interval from −0.003 to +0.029. The point estimate alone cannot establish a benefit from spatial correspondence.
+Recall here is the percentage of annotated crack area recovered at a matched 1% pixel false-positive rate. Differences are percentage points.
 
-An additional check without a trained model ranked pixels by darkness. Recall was 0.31% on the first CiF panel and 65.01% on DeepCrack. The difference limits how far conclusions can travel between these collections. These checks followed the planned experiments. See the [matched estimates](study/diagnostics/rep/report/correspondence.csv) and [untrained reference](study/diagnostics/rep/report/dark_targets.csv).
+| Question | Finding | Record |
+| --- | --- | --- |
+| Did the earlier method pass its first independent test? | Both planned comparisons failed on 480 CiF photographs. The original target-tuned numbers are development results. | [First test](study/records/analysis/C/decision.csv) |
+| Does pairing add to directly supervising the same insertions? | On bridge and masonry photographs Paired averaged 10.48% recall. It gained 1.011 points over Direct and 0.960 over Shuffled. Both lower limits exceeded zero. Only one estimate exceeded the one-point target. | [Protocol](study/registration/PROTOCOL.md) and [first field results](study/primary/) |
+| Is prediction coupling necessary? | Independent confidence penalties outperformed Paired on average. Restoring all known training cracks reduced the paired advantage in 19 of 20 validation transfers. | [Matched label experiments](study/carrier_tests/) |
+| Can one edit replace two? | On Concrete400 the single-edit method missed both performance criteria. Lower measured training cost did not compensate for that result. | [Follow-up](study/follow_result/) |
+| Can a partial check detect a harmful update? | On 292 tunnel images and 1,407 bridge crops, the bounds resolved all 30 primary comparisons correctly, including 13 losses. Each comparison used at most 2.27% of the area. Every comparison touched every image. | [Decisions before full scoring](study/audit_decisions/) and [verification](study/audit_results/) |
 
-## Earlier demonstration
+A point estimate also recovered all 180 primary and secondary signs. The common-count method provides simultaneous bounds and can defer. It verified a direction in 178 comparisons and deferred in two. The comparisons reuse images and fitted models. The experiment simulated label requests from existing annotations. It measured area, with no timing of human work. Seven of 15 bridge-crop decisions reversed when the unit changed from pixels to review windows.
 
-The [legacy guide](LEGACY.md) preserves the original tools, images and benchmark summaries. The original target-dependent settings used benchmark feedback. Those results cannot be interpreted as held-out estimates. Use `study/` to reproduce the controlled experiments. Existing paths for the demonstration remain available.
+The [retrospective resampling check](study/REDRAWS.md) asks whether the original sample was unusually favorable. On the fixed bridge crops, the chance of correctly resolving all 15 primary comparisons on another draw was about 67%. For all 90 comparisons on these crops, the probability of any wrong sign was 4.58% when retaining the largest estimated differences and 0.067% with the bounds, at the same number of decisions. Both risks were below 0.001% on the tunnel images.
+
+## Scope
+
+The thresholds for ranking at 1% false positives use target labels. A cutoff chosen on a source and applied unchanged has its own results. A count of predicted pixels, a count of false regions and a count of empty review windows describe different costs. See the [transfer tables](study/evidence/) and [fixed-survey results](study/audit_results/) for the corresponding denominators.
+
+The [earlier controlled study](study/README.md) retains the earlier experiment records, including the target-informed choices, the global rerun and the unsuccessful CiF decision. The [legacy tools](LEGACY.md) remain available for comparison.
 
 ## Data and rights
 

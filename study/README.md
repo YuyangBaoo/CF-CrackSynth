@@ -1,4 +1,6 @@
-# Cross-domain crack segmentation study
+# Earlier controlled study of cross-domain crack segmentation
+
+**For the current study, start with the [experiment and download guide](CURRENT.md).** This page documents the earlier controls and their nine figures. The [current six figures](plates/) use the subsequent comparisons.
 
 The [prospective protocol](registration/PROTOCOL.md) fixes a new evaluation of registered partial labels. It keeps the earlier results and the new tests separate. See the [model inventory and verification guide](registration/README.md).
 

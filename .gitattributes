@@ -46,3 +46,5 @@ study/audit_results/**/*.csv whitespace=cr-at-eol
 study/evidence/** -text
 study/evidence/**/*.csv whitespace=cr-at-eol
 study/evidence/groups/*.json whitespace=cr-at-eol
+study/plates/** -text
+study/plates/**/*.csv whitespace=cr-at-eol
