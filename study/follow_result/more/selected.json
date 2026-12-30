@@ -1,0 +1,41 @@
+{
+ "concrete": {
+  "gain": {
+   "case": {
+    "control": "4_2_one_direct",
+    "control_fp": 477.0,
+    "control_tp": 143.0,
+    "delta": 0.008646753815818302,
+    "method": "4_2_one_conf",
+    "method_fp": 253.0,
+    "method_tp": 247.0,
+    "positive": 13693,
+    "run_delta": 0.007595121594975535,
+    "seed": 2,
+    "source_index": 4,
+    "uid": "image_283",
+    "unit": "concrete"
+   },
+   "n": 69
+  },
+  "loss": {
+   "case": {
+    "control": "1_2_one_direct",
+    "control_fp": 2466.0,
+    "control_tp": 2678.0,
+    "delta": -0.01949210706932052,
+    "method": "1_2_one_conf",
+    "method_fp": 2352.0,
+    "method_tp": 2616.0,
+    "positive": 2914,
+    "run_delta": -0.02127659574468085,
+    "seed": 2,
+    "source_index": 1,
+    "uid": "image_080",
+    "unit": "concrete"
+   },
+   "n": 310
+  },
+  "ties": 0
+ }
+}

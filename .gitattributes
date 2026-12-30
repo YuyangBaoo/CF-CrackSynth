@@ -27,3 +27,5 @@ study/follow_checks/*.csv whitespace=cr-at-eol
 study/follow_inputs/** -text
 study/follow_inputs/*.csv whitespace=cr-at-eol
 study/follow_inputs/*/*.jsonl whitespace=cr-at-eol
+study/follow_result/** -text
+study/follow_result/*/*.csv whitespace=cr-at-eol
