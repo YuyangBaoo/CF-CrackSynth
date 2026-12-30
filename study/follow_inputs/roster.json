@@ -1,0 +1,38 @@
+{
+ "archives": {
+  "concrete": "f1ad7da5437302eca7e8ccc3f144f5c5418656d2e19dd1dea5ae2186a7f17f54",
+  "distress": "7d70c09778ce106f127a9b58c3bfe34085236c81ce3989c8b86d65eef31220ac"
+ },
+ "eligibility": "293a8422def1f3730800e6aac25e548b825fd2066f0b700f638be87a83aded57",
+ "indexes": 15690,
+ "planned": "c12b762b4c357a3e3fa8ceb68eeb7e24ad352a458c7f2f38a9bdb28adb522993",
+ "roster": "4e93d7dbb561fb712d465e8e3912293aa52a1f918e6834cc949627f9c3cb08e0",
+ "test": {
+  "concrete": {
+   "encoding": "bb469aa9db177b7e5df26987290e35c930ad7d93fc05abcfbfef87f5f63545ca",
+   "manifest": "26066a5f9996f739ebcafc3f0c4c9755d2ad69e5e656c8a0566e2727cd4ba09f",
+   "n": 379,
+   "native_pixels": 99352576,
+   "negative": 0,
+   "pixels": 3057524,
+   "positive": 379,
+   "reference": {
+    "native_x.npy": "eb44db97eab1ff1e0ddd649ceac951bdce1e0c38ca3660e4803ab1d2a7549610",
+    "native_y.npy": "511de6dfb37dec76d71f2530ca80a638382027cf7d044d424e1392427c9abd2b",
+    "pos.npy": "0c5c51f8802f8f59dbcd5c8f2733cf669a8895154356099f13743c2634b17ab7"
+   }
+  },
+  "distress": {
+   "encoding": "83246d4b436353dab9d311a6e77053204013265d6fb773c1d6786411129ebd93",
+   "manifest": "58558767a6ccf255b4b29bc9f86f2147220ff793b05d008f79b3a76d1a360980",
+   "n": 230,
+   "native_pixels": 250831540,
+   "negative": 44,
+   "pixels": 2484407,
+   "positive": 186,
+   "reference": {
+    "pos.npy": "16ad8fba6e0f017cf2b64e29cc50f1bfeb37c951dd0db79f0149a3d0643d6dd5"
+   }
+  }
+ }
+}
