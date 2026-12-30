@@ -1,0 +1,7 @@
+# TUT label diagnostics
+
+Use the five `tut_oracle_0.zip` through `tut_oracle_4.zip` archives in [label-diagnostics-v2.0.3](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/label-diagnostics-v2.0.3). Together they contain 120 diagnostic networks, 24 per source. These networks were deliberately given additional information. None is a candidate for the paired or single-view decisions. No carrier images or masks are distributed.
+
+The [fit identities](label_states.json) and [intervention definitions](LABEL_TEST.md) belong to commit [cc76ab7](https://github.com/YuyangBaoo/CF-CrackSynth/tree/cc76ab7ef4466e4a5e360afcbc2d8e5170093f26/study/follow_checks) before either new panel was decoded. The [single-view outcome](../follow_result) is separate and failed its performance criteria. The current tag adds download and verification instructions.
+
+Download the five archives to `shelves` under this directory. From this directory run `python -B check_oracle.py` using Python 3.11 or later. This checks the exact archive member list, individual fit digests, per-file checksums and the state IDs against the published table. Check the outer SHA-256 digests against the tracked SHA256-tut_oracle.txt as well. The scientific workspace uses `labels/fit` and `labels/weights` for the extracted entries. Only load state dictionaries with the safe weights-only option after verifying the complete chain. The model shapes and in-memory tensor digests were checked during packaging.
