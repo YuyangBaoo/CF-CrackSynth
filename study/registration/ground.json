@@ -1,0 +1,1239 @@
+{
+ "provider_split_sha256": "cdec8a4db0efd0ca57f1cc0f1455e86ae810c3b66f0f3c67b94b84da54cf29db",
+ "support": [
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000130",
+   "image_path": "GoPro_3ft__000130.jpg",
+   "mask_path": "GoPro_3ft__000130.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000305",
+   "image_path": "GoPro_5ft__000305.jpg",
+   "mask_path": "GoPro_5ft__000305.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000259",
+   "image_path": "GoPro_5ft__000259.jpg",
+   "mask_path": "GoPro_5ft__000259.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000057",
+   "image_path": "GoPro_3ft__000057.jpg",
+   "mask_path": "GoPro_3ft__000057.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000174",
+   "image_path": "GoPro_3ft__000174.jpg",
+   "mask_path": "GoPro_3ft__000174.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000034",
+   "image_path": "GoPro_5ft__000034.jpg",
+   "mask_path": "GoPro_5ft__000034.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000069",
+   "image_path": "iPhone_3ft__000069.jpg",
+   "mask_path": "iPhone_3ft__000069.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000249",
+   "image_path": "GoPro_5ft__000249.jpg",
+   "mask_path": "GoPro_5ft__000249.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000097",
+   "image_path": "GoPro_3ft__000097.jpg",
+   "mask_path": "GoPro_3ft__000097.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000123",
+   "image_path": "iPhone_5ft__000123.jpg",
+   "mask_path": "iPhone_5ft__000123.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000242",
+   "image_path": "GoPro_5ft__000242.jpg",
+   "mask_path": "GoPro_5ft__000242.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000035",
+   "image_path": "iPhone_5ft__000035.jpg",
+   "mask_path": "iPhone_5ft__000035.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000066",
+   "image_path": "GoPro_3ft__000066.jpg",
+   "mask_path": "GoPro_3ft__000066.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000135",
+   "image_path": "GoPro_5ft__000135.jpg",
+   "mask_path": "GoPro_5ft__000135.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000232",
+   "image_path": "iPhone_3ft__000232.jpg",
+   "mask_path": "iPhone_3ft__000232.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000061",
+   "image_path": "iPhone_5ft__000061.jpg",
+   "mask_path": "iPhone_5ft__000061.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000169",
+   "image_path": "iPhone_3ft__000169.jpg",
+   "mask_path": "iPhone_3ft__000169.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000120",
+   "image_path": "GoPro_3ft__000120.jpg",
+   "mask_path": "GoPro_3ft__000120.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000171",
+   "image_path": "GoPro_3ft__000171.jpg",
+   "mask_path": "GoPro_3ft__000171.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000236",
+   "image_path": "iPhone_3ft__000236.jpg",
+   "mask_path": "iPhone_3ft__000236.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000053",
+   "image_path": "GoPro_5ft__000053.jpg",
+   "mask_path": "GoPro_5ft__000053.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000051",
+   "image_path": "GoPro_5ft__000051.jpg",
+   "mask_path": "GoPro_5ft__000051.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000154",
+   "image_path": "iPhone_3ft__000154.jpg",
+   "mask_path": "iPhone_3ft__000154.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000052",
+   "image_path": "GoPro_5ft__000052.jpg",
+   "mask_path": "GoPro_5ft__000052.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000042",
+   "image_path": "GoPro_3ft__000042.jpg",
+   "mask_path": "GoPro_3ft__000042.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000134",
+   "image_path": "GoPro_5ft__000134.jpg",
+   "mask_path": "GoPro_5ft__000134.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000285",
+   "image_path": "GoPro_5ft__000285.jpg",
+   "mask_path": "GoPro_5ft__000285.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000261",
+   "image_path": "GoPro_5ft__000261.jpg",
+   "mask_path": "GoPro_5ft__000261.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000022",
+   "image_path": "GoPro_5ft__000022.jpg",
+   "mask_path": "GoPro_5ft__000022.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000152",
+   "image_path": "GoPro_3ft__000152.jpg",
+   "mask_path": "GoPro_3ft__000152.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000170",
+   "image_path": "GoPro_5ft__000170.jpg",
+   "mask_path": "GoPro_5ft__000170.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000025",
+   "image_path": "iPhone_5ft__000025.jpg",
+   "mask_path": "iPhone_5ft__000025.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000200",
+   "image_path": "GoPro_5ft__000200.jpg",
+   "mask_path": "GoPro_5ft__000200.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000029",
+   "image_path": "iPhone_5ft__000029.jpg",
+   "mask_path": "iPhone_5ft__000029.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000071",
+   "image_path": "iPhone_5ft__000071.jpg",
+   "mask_path": "iPhone_5ft__000071.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000168",
+   "image_path": "iPhone_3ft__000168.jpg",
+   "mask_path": "iPhone_3ft__000168.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000107",
+   "image_path": "GoPro_3ft__000107.jpg",
+   "mask_path": "GoPro_3ft__000107.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000057",
+   "image_path": "iPhone_5ft__000057.jpg",
+   "mask_path": "iPhone_5ft__000057.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000247",
+   "image_path": "GoPro_5ft__000247.jpg",
+   "mask_path": "GoPro_5ft__000247.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000188",
+   "image_path": "iPhone_3ft__000188.jpg",
+   "mask_path": "iPhone_3ft__000188.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000191",
+   "image_path": "GoPro_3ft__000191.jpg",
+   "mask_path": "GoPro_3ft__000191.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000258",
+   "image_path": "GoPro_5ft__000258.jpg",
+   "mask_path": "GoPro_5ft__000258.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000199",
+   "image_path": "GoPro_3ft__000199.jpg",
+   "mask_path": "GoPro_3ft__000199.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000113",
+   "image_path": "iPhone_5ft__000113.jpg",
+   "mask_path": "iPhone_5ft__000113.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000110",
+   "image_path": "GoPro_3ft__000110.jpg",
+   "mask_path": "GoPro_3ft__000110.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000201",
+   "image_path": "GoPro_5ft__000201.jpg",
+   "mask_path": "GoPro_5ft__000201.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000179",
+   "image_path": "GoPro_5ft__000179.jpg",
+   "mask_path": "GoPro_5ft__000179.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000051",
+   "image_path": "iPhone_3ft__000051.jpg",
+   "mask_path": "iPhone_3ft__000051.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000104",
+   "image_path": "iPhone_3ft__000104.jpg",
+   "mask_path": "iPhone_3ft__000104.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000092",
+   "image_path": "iPhone_5ft__000092.jpg",
+   "mask_path": "iPhone_5ft__000092.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000119",
+   "image_path": "iPhone_5ft__000119.jpg",
+   "mask_path": "iPhone_5ft__000119.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000062",
+   "image_path": "iPhone_5ft__000062.jpg",
+   "mask_path": "iPhone_5ft__000062.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000162",
+   "image_path": "iPhone_3ft__000162.jpg",
+   "mask_path": "iPhone_3ft__000162.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000211",
+   "image_path": "GoPro_5ft__000211.jpg",
+   "mask_path": "GoPro_5ft__000211.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000298",
+   "image_path": "GoPro_5ft__000298.jpg",
+   "mask_path": "GoPro_5ft__000298.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000189",
+   "image_path": "GoPro_5ft__000189.jpg",
+   "mask_path": "GoPro_5ft__000189.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000210",
+   "image_path": "GoPro_5ft__000210.jpg",
+   "mask_path": "GoPro_5ft__000210.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000099",
+   "image_path": "GoPro_3ft__000099.jpg",
+   "mask_path": "GoPro_3ft__000099.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000193",
+   "image_path": "iPhone_3ft__000193.jpg",
+   "mask_path": "iPhone_3ft__000193.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000177",
+   "image_path": "iPhone_3ft__000177.jpg",
+   "mask_path": "iPhone_3ft__000177.png",
+   "split": "train"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000125",
+   "image_path": "iPhone_3ft__000125.jpg",
+   "mask_path": "iPhone_3ft__000125.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000133",
+   "image_path": "GoPro_5ft__000133.jpg",
+   "mask_path": "GoPro_5ft__000133.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000264",
+   "image_path": "GoPro_5ft__000264.jpg",
+   "mask_path": "GoPro_5ft__000264.png",
+   "split": "train"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000113",
+   "image_path": "GoPro_5ft__000113.jpg",
+   "mask_path": "GoPro_5ft__000113.png",
+   "split": "train"
+  }
+ ],
+ "test": [
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000001",
+   "image_path": "GoPro_3ft__000001.jpg",
+   "mask_path": "GoPro_3ft__000001.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000002",
+   "image_path": "GoPro_3ft__000002.jpg",
+   "mask_path": "GoPro_3ft__000002.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000003",
+   "image_path": "GoPro_3ft__000003.jpg",
+   "mask_path": "GoPro_3ft__000003.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000004",
+   "image_path": "GoPro_3ft__000004.jpg",
+   "mask_path": "GoPro_3ft__000004.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000005",
+   "image_path": "GoPro_3ft__000005.jpg",
+   "mask_path": "GoPro_3ft__000005.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000006",
+   "image_path": "GoPro_3ft__000006.jpg",
+   "mask_path": "GoPro_3ft__000006.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000007",
+   "image_path": "GoPro_3ft__000007.jpg",
+   "mask_path": "GoPro_3ft__000007.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000008",
+   "image_path": "GoPro_3ft__000008.jpg",
+   "mask_path": "GoPro_3ft__000008.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000009",
+   "image_path": "GoPro_3ft__000009.jpg",
+   "mask_path": "GoPro_3ft__000009.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000010",
+   "image_path": "GoPro_3ft__000010.jpg",
+   "mask_path": "GoPro_3ft__000010.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000031",
+   "image_path": "GoPro_3ft__000031.jpg",
+   "mask_path": "GoPro_3ft__000031.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000032",
+   "image_path": "GoPro_3ft__000032.jpg",
+   "mask_path": "GoPro_3ft__000032.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000033",
+   "image_path": "GoPro_3ft__000033.jpg",
+   "mask_path": "GoPro_3ft__000033.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000034",
+   "image_path": "GoPro_3ft__000034.jpg",
+   "mask_path": "GoPro_3ft__000034.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000035",
+   "image_path": "GoPro_3ft__000035.jpg",
+   "mask_path": "GoPro_3ft__000035.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000036",
+   "image_path": "GoPro_3ft__000036.jpg",
+   "mask_path": "GoPro_3ft__000036.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000037",
+   "image_path": "GoPro_3ft__000037.jpg",
+   "mask_path": "GoPro_3ft__000037.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000038",
+   "image_path": "GoPro_3ft__000038.jpg",
+   "mask_path": "GoPro_3ft__000038.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000039",
+   "image_path": "GoPro_3ft__000039.jpg",
+   "mask_path": "GoPro_3ft__000039.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000040",
+   "image_path": "GoPro_3ft__000040.jpg",
+   "mask_path": "GoPro_3ft__000040.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000201",
+   "image_path": "GoPro_3ft__000201.jpg",
+   "mask_path": "GoPro_3ft__000201.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_3ft",
+   "image_id": "GoPro_3ft__000202",
+   "image_path": "GoPro_3ft__000202.jpg",
+   "mask_path": "GoPro_3ft__000202.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000001",
+   "image_path": "GoPro_5ft__000001.jpg",
+   "mask_path": "GoPro_5ft__000001.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000002",
+   "image_path": "GoPro_5ft__000002.jpg",
+   "mask_path": "GoPro_5ft__000002.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000003",
+   "image_path": "GoPro_5ft__000003.jpg",
+   "mask_path": "GoPro_5ft__000003.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000004",
+   "image_path": "GoPro_5ft__000004.jpg",
+   "mask_path": "GoPro_5ft__000004.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000005",
+   "image_path": "GoPro_5ft__000005.jpg",
+   "mask_path": "GoPro_5ft__000005.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000006",
+   "image_path": "GoPro_5ft__000006.jpg",
+   "mask_path": "GoPro_5ft__000006.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000007",
+   "image_path": "GoPro_5ft__000007.jpg",
+   "mask_path": "GoPro_5ft__000007.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000008",
+   "image_path": "GoPro_5ft__000008.jpg",
+   "mask_path": "GoPro_5ft__000008.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000009",
+   "image_path": "GoPro_5ft__000009.jpg",
+   "mask_path": "GoPro_5ft__000009.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000010",
+   "image_path": "GoPro_5ft__000010.jpg",
+   "mask_path": "GoPro_5ft__000010.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000011",
+   "image_path": "GoPro_5ft__000011.jpg",
+   "mask_path": "GoPro_5ft__000011.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000012",
+   "image_path": "GoPro_5ft__000012.jpg",
+   "mask_path": "GoPro_5ft__000012.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000013",
+   "image_path": "GoPro_5ft__000013.jpg",
+   "mask_path": "GoPro_5ft__000013.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000014",
+   "image_path": "GoPro_5ft__000014.jpg",
+   "mask_path": "GoPro_5ft__000014.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000015",
+   "image_path": "GoPro_5ft__000015.jpg",
+   "mask_path": "GoPro_5ft__000015.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000016",
+   "image_path": "GoPro_5ft__000016.jpg",
+   "mask_path": "GoPro_5ft__000016.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000017",
+   "image_path": "GoPro_5ft__000017.jpg",
+   "mask_path": "GoPro_5ft__000017.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000018",
+   "image_path": "GoPro_5ft__000018.jpg",
+   "mask_path": "GoPro_5ft__000018.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000019",
+   "image_path": "GoPro_5ft__000019.jpg",
+   "mask_path": "GoPro_5ft__000019.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000020",
+   "image_path": "GoPro_5ft__000020.jpg",
+   "mask_path": "GoPro_5ft__000020.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000061",
+   "image_path": "GoPro_5ft__000061.jpg",
+   "mask_path": "GoPro_5ft__000061.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000062",
+   "image_path": "GoPro_5ft__000062.jpg",
+   "mask_path": "GoPro_5ft__000062.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000063",
+   "image_path": "GoPro_5ft__000063.jpg",
+   "mask_path": "GoPro_5ft__000063.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000064",
+   "image_path": "GoPro_5ft__000064.jpg",
+   "mask_path": "GoPro_5ft__000064.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000065",
+   "image_path": "GoPro_5ft__000065.jpg",
+   "mask_path": "GoPro_5ft__000065.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000066",
+   "image_path": "GoPro_5ft__000066.jpg",
+   "mask_path": "GoPro_5ft__000066.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000067",
+   "image_path": "GoPro_5ft__000067.jpg",
+   "mask_path": "GoPro_5ft__000067.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000068",
+   "image_path": "GoPro_5ft__000068.jpg",
+   "mask_path": "GoPro_5ft__000068.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000069",
+   "image_path": "GoPro_5ft__000069.jpg",
+   "mask_path": "GoPro_5ft__000069.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000070",
+   "image_path": "GoPro_5ft__000070.jpg",
+   "mask_path": "GoPro_5ft__000070.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000071",
+   "image_path": "GoPro_5ft__000071.jpg",
+   "mask_path": "GoPro_5ft__000071.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000072",
+   "image_path": "GoPro_5ft__000072.jpg",
+   "mask_path": "GoPro_5ft__000072.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000073",
+   "image_path": "GoPro_5ft__000073.jpg",
+   "mask_path": "GoPro_5ft__000073.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000074",
+   "image_path": "GoPro_5ft__000074.jpg",
+   "mask_path": "GoPro_5ft__000074.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000075",
+   "image_path": "GoPro_5ft__000075.jpg",
+   "mask_path": "GoPro_5ft__000075.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000076",
+   "image_path": "GoPro_5ft__000076.jpg",
+   "mask_path": "GoPro_5ft__000076.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000077",
+   "image_path": "GoPro_5ft__000077.jpg",
+   "mask_path": "GoPro_5ft__000077.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000078",
+   "image_path": "GoPro_5ft__000078.jpg",
+   "mask_path": "GoPro_5ft__000078.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000079",
+   "image_path": "GoPro_5ft__000079.jpg",
+   "mask_path": "GoPro_5ft__000079.png",
+   "split": "test"
+  },
+  {
+   "group": "gopro_5ft",
+   "image_id": "GoPro_5ft__000080",
+   "image_path": "GoPro_5ft__000080.jpg",
+   "mask_path": "GoPro_5ft__000080.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000001",
+   "image_path": "iPhone_3ft__000001.jpg",
+   "mask_path": "iPhone_3ft__000001.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000002",
+   "image_path": "iPhone_3ft__000002.jpg",
+   "mask_path": "iPhone_3ft__000002.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000003",
+   "image_path": "iPhone_3ft__000003.jpg",
+   "mask_path": "iPhone_3ft__000003.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000004",
+   "image_path": "iPhone_3ft__000004.jpg",
+   "mask_path": "iPhone_3ft__000004.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000005",
+   "image_path": "iPhone_3ft__000005.jpg",
+   "mask_path": "iPhone_3ft__000005.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000006",
+   "image_path": "iPhone_3ft__000006.jpg",
+   "mask_path": "iPhone_3ft__000006.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000007",
+   "image_path": "iPhone_3ft__000007.jpg",
+   "mask_path": "iPhone_3ft__000007.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000008",
+   "image_path": "iPhone_3ft__000008.jpg",
+   "mask_path": "iPhone_3ft__000008.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000009",
+   "image_path": "iPhone_3ft__000009.jpg",
+   "mask_path": "iPhone_3ft__000009.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000010",
+   "image_path": "iPhone_3ft__000010.jpg",
+   "mask_path": "iPhone_3ft__000010.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000031",
+   "image_path": "iPhone_3ft__000031.jpg",
+   "mask_path": "iPhone_3ft__000031.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000032",
+   "image_path": "iPhone_3ft__000032.jpg",
+   "mask_path": "iPhone_3ft__000032.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000033",
+   "image_path": "iPhone_3ft__000033.jpg",
+   "mask_path": "iPhone_3ft__000033.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000034",
+   "image_path": "iPhone_3ft__000034.jpg",
+   "mask_path": "iPhone_3ft__000034.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000035",
+   "image_path": "iPhone_3ft__000035.jpg",
+   "mask_path": "iPhone_3ft__000035.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000036",
+   "image_path": "iPhone_3ft__000036.jpg",
+   "mask_path": "iPhone_3ft__000036.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000037",
+   "image_path": "iPhone_3ft__000037.jpg",
+   "mask_path": "iPhone_3ft__000037.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000038",
+   "image_path": "iPhone_3ft__000038.jpg",
+   "mask_path": "iPhone_3ft__000038.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000039",
+   "image_path": "iPhone_3ft__000039.jpg",
+   "mask_path": "iPhone_3ft__000039.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000040",
+   "image_path": "iPhone_3ft__000040.jpg",
+   "mask_path": "iPhone_3ft__000040.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000201",
+   "image_path": "iPhone_3ft__000201.jpg",
+   "mask_path": "iPhone_3ft__000201.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000202",
+   "image_path": "iPhone_3ft__000202.jpg",
+   "mask_path": "iPhone_3ft__000202.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000203",
+   "image_path": "iPhone_3ft__000203.jpg",
+   "mask_path": "iPhone_3ft__000203.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000204",
+   "image_path": "iPhone_3ft__000204.jpg",
+   "mask_path": "iPhone_3ft__000204.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000205",
+   "image_path": "iPhone_3ft__000205.jpg",
+   "mask_path": "iPhone_3ft__000205.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000206",
+   "image_path": "iPhone_3ft__000206.jpg",
+   "mask_path": "iPhone_3ft__000206.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000207",
+   "image_path": "iPhone_3ft__000207.jpg",
+   "mask_path": "iPhone_3ft__000207.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000208",
+   "image_path": "iPhone_3ft__000208.jpg",
+   "mask_path": "iPhone_3ft__000208.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000209",
+   "image_path": "iPhone_3ft__000209.jpg",
+   "mask_path": "iPhone_3ft__000209.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_3ft",
+   "image_id": "iPhone_3ft__000210",
+   "image_path": "iPhone_3ft__000210.jpg",
+   "mask_path": "iPhone_3ft__000210.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000011",
+   "image_path": "iPhone_5ft__000011.jpg",
+   "mask_path": "iPhone_5ft__000011.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000012",
+   "image_path": "iPhone_5ft__000012.jpg",
+   "mask_path": "iPhone_5ft__000012.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000013",
+   "image_path": "iPhone_5ft__000013.jpg",
+   "mask_path": "iPhone_5ft__000013.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000014",
+   "image_path": "iPhone_5ft__000014.jpg",
+   "mask_path": "iPhone_5ft__000014.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000015",
+   "image_path": "iPhone_5ft__000015.jpg",
+   "mask_path": "iPhone_5ft__000015.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000016",
+   "image_path": "iPhone_5ft__000016.jpg",
+   "mask_path": "iPhone_5ft__000016.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000017",
+   "image_path": "iPhone_5ft__000017.jpg",
+   "mask_path": "iPhone_5ft__000017.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000018",
+   "image_path": "iPhone_5ft__000018.jpg",
+   "mask_path": "iPhone_5ft__000018.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000019",
+   "image_path": "iPhone_5ft__000019.jpg",
+   "mask_path": "iPhone_5ft__000019.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000020",
+   "image_path": "iPhone_5ft__000020.jpg",
+   "mask_path": "iPhone_5ft__000020.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000101",
+   "image_path": "iPhone_5ft__000101.jpg",
+   "mask_path": "iPhone_5ft__000101.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000102",
+   "image_path": "iPhone_5ft__000102.jpg",
+   "mask_path": "iPhone_5ft__000102.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000103",
+   "image_path": "iPhone_5ft__000103.jpg",
+   "mask_path": "iPhone_5ft__000103.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000104",
+   "image_path": "iPhone_5ft__000104.jpg",
+   "mask_path": "iPhone_5ft__000104.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000105",
+   "image_path": "iPhone_5ft__000105.jpg",
+   "mask_path": "iPhone_5ft__000105.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000106",
+   "image_path": "iPhone_5ft__000106.jpg",
+   "mask_path": "iPhone_5ft__000106.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000107",
+   "image_path": "iPhone_5ft__000107.jpg",
+   "mask_path": "iPhone_5ft__000107.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000108",
+   "image_path": "iPhone_5ft__000108.jpg",
+   "mask_path": "iPhone_5ft__000108.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000109",
+   "image_path": "iPhone_5ft__000109.jpg",
+   "mask_path": "iPhone_5ft__000109.png",
+   "split": "test"
+  },
+  {
+   "group": "iphone_5ft",
+   "image_id": "iPhone_5ft__000110",
+   "image_path": "iPhone_5ft__000110.jpg",
+   "mask_path": "iPhone_5ft__000110.png",
+   "split": "test"
+  }
+ ]
+}

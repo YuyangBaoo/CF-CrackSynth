@@ -1,5 +1,7 @@
 # Cross-domain crack segmentation study
 
+The [prospective protocol](registration/PROTOCOL.md) fixes a new evaluation of registered partial labels. It keeps the earlier results and the new tests separate. See the [model inventory and verification guide](registration/README.md).
+
 For the versioned data and weights, see [the download guide](DOWNLOADS.md). For a new calculation use a separate working directory.
 
 ## Ways to check the work

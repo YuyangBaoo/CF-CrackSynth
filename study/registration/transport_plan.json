@@ -1,0 +1,9 @@
+{
+  "id": "common-support-transport-check",
+  "created": "2026-12-30 07:53:47 UTC",
+  "stage": "No historical candidate test and no prospective new photographs or labels accessed. The single-seed 20-direction validation comparison is still running. Intermediate scores have been inspected. The previously published study already exposed the historical tests with other methods.",
+  "basis": "Keep the exact input rule selected by development_plan.json if qualified. Check transport on grouped development rows before refitting multiple seeds for external evaluation. Do not change the historical screen. Pilot IDs overlap with the first selection and are not independent confirmation.",
+  "input": "64 RGB frames chosen once by hash from all 336 unpadded 1024x1024 CiF training crops. No CiF label, no known target RGB. The same five real source models with seed 0, same source replay and three matched treatments, no access to prospective test data. No coefficient interpolation.",
+  "check": "For exploratory transport, compare seed 0 with both direct and shuffled. Over all 20 combinations of different source and development validation domains, require direction-mean R1 and AP16 improvements with R1 wins on more than half of the directions versus each. If this fails, investigate the causes on development partitions. Never consult prospective datasets to pick a method. Frozen statistical plan will additionally specify endpoint decisions, comparisons, aggregates, and file checks.",
+  "nuisance": "Renderer, gradient scale and forced equalities are possible explanations. Include local reassignment, unsigned and equality-deleted controls and a one-trace comparison. Use the historical real+CSF starts as a sensitivity and the released segmentor only as a separate reference. Include hard-only, ordinary insertion, first paired proposal and self-training for engineering interpretation. Public test access must follow a model-and-analysis lock."
+}

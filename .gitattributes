@@ -15,3 +15,4 @@ study/FILES.sha256 -text
 study/SHA256SUMS -text
 study/check_weights.py -text
 study/extract_release.py -text
+study/registration/** -text

@@ -1,0 +1,26 @@
+{
+  "name": "Registered partial labels for crack segmentation",
+  "phase": "Method freeze before scoring new candidates on the retrospective tests",
+  "time_utc": "2026-12-30 08:35:55 UTC",
+  "origin": "The previous study exposed all five grouped tests. Their role stays retrospective. Only their training and grouped validation partitions were opened for this method. The next independent assessment needs its own public data, models and protocol lock before first access.",
+  "basis": "Expansion 02 passed on the 20 seed-0 development combinations with either one shared set of 64 TUT training RGB images or 64 unlabelled training RGB images from each destination. Iterative method refinement, including the signed-loss attempt that missed its transport screen, was performed on development partitions only. Validation magnitudes are exploratory.",
+  "method": {
+    "code": "union",
+    "target_count": 64,
+    "view": "hybrid for both generated training views, for source validation calibration and for inference. Replay labeled sources in their original RGB representation.",
+    "preprocessing": "The fixed gray response is 0.60 minus 1.85 times the mean directional valley depth at radii 1,2,4,8,16,32,48, 0.40 times the maximum at 1,2,4 and 0.35 times positive background difference at sigma 16. Clip to [0,1], quantize to 8 bits and repeat across channels. No image-level adaptive choice of frequency representation. No postprocessing or ensembling. Sensitivity checks on raw and simple cues must have separate labels.",
+    "loss": "Partial label constraint based on possible binary unions. Unknown native status on untouched pixels. Both edited and unedited full images use 256-pixel training grid. 100 updates with 8 source and two views of 8 carriers. Independent rendered masks use 0.68-2.70 radii. No fusion. Use full state, rho=1, for every run. Last decoder sensitivity on the frozen CSF U-MiT uses the original unit-scale input and the same optimizer, 5e-5, for 7121 updated parameters.",
+    "reference": "Published real-source-only grouped anchors. Matched same image direct, conditional permutation within B class per image. Show both and report full seed-level and source/destination results. Include source/replay alone, screened background, original insertion and v6, confidence-gated pseudo-label, and same-view masked controls. No cross-architecture win claim from exposures of the CSF models. Additional ablations and label-occupancy audit after training.",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "evaluation": {
+    "comparisons": "Predeclare two main contrasts, union-direct and union-union_shuffle. Evaluate all five sources against all four remaining destinations, 3 seed schedules. Average over seeds then directions. No test selection. The same exposures can recur under different carrier protocols; do not count more independent tests. Coefficient selection in original study remains disclosed.",
+    "details": "Raw float32 logit ranking, tie interpolation at 0.5%, 1%, 2% pooled pixel FPR, exact AP. One percent primary. Also whole tie cutoffs. Original probability rounding as sensitivity. Operational cut uses the smallest maximizer of source-validation macro Dice over 0.10:0.05:0.90. Report recall, precision, Dice, clDice and boundary F1 at that cut. Recompute structural metrics at whole ties under 1% FPR. Also evaluate the previously fixed candidate queue. No ground truth to set a deployed operating point.",
+    "uncertainty": "With replacement 2000 draws per destination, sampling whole parents, common across arms and starts. Seed 9187 plus dataset index, as in original study. Recompute tie boundary per draw. Vary the source and destination in leave-one-out summaries and show each seed. Descriptive intervals because historical data exposed.",
+    "caveats": "Crack500 exhibits unusually broad reference traces and low R1 in exploratory development. The matched CSF+real 4000 starts did not show the same gain in development. No exclusion. Keep prior first CiF failure unchanged."
+  }
+}

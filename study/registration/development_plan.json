@@ -1,0 +1,18 @@
+{
+  "id": "paired-change-qualification-v1",
+  "time": "2026-12-30 07:42:15 UTC",
+  "access": "Pilot directions 23,10,42,01,34 on grouped validation only; last pilot in progress. These five and prior exploratory analyses informed the method. None of the 20 grouped test outcomes for the candidate or the prospective external images have been read.",
+  "stage": "Seed 0. Validate the three matched conditions on both input representations for every one of the 20 historical transfers. A single setting for the eventual refits. Three-run refits only after this test.",
+  "conditions": [
+    "change",
+    "direct",
+    "shuffle"
+  ],
+  "proof": "Unknown native occupancy is shared by both views. Only second-mask-preserving permutations are used in the controlled reassignment. This preserves all known labels, including both directional targets, and the per-image score distribution. A label count identity does not imply that real predictions will improve.",
+  "strategies": [
+    "rgb",
+    "top"
+  ],
+  "selection": "Check mean R1 and AP across the full validation matrix and its 15 added directions separately. Candidate must improve mean R1 in each set over both matched controls, improve mean AP16 on all 20 versus both, and win on R1 over each on at least 11 of 20. An increase of at least 1 percentage point on R1 versus the stronger matched control on the 20 is the development target. Prefer the qualifying input with higher equal-direction mean R1; within 0.10 percentage point choose RGB. If no condition qualifies, retain this screen as unsuccessful development and investigate on validation data only. No claims of statistical confirmation from these analyses.",
+  "additional": "Compare to frozen source, V1 and the released segmentor. View-specific control values are descriptive. Inferences about a gain from the paired supervision must use the direct or reassigned controls with matching inputs. Threshold choice and full prospective testing rules to be supplied before final evaluations."
+}
