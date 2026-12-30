@@ -31,3 +31,5 @@ study/follow_result/** -text
 study/follow_result/*/*.csv whitespace=cr-at-eol
 study/audit_protocol/** -text
 study/audit_protocol/**/*.csv whitespace=cr-at-eol
+study/audit_cutoff/** -text
+study/audit_cutoff/**/*.csv whitespace=cr-at-eol
