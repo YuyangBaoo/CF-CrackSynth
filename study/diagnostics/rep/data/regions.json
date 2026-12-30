@@ -1,0 +1,122 @@
+[
+ {
+  "index": 141,
+  "uid": "cif/26",
+  "window": {
+   "x": 896,
+   "y": 640,
+   "width": 608,
+   "height": 608,
+   "count": 2498,
+   "criterion": "most reference skeleton pixels",
+   "step": 64
+  },
+  "tp_fp_fn": [
+   [
+    4204,
+    1809,
+    14179
+   ],
+   [
+    4730,
+    2144,
+    13653
+   ],
+   [
+    4729,
+    2178,
+    13654
+   ]
+  ]
+ },
+ {
+  "index": 275,
+  "uid": "cif/56",
+  "window": {
+   "x": 832,
+   "y": 576,
+   "width": 608,
+   "height": 608,
+   "count": 2757,
+   "criterion": "most reference skeleton pixels",
+   "step": 64
+  },
+  "tp_fp_fn": [
+   [
+    3826,
+    4679,
+    5708
+   ],
+   [
+    4750,
+    6732,
+    4784
+   ],
+   [
+    4749,
+    6837,
+    4785
+   ]
+  ]
+ },
+ {
+  "index": 280,
+  "uid": "cif/276",
+  "window": {
+   "x": 0,
+   "y": 3008,
+   "width": 608,
+   "height": 608,
+   "count": 1159,
+   "criterion": "most reference skeleton pixels",
+   "step": 64
+  },
+  "tp_fp_fn": [
+   [
+    1903,
+    683,
+    23719
+   ],
+   [
+    4632,
+    1543,
+    20990
+   ],
+   [
+    4684,
+    1575,
+    20938
+   ]
+  ]
+ },
+ {
+  "index": 26,
+  "uid": "cif/1474",
+  "window": {
+   "x": 1216,
+   "y": 512,
+   "width": 608,
+   "height": 608,
+   "count": 3878,
+   "criterion": "most hard-negative predicted positives",
+   "step": 64
+  },
+  "tp_fp_fn": [
+   [
+    0,
+    3878,
+    0
+   ],
+   [
+    0,
+    9285,
+    0
+   ],
+   [
+    0,
+    9584,
+    0
+   ]
+  ]
+ }
+]

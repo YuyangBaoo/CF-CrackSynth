@@ -1,0 +1,129 @@
+{
+ "run_target_specific_guard_sweep.py": {
+  "sha256": "7d4a7d082498186284ac454946c19507074fb38b6deb029a99250f2424660c7c",
+  "extracts": [
+   {
+    "start": 252,
+    "end": 260,
+    "code": [
+     "            \"comparisons/scripts/evaluate_checkpoint_v2_fp.py\",",
+     "            \"--run-dir\",",
+     "            str(candidate_dir.relative_to(ROOT)),",
+     "            \"--source\",",
+     "            \"cfd\",",
+     "            \"--method\",",
+     "            f\"ours_{candidate_dir.name}\",",
+     "            \"--seed\",",
+     "            \"0\","
+    ]
+   },
+   {
+    "start": 269,
+    "end": 270,
+    "code": [
+     "            \"--target\",",
+     "            f\"{target}={manifest}\","
+    ]
+   },
+   {
+    "start": 278,
+    "end": 284,
+    "code": [
+     "def score_row(row: pd.Series) -> float:",
+     "    return (",
+     "        float(row[\"dice_at_fp_010\"])",
+     "        + 0.50 * float(row[\"cldice_at_fp_010\"])",
+     "        - 2.00 * float(row[\"hard_bg_fp_rate_at_fp_010\"])",
+     "        - 0.50 * float(row[\"fp_rate_at_fp_010\"])",
+     "    )"
+    ]
+   },
+   {
+    "start": 328,
+    "end": 334,
+    "code": [
+     "            guard_dir = train_guard(target, cf_manifest, variant, gpu)",
+     "            candidate_dirs = make_weight_averages(target, guard_dir, variant[\"name\"], gpu)",
+     "            for candidate_dir in candidate_dirs:",
+     "                append_state({\"event\": \"eval_target_start\", \"target\": target, \"candidate\": candidate_dir.name, \"gpu\": gpu})",
+     "                csv_path = eval_candidate(target, manifest, candidate_dir, gpu)",
+     "                df = pd.read_csv(csv_path)",
+     "                row = df.iloc[0].to_dict()"
+    ]
+   },
+   {
+    "start": 338,
+    "end": 338,
+    "code": [
+     "                row[\"selection_score\"] = score_row(pd.Series(row))"
+    ]
+   },
+   {
+    "start": 347,
+    "end": 347,
+    "code": [
+     "        best = max(target_rows, key=lambda row: row[\"selection_score\"])"
+    ]
+   }
+  ]
+ },
+ "evaluate_checkpoint_v2_fp.py": {
+  "sha256": "c2410fbf03775ace79899e557095094aab3e04b3d398a2b93122ccc017755d06",
+  "extracts": [
+   {
+    "start": 393,
+    "end": 393,
+    "code": [
+     "    val_records = filter_split(source_records, \"val\")"
+    ]
+   },
+   {
+    "start": 405,
+    "end": 408,
+    "code": [
+     "    best_threshold, best_val = max(",
+     "        ((threshold, aggregate_basic(val_probs, val_targets, val_hard, threshold)) for threshold in calibration_thresholds),",
+     "        key=lambda item: item[1][\"dice\"],",
+     "    )"
+    ]
+   },
+   {
+    "start": 413,
+    "end": 416,
+    "code": [
+     "        records = load_manifest(target_manifest)",
+     "        test_records = filter_split(records, \"test\") or records",
+     "        loader = make_loader(",
+     "            test_records,"
+    ]
+   },
+   {
+    "start": 423,
+    "end": 429,
+    "code": [
+     "        probs, targets, hard_masks = collect_probs(model, loader, device)",
+     "        calibrated_metrics = aggregate_full(probs, targets, hard_masks, best_threshold)",
+     "        pr_metrics = approximate_pr(probs, targets, bins=args.ap_bins)",
+     "        threshold_scores = [",
+     "            (threshold, aggregate_basic(probs, targets, hard_masks, threshold))",
+     "            for threshold in sweep_thresholds",
+     "        ]"
+    ]
+   },
+   {
+    "start": 451,
+    "end": 456,
+    "code": [
+     "        for budget in FP_BUDGETS:",
+     "            threshold, basic_metrics, feasible = choose_budget_threshold(",
+     "                threshold_scores, budget=budget",
+     "            )",
+     "            full_metrics = aggregate_full(probs, targets, hard_masks, threshold)",
+     "            suffix = f\"{budget:.3f}\".replace(\"0.\", \"\").replace(\".\", \"\")"
+    ]
+   }
+  ]
+ },
+ "tut_manifest_sha256": "74b09728d79b0ed26699465f3cd74dfdb64fe06dd92fe6fac377df5ef27c3021",
+ "scope": "Older target-specific search and evaluation. No complete chain from this search to the five later weights survives in the study archive. Activity on target tests is treated as exposure."
+}

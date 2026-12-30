@@ -1,0 +1,134 @@
+[
+ {
+  "uid": "cif/26",
+  "arm": "Hard",
+  "reference_score_sha256": "9adefd6e066e6dee3eee012430e58cfa14afa8b8f5162b6ddc6a555cf13f4414",
+  "cpu_score_sha256": "6054e30e68932f74a9313deb071695fbbbbfa7d14448496db79df4e1eaa554cf",
+  "cpu_max_abs": 0.006961286,
+  "cpu_mean_abs": 9.471205e-07,
+  "mask_disagreements": 31,
+  "positions": 12192768,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/26",
+  "arm": "Insert",
+  "reference_score_sha256": "7ce6841c0b0c7d310fb6471ac7528ecaecc38510923cbd3e1a1c45b8832e023c",
+  "cpu_score_sha256": "229401731c6da52988ed60f97ac1aa4f5dbd4a003c7a1e90e0fdfcce95919c13",
+  "cpu_max_abs": 0.009811133,
+  "cpu_mean_abs": 1.2479962e-06,
+  "mask_disagreements": 37,
+  "positions": 12192768,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/26",
+  "arm": "Paired",
+  "reference_score_sha256": "d17d3ed79f501761978a0cd8fa53b2ba54c20c5ee1a82de1f15cd28e1aaf856b",
+  "cpu_score_sha256": "c3b52834d7815bfe4cc38d27186c374256954da82093b0f7d8b83517f1dbcdea",
+  "cpu_max_abs": 0.010233641,
+  "cpu_mean_abs": 1.2734603e-06,
+  "mask_disagreements": 31,
+  "positions": 12192768,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/56",
+  "arm": "Hard",
+  "reference_score_sha256": "5d6c94e6c7a6cf50d86db222b6be7f54abcd8a76370311b880a5dd0201d33f05",
+  "cpu_score_sha256": "4842022e827b71aa0f0399c4d1be9367de29d28644aeb3abe9928e9f13183a9b",
+  "cpu_max_abs": 0.01156956,
+  "cpu_mean_abs": 1.2647872e-06,
+  "mask_disagreements": 37,
+  "positions": 12192768,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/56",
+  "arm": "Insert",
+  "reference_score_sha256": "0f7d0e513b670e1a4b5263b6e1b4862f72e904362cc6c55997294151a342a122",
+  "cpu_score_sha256": "f2899ae4860e2c7006673d7da7c9c57201cd37b392fa0db2da3f381064b63618",
+  "cpu_max_abs": 0.008192658,
+  "cpu_mean_abs": 1.6303633e-06,
+  "mask_disagreements": 28,
+  "positions": 12192768,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/56",
+  "arm": "Paired",
+  "reference_score_sha256": "9a665046a02644c9f77b1fb69c621c33b295f2d8b643fba4d6f87f7d68d93de1",
+  "cpu_score_sha256": "33b15659af7d4fe09370fcff38563208305193766ce00338c4a37e6935b7fc7a",
+  "cpu_max_abs": 0.007984936,
+  "cpu_mean_abs": 1.6456557e-06,
+  "mask_disagreements": 19,
+  "positions": 12192768,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/276",
+  "arm": "Hard",
+  "reference_score_sha256": "277aee163a602cfb27c4f3403680acd5fd33e5db4a0f5c5890f0f99e20745c5f",
+  "cpu_score_sha256": "8e066f1b1c4f109b720b2da119fe360345324903eec1a8721afb709cb5952e02",
+  "cpu_max_abs": 0.008352667,
+  "cpu_mean_abs": 5.70388e-07,
+  "mask_disagreements": 27,
+  "positions": 20155392,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/276",
+  "arm": "Insert",
+  "reference_score_sha256": "c37f7da7076df0a2ddb28d744415d4587a31fcc089594793d95dc9b7f22563b8",
+  "cpu_score_sha256": "67b8bf8e07fd6bcca05d2b7ba47063369c5d995a1c3b97ac974c742071c9de34",
+  "cpu_max_abs": 0.007273644,
+  "cpu_mean_abs": 1.0551713e-06,
+  "mask_disagreements": 54,
+  "positions": 20155392,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/276",
+  "arm": "Paired",
+  "reference_score_sha256": "bd6a143d562ac0f45ad7018ae33fa29a1fe4695a10eb3e38e366dbe92f892195",
+  "cpu_score_sha256": "00a1aff2938ea47adfb18e3bd53f969228e8a867076aa5cfa3649900ca4e56e1",
+  "cpu_max_abs": 0.0074454546,
+  "cpu_mean_abs": 1.0496727e-06,
+  "mask_disagreements": 40,
+  "positions": 20155392,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/1474",
+  "arm": "Hard",
+  "reference_score_sha256": "c0b16fcdb6709e67ee80158705b23944214a082c7ba12dfe747140625f05a7bd",
+  "cpu_score_sha256": "439c9435d41d39516e744abfb80e8ddd8b8e32a014084f6e2c4381927341dbe1",
+  "cpu_max_abs": 0.008481324,
+  "cpu_mean_abs": 8.197588e-07,
+  "mask_disagreements": 48,
+  "positions": 20155392,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/1474",
+  "arm": "Insert",
+  "reference_score_sha256": "32436672f084a0b53ad97dc7dacd2c6ccf0c68af3c88e64a62a096048704739f",
+  "cpu_score_sha256": "a387e392fe5bf3701eb0d945ac140ef3dba22af94234e5f3caf422938fa032d5",
+  "cpu_max_abs": 0.008307964,
+  "cpu_mean_abs": 1.8570971e-06,
+  "mask_disagreements": 85,
+  "positions": 20155392,
+  "threshold": 0.1
+ },
+ {
+  "uid": "cif/1474",
+  "arm": "Paired",
+  "reference_score_sha256": "faf6ca4701b0d1381846429d9e7aea207bb660c59f9f4ce54593564b3e97d675",
+  "cpu_score_sha256": "02ad0eaa7f3d44d786e736782074b2adb26b878a0e75bd939bbcb68c2e1d38f3",
+  "cpu_max_abs": 0.0064904094,
+  "cpu_mean_abs": 1.8695796e-06,
+  "mask_disagreements": 93,
+  "positions": 20155392,
+  "threshold": 0.1
+ }
+]

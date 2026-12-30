@@ -1,0 +1,5 @@
+series,variable,files,nonempty,received,id_flags,pixel_flags,retained,identified,groups,common_groups,images_with_training_key,images_with_other_known_key,missing
+C,site,20,20,480,0,0,480,168,3,3,168,0,312
+C,structure,20,20,480,0,0,480,381,9,4,176,205,99
+E,site,56,55,1378,48,6,1324,626,7,4,581,45,698
+E,structure,56,55,1378,48,6,1324,893,7,3,450,443,431

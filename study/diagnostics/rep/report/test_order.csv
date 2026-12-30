@@ -1,0 +1,21 @@
+series,event,utc,file,field,sha256,checked_links
+C,first CiF model and comparison lock,2026-12-28T21:24:34.476895+00:00,freeze.json,utc,6c649ff43e7dc5f9d799eea8b97d0029825fcec5e1cba445ba4a80d36cc40d95,
+C,identity check,2026-12-28T21:44:02.180833+00:00,panelcache/identity.json,checked,7da042954eaf9f7e51c7679f438a413f12e47afe1136e196932398ca3d50b4c3,lock = freeze.json
+C,panel cache ready,2026-12-28T21:56:21.235863+00:00,panelcache/ready.json,created,ce7c8a58a4030436843ca5de9d47042b8e78834387183fae204dfd155b427332,lock = freeze.json | identity = panelcache/identity.json
+C,scoring started,2026-12-28T22:10:24.436742+00:00,panelresults/start.json,utc,9f8fa252a09291d5d1f6a5bddae72de6990ec79eb501e8c7e875254628681d5d,lock = freeze.json | ready = panelcache/ready.json
+C,scoring complete,2026-12-29T01:52:23.721365+00:00,panelresults/complete.json,utc,7f29b2e3ed59b7b4b151b6df3754ca08883abd5435d8bfcb6ea8f18165488ea5,lock = freeze.json
+D,training images available,2026-12-29T06:15:41.362600+00:00,deep/train_manifest.json,utc,14ec4b4ad8cd06e487661c83951c02bc63ae31db2aac1855084d27c01ca85f5d,
+D,replication plan,2026-12-29T06:18:38.338868+00:00,deep/followup_plan.json,utc,de251f0bbc2ef5785a18f266e0e55f64210f562e4585c03020093e6106da3e0c,
+D,DeepCrack model and comparison lock,2026-12-29T06:50:41.227578+00:00,deep/freeze.json,utc,f3e98a813fa1aa841ea32cae7a152edfcde6933d32d3a1604766a59c95cc974c,plan = deep/followup_plan.json
+D,test request,2026-12-29T06:51:01.176985+00:00,deep/input_started.json,start,2890b510e0365a34e2fb47bdcebb0476d7f2e19d46dcbdee5eafe7029da8f756,lock = deep/freeze.json
+D,identity check,2026-12-29T06:51:27.012975+00:00,deep/test_identity.json,before_labels,15084165520c43d75fb9ccb646c500a17f486138200a88ef1e4b9d8f57533a53,lock = deep/freeze.json
+D,mask manifest,2026-12-29T06:51:32.592816+00:00,deep/test_manifest.json,utc,5dd82ada011430e398b5370a2ae240f3c44470873550f353e633a47777fa8349,lock = deep/freeze.json | index = deep/test_identity.json
+D,scoring started,2026-12-29T06:52:00.439530+00:00,deep/results/started.json,utc,f18d0f187c46b769aaf285aedb6480c0c7857edb125618bd0a879d2665956f72,lock = deep/freeze.json | manifest = deep/test_manifest.json
+D,scoring complete,2026-12-29T06:57:34.786632+00:00,deep/results/complete.json,utc,cef063b12464c361c653e8837ed0b083af1a57ef8eb32a366eac9d7f8b27000b,lock = deep/freeze.json | manifest = deep/test_manifest.json
+E,remaining CiF review plan,2026-12-29T07:10:09.371124+00:00,field/plan.json,utc,717f8df7e49c3e75782cea34fda837e8d37376e057abfc13fe755b52e46c88fe,original = freeze.json
+E,test request,2026-12-29T07:10:40.914584+00:00,field/access.json,utc,0af6d672ee1374d3bdfae0742722a2d8584dd6f93535cc8a7cc2f9ad09a0b066,plan = field/plan.json
+E,test files received,2026-12-29T07:33:01.200492+00:00,field/received.json,utc,de7e0fa1770297b387e45f282894370ed4aff75c02a50258e37e6a561fb39763,plan = field/plan.json
+E,identity check,2026-12-29T07:52:36.715035+00:00,field/identity.json,utc,532178165f997b19773f91a8eaa20f3967078460e834801e9680dacf3972a308,plan = field/plan.json
+E,review cache ready,2026-12-29T08:22:06.624732+00:00,field/ready.json,utc,e30ebe168491d5297c61ed996cbddcac9ffdbbdb6d031552f8413bb5b23564ed,identity = field/identity.json | plan = field/plan.json
+E,scoring started,2026-12-29T08:22:30.563524+00:00,field/start_scores.json,utc,4aa874ad59a509d3310a27cad4b2e4aa0b3d849f2a0d2ef3a242661051371724,ready = field/ready.json
+E,scoring complete,2026-12-29T12:33:27.196084+00:00,field/complete.json,utc,487e5c8e484f4a7e77ebb2bdb183c8487aa43429cd6925ccfa0616e02a0518db,ready = field/ready.json | plan = field/plan.json | start = field/start_scores.json

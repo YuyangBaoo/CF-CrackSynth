@@ -1,0 +1,19 @@
+{
+ "index": 69,
+ "number_of_candidates": 28,
+ "record": {
+  "V": 55031,
+  "Y": 2226,
+  "YV": 1062,
+  "source": "cracktree260",
+  "uid": "cif/330",
+  "valid": 65536
+ },
+ "crop": [
+  0,
+  1536,
+  1024,
+  1024
+ ],
+ "all_five": 0
+}

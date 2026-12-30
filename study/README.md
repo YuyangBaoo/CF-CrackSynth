@@ -1,10 +1,14 @@
 # Cross-domain crack segmentation study
 
-## Three ways to check the work
+For the versioned data and weights, see [the download guide](DOWNLOADS.md). For a new calculation use a separate working directory.
+
+## Ways to check the work
 
 | Question | Starting point | What is required |
 |---|---|---|
 | Can I recover the main comparisons? | Run `python -B study/check.py` from the repository root. | Standard Python 3.11 or later |
+| Does correct correspondence change the result? | Run `python -B study/diagnostics/check_tables.py` and see the [matched comparisons](diagnostics/rep/report/correspondence.csv). | Standard Python 3.11 or later |
+| Can I inspect the real examples or draw the figures? | See the [illustration and model walkthrough](diagnostics/). | Archives 16, 25 and 27 plus authorized inputs, with 26 if running the example models |
 | Can I recover a training pair? | In `study/records`, run `python -B replay_pairs.py inspect`, then follow [the pair guide](records/PAIR_REPLAY.md). | One licensed donor annotation, one target photo and the listed Python packages |
 | Can I refit the models or inspect the split? | Start with the [path and hash map](records/catalog/CPENG9187-INDEX.csv), [environment](records/requirements.txt) and [reconstruction guide](records/RESTORE.md). | A separate working directory, authorized inputs and compatible hardware |
 
@@ -31,6 +35,7 @@ The two paired terms operate on the predictions for a common scene. Their total 
 | Scope | Record | Interpretation |
 |---|---|---|
 | Development | [45 evaluations](records/dev/grid.csv) and [one selection](records/dev/selection.json) | Cap and fusion weight are global. Among settings within 0.001 recall of the maximum, choose the smaller cap and then the smaller weight. |
+| Previous target exposure | [Earlier search and scoring](diagnostics/rep/history/selection.json), [60 historical fits](diagnostics/rep/history/historical_fits.csv) and [earlier TUT assessment](diagnostics/rep/history/tut_prior.csv) | The earlier estimates are retained only to explain the choice of a new validation procedure. |
 | Historical transfers | [A](records/analysis/A/model.csv), [B](records/analysis/B/model.csv) and [A intervals](records/analysis/A/paired.csv) | A uses regrouped real data. B is conditional on archived mixed training. |
 | Mixed training | [Matched sources and screens](records/analysis/mix/model.csv) | The first character of the combination names the starting model and the second names the bank construction, with A for real-only and M for matched mixed. |
 | Released segmentor | [U-MiT outcomes](records/analysis/xfer/model.csv) | The same public starting weights are used across directions. The released generator is not retrained. |
@@ -39,6 +44,22 @@ The two paired terms operate on the predictions for a common scene. Their total 
 | DeepCrack | [Planned contrasts](records/analysis/D/planned.csv) and [scores](records/analysis/D/model.csv) | A later replication with a distinct protocol. |
 | Additional CiF sample | [Cell allocation decisions](records/analysis/E/decision.csv) | A different outcome, defined by the chance of reaching a positive photograph under a specified review budget. |
 | S2DS | [All 743 files](records/s2ds_743.csv) and [44 restored files](records/s2ds_difference_44.csv) | Retain the crack channel in mixed-defect annotations. |
+
+### Post hoc checks
+
+The [diagnostics directory](diagnostics/) has tests for the exact cost identity, crossed operating thresholds and training-window controls. Read [the case guide](diagnostics/CASE_RECORDS.md) for the scope of the reconstruction.
+
+| Question | Measurement |
+|---|---|
+| Which records establish the order of tests? | [Machine events and links](diagnostics/rep/report/test_order.csv) and [overlap counts](diagnostics/rep/report/cif_identity.csv). The times are internal records. |
+| What varies across runs? | [All three seed estimates plus each source omission](diagnostics/rep/report/by_seed.csv). Differences are fractions, so multiply by 100 for percentage points. |
+| What changed at a common false-region count? | [Matched counts and true positives](records/analysis/exact/record.csv) and [transfer means](records/analysis/exact/direction.csv) |
+| What does a penalty add after insertion? | [Scores by model](diagnostics/rep/report/spatial_values.csv) and [paired contrasts](diagnostics/rep/report/spatial_contrasts.csv) |
+| How close are the observed costs to their attainable minima? | [Fixed-score bounds](diagnostics/rep/report/bounds.csv) |
+| Does replicated padding change the result? | [Remove small photographs and rebuild the banks](diagnostics/rep/report/padded_by_source.csv) or [restrict the loss on identical inputs](diagnostics/rep/report/masked_by_source.csv) |
+| How much of an operating change comes from the source cutoff? | [Historical transfers and replication](diagnostics/rep/report/grid.csv) and [first CiF panel](diagnostics/rep/report/threshold.csv) |
+| How does a fixed workload change reach and capture? | [Cell allocation checks](diagnostics/rep/report/allocation.csv) |
+| What changes between devices? | [Server CPU](diagnostics/rep/data/portability.json) and [desktop CPU](diagnostics/rep/devices/desktop.csv) compared to the reference GPU |
 
 ### Units and limitations
 
