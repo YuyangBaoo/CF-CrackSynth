@@ -413,12 +413,12 @@ class Plate:
         assert len(doc) == 1
         if self.photo is True:
             # Display the source and licensing alongside the data in PDF metadata.
-            rights = "IBM Research. Cracks in the Foundation (CiF). CDLA-Permissive-2.0. https://cdla.dev/permissive-2.0/"
+            rights = "IBM Research. Cracks in the Foundation (CiF). CDLA-Permissive-2.0. https://cdla.dev/permissive-2-0/"
             doc.set_metadata(
                 dict(
                     doc.metadata,
                     subject=rights,
-                    keywords="CiF, CDLA-Permissive-2.0, https://cdla.dev/permissive-2.0/",
+                    keywords="CiF, CDLA-Permissive-2.0, https://cdla.dev/permissive-2-0/",
                 )
             )
             from xml.sax.saxutils import escape
@@ -429,7 +429,7 @@ class Plate:
                 + (PUB / "licenses/CDLA-Permissive-2.0.txt").read_text(encoding="utf-8-sig")
             )
             doc.set_xml_metadata(
-                """<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmpRights:WebStatement="https://cdla.dev/permissive-2.0/"><dc:rights><rdf:Alt><rdf:li xml:lang="x-default">"""
+                """<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmpRights:WebStatement="https://cdla.dev/permissive-2-0/"><dc:rights><rdf:Alt><rdf:li xml:lang="x-default">"""
                 + escape(rights)
                 + """</rdf:li></rdf:Alt></dc:rights></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>"""
             )

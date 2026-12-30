@@ -1,6 +1,6 @@
 # Reproducing paired insertion and partial-label verification
 
-Start from the full source tree at [paired-insertion-v2.1.0](https://github.com/YuyangBaoo/CF-CrackSynth/tree/paired-insertion-v2.1.0) or a later version. This page connects the three tables and six figures with their input records. The [earlier study](README.md) and the [original code](../LEGACY.md) remain available. They use different methods and samples.
+Start from the full source tree at [paired-insertion-v2.1.1](https://github.com/YuyangBaoo/CF-CrackSynth/tree/paired-insertion-v2.1.1) or a later version. This page connects the three tables and six figures with their input records. The [earlier study](README.md) and the [original code](../LEGACY.md) remain available. They use different methods and samples.
 
 ## A first check without any downloads
 
@@ -29,7 +29,7 @@ The [driver](check_current.py) lists each check. It invokes each script in a sep
 | Restoring real cracks | [Design and contrasts](carrier_tests/), [per-model results](carrier_tests/results/models.csv), [omission controls](evidence/omissions/) | The diagnosis reuses examined collections. It tests whether existing positives account for some of the training difference. |
 | One edit and resolution | [Registered outcome](follow_result/), [individual fits](evidence/follow/), [alternative grid](evidence/resolution/) | Preserve the 97.5% lower limit for Single minus Paired before rounding. Both performance tests failed. |
 | Table 3 and Fig. 6 | [Decisions](audit_decisions/), [complete-mask verification](audit_results/), [window comparison](audit_windows/) | Restrict to Paired minus Direct for the 30 primary comparisons. An area charge is per comparison. The combined area of many comparisons is larger. Keep the image-block and whole-level tests separate. |
-| All six figures | [Drawing sources, numerical inputs and provider instructions](plates/) | Figure 4 can be drawn without provider files. The other figures need the listed original files. |
+| All six figures | [Drawing sources, numerical inputs and provider instructions](plates/) | Figures 2–4 use the numerical records in this checkout. Figures 1, 5 and 6 also use the listed provider files. |
 
 In the transfer files, the first digit of a direction denotes the source and the second the destination. Codes 0–4 mean CrackTree260, CRACK500, CrackLS315, CFD and S2DS. Training schedule indices are 0–2. Common names include `H` for Hard, `direct` for Direct, `union` for Paired, `union_shuffle` for Shuffled, `union_self` for Confidence and `one_conf` for Single. Some archived files use Reassigned for Shuffled. The [field definitions](evidence/) give the exact units by file. In particular, a fraction of 0.01 is 1%, and a difference of 0.01 is one percentage point.
 
