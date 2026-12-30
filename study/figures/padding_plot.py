@@ -46,10 +46,14 @@ def scene(p):
     ori = np.load(B / "cases/15/original.npy", allow_pickle=False)
     h, w = ori.shape[:2]
     assert (w, h) == (653, 490) and row["background_id"] == "cif/5986"
-    assert hashlib.sha256(str((w, h)).encode() + ori.tobytes()).hexdigest() == row["pixel_sha256"]
+    assert (
+        hashlib.sha256(str((w, h)).encode() + ori.tobytes()).hexdigest()
+        == row["pixel_sha256"]
+    )
     full = np.pad(ori, ((0, 1024 - h), (0, 1024 - w), (0, 0)), mode="edge")
     assert np.array_equal(
-        np.asarray(Image.fromarray(full).resize((256, 256), Image.Resampling.BILINEAR)), b
+        np.asarray(Image.fromarray(full).resize((256, 256), Image.Resampling.BILINEAR)),
+        b,
     )
     summary2 = read(DRAWDIR / "readouts.json")["corner"]
     ct = np.asarray(summary2["bins"])
@@ -60,15 +64,15 @@ def scene(p):
     u, v = summary2["min_xy"]
     assert (u * 4 + 2) > w and (v * 4 + 2) > h
     assert summary2["before"] == ori[-1, -1].mean()
-    p.panel(9, "a", "Edge replication before insertion", 2, 243)
-    p.panel(9, "b", "Inserted core on the training grid", 259, 243)
+    p.panel(9, "a", "CiF 5986", 2, 243)
+    p.panel(9, "b", "Inserted core", 259, 243)
     L = 201
     y = 35
     x = 30
     l = 282
     ph, pw = h * L / 1024, w * L / 1024
-    p.center(x + L / 2, 24, "CiF 5986     /     1,024 × 1,024 pixels", 9.6, MID)
-    p.center(l + L / 2, 24, "CrackTree260     /     pair 15 of 64", 9.6, MID)
+    p.center(x + L / 2, 24, "Padded to 1,024 × 1,024", 9.6, MID)
+    p.center(l + L / 2, 24, "Pixels per 32 × 32 block", 9.6, MID)
     p.img(full, x, y, L, frame=MID)
     # The border marks the photograph. No donor shape is approximated by a rectangle.
     p.high(x, y, pw, ph)
@@ -82,8 +86,7 @@ def scene(p):
         p.center(ax, ay, s, 9.2, INK, True)
     p.circle(x + pw, y + ph, 2.4, CROP, INK, 0.64)
     p.arrow(x + pw + 24, y + ph + 31, x + pw + 2, y + ph + 2, INK, 0.83, 4)
-    p.center(x + (L + pw) / 2, y + ph + 43, "One corner", 10, INK, True)
-    p.center(x + (L + pw) / 2, y + ph + 56, "pixel copied", 10, INK, True)
+    p.center(x + (L + pw) / 2, y + ph + 43, "Corner", 10.5, INK, True)
     p.rect(l, y, L, L, "#F5F7F6")
     p.rect(l, y, pw, ph, "#DDEEEE")
     for i in range(9):
@@ -91,15 +94,21 @@ def scene(p):
         p.line(l, y + L * i / 8, l + L, y + L * i / 8, RULE, 0.52)
     p.rect(l, y, L, L, None, MID, 0.72)
     p.rect(l, y, pw, ph, None, TEAL, 1.5)
-    p.center(l + pw / 2, y + ph / 2 - 9, "Original photograph", 10.4, TEAL, True)
-    p.center(l + pw / 2, y + ph / 2 + 6, "653 × 490 pixels", 10.1, INK)
-    p.center(l + pw / 2, y + ph / 2 + 22, "0 core pixels", 10.2, TEAL, True)
+    p.rect(l + pw / 2 - 44, y + ph / 2 - 16, 88, 32, "#DDEEEE")
+    p.center(l + pw / 2, y + ph / 2 - 7, "Core in photo", 10.75, TEAL, True)
+    p.center(l + pw / 2, y + ph / 2 + 7, "0 pixels", 10.65, INK, True)
     for i, j in zip(*np.nonzero(ct)):
         z = int(ct[i, j])
         a, r = l + L * j / 8, y + L * i / 8
         d = L / 8.0
         # Numeric cells count selected centers. Slice cells at the source limits.
-        p.rect(a + 0.45, r + 0.45, d - 0.9, d - 0.9, shade("#9C3829", 0.10 + 0.90 * z / ct.max()))
+        p.rect(
+            a + 0.45,
+            r + 0.45,
+            d - 0.9,
+            d - 0.9,
+            shade("#9C3829", 0.10 + 0.90 * z / ct.max()),
+        )
         p.center(a + d / 2, r + d / 2, str(z), 10.9, WHITE if z >= 59 else INK, True)
     for z in [0, w, 1024]:
         tick(p, x, y + L, L, z, 1024)
@@ -108,24 +117,16 @@ def scene(p):
     for z in [0, 64, 128, 192, 256]:
         tick(p, l, y + L, L, z, 256)
         tick(p, l, y, L, z, 256, True)
-    p.center(x + L / 2, 263, "Outline of original photograph", 10, MID)
-    p.center(x + L / 2, 277, "Corner pixel RGB = (227, 253, 218)", 9.7, MID)
-    p.center(l + L / 2, 263, "Counts per 32 × 32 block, all 292 in padding", 10, INK)
-    p.center(
-        l + L / 2,
-        277,
-        f"Mean core intensity   {summary2['before']:.1f} to {summary2['after']:.1f}",
-        9.7,
-        MID,
-    )
+    p.center(x + L / 2, 265, "Photograph     653 × 490", 10.75, TEAL, True)
+    p.center(l + L / 2, 265, "Core in padding     292 pixels", 10.75, HOT, True)
 
 
 def exposure(p):
     tab = rows(F / "padded_sources.csv")
-    p.panel(297, "c", "Training pairs with some or all of the core in padding")
-    p.key(132, 319, "s", GOLD, "Part of core")
-    p.key(237, 319, "s", HOT, "Entire core")
-    p.right(500, 319, "64 pairs per source", 9.45, MID)
+    p.panel(297, "c", "Core in padding")
+    p.key(122, 319, "s", GOLD, "Partial")
+    p.key(222, 319, "s", HOT, "Entire")
+    p.right(500, 319, "n = 64 per source", 9.45, MID)
     a = 103
     z = 410
     f = axis(p, a, z, 330, 434, [0, 3, 6, 9, 12, 15], digits=0)
@@ -142,14 +143,19 @@ def exposure(p):
             if num0:
                 p.rect(f(left), y - 6.35, f(num0) - f(0), 12.7, color)
                 p.center(
-                    f(left + num0 / 2), y, str(num0), 9.45, INK if color == GOLD else WHITE, True
+                    f(left + num0 / 2),
+                    y,
+                    str(num0),
+                    9.45,
+                    INK if color == GOLD else WHITE,
+                    True,
                 )
         p.text(f(n) + 6, y, str(n), 9.7, INK, True)
     assert (
         sum(int(r["affected"]) for r in tab) == 36
         and sum(int(r["all_outside"]) for r in tab) == 21
     )
-    p.center(257, 458, "Number of affected training pairs", 10.25, INK)
+    p.center(257, 458, "Training pairs", 10.25, INK)
 
 
 def effects(p):
@@ -169,7 +175,7 @@ def effects(p):
             [
                 (m, "original", "Original", NAVY, "o"),
                 (m, "masked", "Mask", TEAL, "s"),
-                (r, "masked", "Mask¹", HOT, "d"),
+                (r, "masked", "Subset", HOT, "d"),
             ]
         ):
             y = 514 + i * 29
@@ -182,26 +188,13 @@ def effects(p):
                 p.line(sc(k), y - 3.0, sc(k), y + 3.0, colr, 1)
             p.mark(sc(v), y, 3.4, colr, shape, WHITE, 0.4)
         p.line(sc(marks[0]), 587, sc(marks[-1]), 587, MID, 0.7)
-    p.center(
-        252,
-        616,
-        "Recall difference at 1% false-positive rate (percentage points, 95% intervals)",
-        10.1,
-        INK,
-    )
-    p.center(
-        252,
-        632,
-        "Mask omits the loss on padded pixels.     ¹ The three CrackTree260 runs are also excluded.",
-        9.8,
-        MID,
-    )
+    p.center(252, 617, "Recall change at 1% pixel FPR (percentage points)", 10.6, INK)
 
 
 def draw():
     p = Plate(
-        5,
-        640,
+        6,
+        628,
         "Where edge replication affects training and how masking changes recall",
         photo=True,
     )

@@ -44,7 +44,10 @@ def photo(p, r, j):
     xs = np.arange(17) * w // 16
     ys = np.arange(17) * h // 16
     check = np.add.reduceat(
-        np.add.reduceat(ref, ys[:-1], axis=0, dtype=np.int64), xs[:-1], axis=1, dtype=np.int64
+        np.add.reduceat(ref, ys[:-1], axis=0, dtype=np.int64),
+        xs[:-1],
+        axis=1,
+        dtype=np.int64,
     )
     assert np.array_equal(check.ravel(), hist)
     assert int(hist.sum()) == r["positive_pixels"]
@@ -58,7 +61,7 @@ def photo(p, r, j):
     p.center(
         cx,
         8,
-        name + "    /    " + ("Hit gained" if not j else "Hit lost") + " with five checks",
+        name + "     /     " + ("Hit gained" if not j else "Hit lost"),
         11.5,
         INK,
         True,
@@ -68,7 +71,7 @@ def photo(p, r, j):
         n = len(r[m])
         hit = sum(hist[k] > 0 for k in r[m])
         assert r[m + "_pixels"] == sum(int(hist[k]) for k in r[m])
-        tag = "Pooled" if i == 0 else "Five per photograph"
+        tag = "Pooled" if i == 0 else "Five per photo"
         y = 29 + 210 * i
         p.panel(y, "abcd"[2 * i + j], tag, x0 + 9, ww - 18, 11.0)
         x0a, y0a, wa, ha = p.img(orig, x0, y + 11, ww, 166, frame=RULE, dpi_limit=580)
@@ -87,7 +90,8 @@ def photo(p, r, j):
         p.center(
             cx,
             y + 188,
-            f"{n} checks     {hit} hits     {r[m + '_pixels']:,} labeled pixels",
+            (f"{hit}/{n} cells hit" if n else "No checks")
+            + f"      {r[m + '_pixels']:,} pixels",
             10.15,
             TEAL if hit else INK,
             True,
@@ -97,8 +101,8 @@ def photo(p, r, j):
 def keybox(p):
     for x, c, name in [
         (29, REF, "Crack label"),
-        (178, NOHIT, "Checked cell without a hit"),
-        (364, CROP, "Checked cell with a hit"),
+        (178, NOHIT, "Checked, no label"),
+        (364, CROP, "Checked, label hit"),
     ]:
         y = 449
         p.rect(x, y - 6, 16, 12, "#DFE9EB" if c == REF else MID)
@@ -112,15 +116,23 @@ def keybox(p):
 
 
 def analysis(p):
-    p.center(
-        252, 474, "Equal budgets on 1,324 further CiF photographs in 55 batches", 12.1, INK, True
-    )
-    p.key(35, 494, "o", NAVY, "Pooled within batch", 10.15)
-    p.key(196, 494, "s", TEAL, "Five per photograph", 10.15)
+    p.center(252, 474, "1,324 additional photographs   /   55 batches", 12.1, INK, True)
+    p.key(62, 494, "o", NAVY, "Pooled", 10.15)
+    p.key(198, 494, "s", TEAL, "Five per photo", 10.15)
     p.line(347, 494, 366, 494, PLUM, 1.04, [3, 2])
     p.text(373, 494, "Uniform selection", 10.1)
     for x, hi, lo, metric, ticks, label, letter, x0, wide in [
-        (54, 60, 20, "reach", [20, 30, 40, 50, 60], "Positive photos reached (%)", "e", 2, 245),
+        (
+            54,
+            60,
+            20,
+            "reach",
+            [20, 30, 40, 50, 60],
+            "Positive photos reached (%)",
+            "e",
+            2,
+            245,
+        ),
         (
             297,
             2.4,
@@ -171,7 +183,9 @@ def analysis(p):
 def draw():
     rec = select()
     assert rec == read(R / "workload_cases.json")
-    p = Plate(8, 644, "Where a fixed number of checks goes in a crack survey", photo=True)
+    p = Plate(
+        9, 644, "Where a fixed number of checks goes in a crack survey", photo=True
+    )
     for j, r in enumerate(rec):
         photo(p, r, j)
     keybox(p)

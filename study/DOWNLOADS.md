@@ -4,7 +4,7 @@
 
 This version separates labeled insertion from the extra loss on corresponding pixels. Across 20 historical transfers from real-only starts, pairing added 0.070 percentage points of recall at a 1% pixel false-positive rate over insertion alone. The two planned pairing contrasts did not meet the superiority rule on the first CiF panel. The later DeepCrack replication and exploratory diagnostics have distinct roles.
 
-The [eight-figure guide](figures/) at tag figures-v1.1.1 uses these same archives. It also explains how to check additional photograph counts from the saved decisions. The original plotting programs in archive 27 retain the earlier six-figure layout.
+The [nine-figure guide](figures/) at tag figures-v1.2.0 uses the same archives. The tag also includes [counts under the 1% budget](figures/budget_groups.csv) and [240 additional fits for the halo sensitivity](halo/). The new records are in Git. The archives have not changed. The original plotting programs in archive 27 retain the earlier six-figure layout.
 
 ## Start with the smallest check
 

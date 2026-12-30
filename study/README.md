@@ -8,7 +8,9 @@ For the versioned data and weights, see [the download guide](DOWNLOADS.md). For 
 |---|---|---|
 | Can I recover the main comparisons? | Run `python -B study/check.py` from the repository root. | Standard Python 3.11 or later |
 | Does correct correspondence change the result? | Run `python -B study/diagnostics/check_tables.py` and see the [matched comparisons](diagnostics/rep/report/correspondence.csv). | Standard Python 3.11 or later |
-| How can I redraw the eight figures? | [Current drawing programs and measured examples](figures/) at tag figures-v1.1.1. | Git checkout for Figs. 2–4. Archives 16, 25 and 27 plus provider images for the full set. |
+| How can I redraw the nine figures? | [Drawing programs and measured examples](figures/) at tag figures-v1.2.0. | Git checkout for Figs. 2–4. Archives 16, 25 and 27 plus provider inputs for the full set. |
+| Are the two examples representative? | Run `python -B study/figures/budget_groups.py study/records` and inspect [the parent counts](figures/budget_groups.csv). | NumPy and a Git checkout. Use archive 16 for per-fit checks. |
+| Does treating the halo as background affect the comparison? | Run `python -B study/halo/report.py study/records` and see [the design and results](halo/). | Standard Python and a Git checkout. |
 | How often do gains accompany more false positives? | [Photograph counts](figures/photo_counts.csv) and [verification](figures/photo_counts.py). | Archives 16, 25 and 27. No images or GPU required. |
 | Can I rerun the four image cases? | See the [illustration and model walkthrough](diagnostics/). The six plotting scripts there record the original layout. | Archives 16, 25, 26 and 27 plus authorized inputs. |
 | Can I recover a training pair? | In `study/records`, run `python -B replay_pairs.py inspect`, then follow [the pair guide](records/PAIR_REPLAY.md). | One licensed donor annotation, one target photo and the listed Python packages |

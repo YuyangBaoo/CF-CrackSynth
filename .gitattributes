@@ -10,6 +10,7 @@ study/records/** -text
 study/check.py -text
 study/diagnostics/** -text
 study/figures/** -text
+study/halo/** -text
 study/FILES.sha256 -text
 study/SHA256SUMS -text
 study/check_weights.py -text

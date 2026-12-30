@@ -73,15 +73,85 @@ def summary(diag, models, records, pairs=None):
     return {"extrema": example, "corner": geom}
 
 
+def validate_original():
+    """Cross-check the exact assignment mean and all plotted values on CFD 094.
+    The query uses archived scores. No GPU is needed for this verification.
+    """
+    from common import DRAWDIR, S, B, read
+    from fixed_inputs import pair
+    from measure_route import summarize
+
+    sys.path.insert(0, str(B / "rep"))
+    from identity_check import real
+
+    data = pair()
+    saved = read(DRAWDIR / "worked.json")
+    run = read(S / "models/A/crackls315_to_cfd/v6_unlinked/0.json")
+    assert run["seed"] == 0 and run["model"] == saved["state"]
+    valid = data["placement"] & ~data["support"]
+    halo = data["support"] & ~data["core"]
+    with np.load(DRAWDIR / "scores_29.npz", allow_pickle=False) as a:
+        assert set(a.files) == {"q", "p"}
+        q, p = a["q"], a["p"]
+    for x in [q, p]:
+        assert x.dtype == np.float32 and x.shape == (256, 256)
+        assert np.isfinite(x).all() and 0 <= x.min() <= x.max() <= 1
+    recomputed = summarize(q, p, valid)
+    assert recomputed["n"] == 62225
+    for k, value in recomputed.items():
+        np.testing.assert_allclose(saved[k], value, atol=1.0e-16, rtol=1.0e-12)
+    n, area, random, observed, err = real(q[valid], p[valid], False)
+    assert n == 62225 and err < 1.0e-10 and abs(2 * area - random + observed) < 1.0e-10
+    assert (
+        abs(saved["observed"] - observed) < 1.0e-10
+        and abs(saved["expected"] - random) < 1.0e-10
+    )
+    assert [int(d.sum()) for d in [data["core"], halo, valid, ~data["placement"]]] == [
+        146,
+        760,
+        62225,
+        2405,
+    ]
+    counts = [
+        [int((x[d] >= 0.5).sum()) for x in (q, p)]
+        for d in (data["core"], halo, valid, ~data["placement"])
+    ]
+    assert counts == [[0, 55], [0, 13], [0, 0], [253, 254]]
+    print(
+        "CFD 094 verified at 0.50. Native/inserted counts (core, halo, eligible exterior, excluded):",
+        counts,
+    )
+
+
 def main():
-    a = argparse.ArgumentParser()
+    if not __debug__:
+        raise RuntimeError("Keep assertions enabled.")
+    if sys.argv[1:] == ["--cfd-only"]:
+        validate_original()
+        return
+    a = argparse.ArgumentParser(
+        description="Verify training examples. To check only Fig. 2, set the data paths in README.md and pass --cfd-only by itself."
+    )
     for k in ("diagnostics", "example_models", "records"):
         a.add_argument(k, type=Path)
     a.add_argument("--save", type=Path)
     a.add_argument(
-        "--pairs", type=Path, help="Directory containing the two full pair folders, 15 and 50"
+        "--pairs",
+        type=Path,
+        help="Directory containing the two full pair folders, 15 and 50",
+    )
+    a.add_argument(
+        "--also-cfd",
+        action="store_true",
+        help="Validate Fig. 2 from the original provider inputs and the two score fields.",
     )
     args = a.parse_args()
+    if args.also_cfd:
+        import os
+
+        os.environ["CP_RECORDS"] = str(args.records.resolve())
+        os.environ["CP_DIAGNOSTICS"] = str(args.diagnostics.resolve())
+        validate_original()
     res = summary(
         args.diagnostics.resolve(),
         args.example_models.resolve(),
@@ -93,13 +163,17 @@ def main():
         with args.save.open("x", encoding="utf8") as f:
             json.dump(res, f, indent=2)
     else:
-        stored = json.loads(Path(__file__).with_name("readouts.json").read_text(encoding="utf8"))
+        stored = json.loads(
+            Path(__file__).with_name("readouts.json").read_text(encoding="utf8")
+        )
         assert res["corner"] == stored["corner"]
         for k, v in res["extrema"].items():
             if k in ("state", "xy", "n"):
                 assert stored["extrema"][k] == v, k
             else:
-                np.testing.assert_allclose(v, stored["extrema"][k], atol=5e-6, rtol=5e-6)
+                np.testing.assert_allclose(
+                    v, stored["extrema"][k], atol=5e-6, rtol=5e-6
+                )
         print("Verified example on this CPU within numerical tolerance.")
 
 

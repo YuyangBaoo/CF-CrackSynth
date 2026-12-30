@@ -21,7 +21,8 @@ compact = (DRAWDIR.parent / "diagnostics").is_dir()
 B = (
     Path(
         os.environ.get(
-            "CP_DIAGNOSTICS", DRAWDIR.parent / "diagnostics" if compact else DRAWDIR.parent
+            "CP_DIAGNOSTICS",
+            DRAWDIR.parent / "diagnostics" if compact else DRAWDIR.parent,
         )
     )
     .expanduser()
@@ -259,7 +260,14 @@ class Plate:
         if edge:
             c.setStrokeColor(col(edge))
             c.setLineWidth(lw)
-        c.rect(x, self.h - y - h, w, h, fill=int(fill is not None), stroke=int(edge is not None))
+        c.rect(
+            x,
+            self.h - y - h,
+            w,
+            h,
+            fill=int(fill is not None),
+            stroke=int(edge is not None),
+        )
         c.restoreState()
 
     def circle(self, x, y, r, fill, color=None, lw=0.55):
@@ -270,7 +278,9 @@ class Plate:
         if color:
             c.setStrokeColor(col(color))
             c.setLineWidth(lw)
-        c.circle(x, self.h - y, r, fill=int(fill is not None), stroke=int(color is not None))
+        c.circle(
+            x, self.h - y, r, fill=int(fill is not None), stroke=int(color is not None)
+        )
         c.restoreState()
 
     def mark(self, x, y, r, fill, shape="o", edge=None, lw=0.55):
@@ -278,14 +288,23 @@ class Plate:
             self.rect(x - r, y - r, 2 * r, 2 * r, fill, edge, lw)
         elif shape == "d":
             self.poly(
-                [(x - r * 1.25, y), (x, y - r * 1.25), (x + r * 1.25, y), (x, y + r * 1.25)],
+                [
+                    (x - r * 1.25, y),
+                    (x, y - r * 1.25),
+                    (x + r * 1.25, y),
+                    (x, y + r * 1.25),
+                ],
                 fill,
                 edge,
                 lw,
             )
         elif shape == "^":
             self.poly(
-                [(x - r * 1.2, y + r * 0.86), (x, y - r * 1.3), (x + r * 1.2, y + r * 0.86)],
+                [
+                    (x - r * 1.2, y + r * 0.86),
+                    (x, y - r * 1.3),
+                    (x + r * 1.2, y + r * 0.86),
+                ],
                 fill,
                 edge,
                 lw,
@@ -349,12 +368,33 @@ class Plate:
         self.mark(x, y, 3.3, c, shape)
         self.text(x + 9, y, lab, sz, INK)
 
+    def colorbar(self, x, y, width, height, vertical=False):
+        c = self.c
+        c.saveState()
+        path = c.beginPath()
+        origin = self.h - y - height
+        path.rect(x, origin, width, height)
+        c.clipPath(path, stroke=0, fill=0)
+        # Opaque vector slices follow the exact RGB ramp used by the maps.
+        # Overlap the next edge slightly to avoid rasterizer hairlines.
+        n = 256
+        delta = (height if vertical else width) / n
+        for j in range(n):
+            c.setFillColor(col(palette(j / (n - 1))))
+            if vertical:
+                c.rect(x, origin + j * delta, width, delta + 0.4, fill=1, stroke=0)
+            else:
+                c.rect(x + j * delta, origin, delta + 0.4, height, fill=1, stroke=0)
+        c.restoreState()
+
     def gridmap(self, a, x, y, L, edge=None):
         k = math.ceil(305 * L / (72 * min(a.shape[:2])))
         ar = np.repeat(np.repeat(a, k, 0), k, 1) if k > 1 else a
         return self.img(ar, x, y, L, sample="map", frame=edge)
 
-    def img(self, a, x, y, w, h=None, fit=True, frame=None, dpi_limit=850, sample="rgb"):
+    def img(
+        self, a, x, y, w, h=None, fit=True, frame=None, dpi_limit=850, sample="rgb"
+    ):
         if not isinstance(a, Image.Image):
             a = Image.fromarray(a)
         aw, ah = a.size
@@ -367,7 +407,8 @@ class Plate:
             h = ah * k
         if min(aw / w, ah / h) * 72 > dpi_limit + 30 and sample == "rgb":
             a = a.resize(
-                (round(w * dpi_limit / 72), round(h * dpi_limit / 72)), Image.Resampling.LANCZOS
+                (round(w * dpi_limit / 72), round(h * dpi_limit / 72)),
+                Image.Resampling.LANCZOS,
             )
         if a.mode != "RGB":
             a = a.convert("RGB")
@@ -406,7 +447,11 @@ class Plate:
             )
             from xml.sax.saxutils import escape
 
-            rights = rights + "\n\n" + (B / "LICENSE-CDLA-2.0.txt").read_text(encoding="utf-8-sig")
+            rights = (
+                rights
+                + "\n\n"
+                + (B / "LICENSE-CDLA-2.0.txt").read_text(encoding="utf-8-sig")
+            )
             doc.set_xml_metadata(
                 """<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmpRights:WebStatement="https://cdla.dev/permissive-2.0/"><dc:rights><rdf:Alt><rdf:li xml:lang="x-default">"""
                 + escape(rights)
@@ -516,4 +561,6 @@ def choose(r, **kw):
 def palette(z):
     rgb1 = pixels("#F6FAF8")
     rgb2 = pixels("#126776")
-    return "#{:02x}{:02x}{:02x}".format(*tuple(np.rint(rgb1 * (1 - z) + rgb2 * z).astype("uint8")))
+    return "#{:02x}{:02x}{:02x}".format(
+        *tuple(np.rint(rgb1 * (1 - z) + rgb2 * z).astype("uint8"))
+    )

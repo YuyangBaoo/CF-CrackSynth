@@ -1,4 +1,4 @@
-"""Descriptive companion to Figs. 6 and 7. A photograph counts once per contrast.
+"""Descriptive checks for Fig. 7. A photograph counts once per contrast.
 
 These are post hoc summaries of already recorded decisions. They do not change
 the first-sample primary analysis. No thresholds or model settings are fitted.
@@ -86,7 +86,9 @@ def counts(records, diagnostics):
 
 def dice(seq, p):
     # Average the 15 Dice coefficients, without pooling their predictions.
-    return sum(Fraction(2 * int(t), int(t) + int(f) + int(p)) for t, f in seq) / len(seq)
+    return sum(Fraction(2 * int(t), int(t) + int(f) + int(p)) for t, f in seq) / len(
+        seq
+    )
 
 
 def summarize(p, x, y):
@@ -127,7 +129,9 @@ def main():
     parser.add_argument("records", type=Path)
     parser.add_argument("diagnostics", type=Path)
     parser.add_argument(
-        "--save", type=Path, help="Write a new CSV. The default checks the published one."
+        "--save",
+        type=Path,
+        help="Write a new CSV. The default checks the published one.",
     )
     args = parser.parse_args()
     p, decisions = counts(args.records, args.diagnostics)

@@ -35,7 +35,9 @@ def draw_change(p, x, y, side, code):
         path = p.c.beginPath()
         active = False
         for y0, line in enumerate(code == idx):
-            for i, j in np.flatnonzero(np.diff(np.r_[False, line, False])).reshape(-1, 2):
+            for i, j in np.flatnonzero(np.diff(np.r_[False, line, False])).reshape(
+                -1, 2
+            ):
                 path.rect(x + k * int(i), p.h - y - k * (y0 + 1), k * int(j - i), k)
                 active = True
         if active:
@@ -58,14 +60,20 @@ def point_label(p, i, x, y, side, truth, prediction):
     classes = {"TP": (True, True), "FN": (True, False), "FP": (False, True)}
     assert (truth[row, col], prediction[row, col]) == classes[tag]
     x1, y1 = (col + 0.5) * side / 608, (row + 0.5) * side / 608
-    occupancy = np.pad((truth | prediction).astype(int).cumsum(0).cumsum(1), [(1, 0)] * 2)
+    occupancy = np.pad(
+        (truth | prediction).astype(int).cumsum(0).cumsum(1), [(1, 0)] * 2
+    )
 
     def acceptable(u, v):
         a, b = int((u - 11) * 608 / side), int((u + 11) * 608 / side) + 1
         c, d = int((v - 7) * 608 / side), int((v + 7) * 608 / side) + 1
-        if (u - x1) ** 2 + (v - y1) ** 2 < 18**2 or (u - x1) ** 2 + (v - y1) ** 2 > 54**2:
+        if (u - x1) ** 2 + (v - y1) ** 2 < 18**2 or (u - x1) ** 2 + (
+            v - y1
+        ) ** 2 > 54**2:
             return False
-        return occupancy[d, b] - occupancy[c, b] - occupancy[d, a] + occupancy[c, a] == 0
+        return (
+            occupancy[d, b] - occupancy[c, b] - occupancy[d, a] + occupancy[c, a] == 0
+        )
 
     _, a, b = min(
         ((u - lx) ** 2 + (v - ly) ** 2, u, v)
@@ -98,58 +106,51 @@ def picture(p, i, r, reg, diff, x, y):
         data[m] = pixels(c)
     assert np.array_equal(data[~(t | pred)], rgb[s][~(t | pred)])
     name = r["uid"].split("/")[-1]
-    title = [
-        "Higher Dice than Hard",
-        "Lower Dice than Hard",
-        "Mixed crack labels",
-        "No crack label",
-    ][i]
-    p.panel(y, "abef"[i], "CiF " + name + "   /   " + title, x, 239, 11.65)
-    L = 142
+    L = 144
+    p.panel(y, "abef"[i], "CiF " + name, x, L, 11.9)
     p.img(data, x, y + 14, L, frame=RULE, sample="overlay")
     point_label(p, i, x, y + 14, L, t, pred)
-    xx = x + 152
-    p.center(xx + 42, y + 22, "Whole photograph", 9.75, INK, True)
-    p.center(xx + 42, y + 38, "Dice" if i != 3 else "False positives", 10.0, MID)
+    xx = x + 154
+    p.center(xx + 41, y, "Photo Dice" if i != 3 else "Photo FP", 11.5, INK, True)
     for j, (tag, c) in enumerate([("Hard", NAVY), ("Insert", GOLDD), ("Paired", TEAL)]):
         val = f"{r['dice'][j]:.4f}" if i != 3 else f"{r['fp'][j]:,}"
-        p.text(xx, y + 55 + 16 * j, tag, 10.0, c, True)
-        p.right(xx + 84, y + 55 + 16 * j, val, 10.1, INK)
-    p.line(xx, y + 100, xx + 84, y + 100, RULE, 0.55)
-    p.center(xx + 42, y + 111, "Paired − Insert", 10.0, INK, True)
+        p.text(xx, y + 26 + 19 * j, tag, 10.5, c, True)
+        p.right(xx + 82, y + 26 + 19 * j, val, 10.7, INK)
+    p.line(xx, y + 83, xx + 82, y + 83, RULE, 0.72)
     a = r["tp"][2] - r["tp"][1]
     b = r["fp"][2] - r["fp"][1]
     assert a + b == diff["after_pairing_added"] - diff["after_pairing_removed"]
     for j, (lab, v) in enumerate([("TP", a), ("FP", b)]):
-        loc = y + 129 + 16 * j
-        p.text(xx, loc, lab + " pixels", 9.3, MID)
-        p.right(xx + 84, loc, f"{v:+,}" if v else "0", 9.95, INK, True)
+        loc = y + 108 + 27 * j
+        p.text(xx, loc, "Δ" + lab, 10.5, MID)
+        p.right(xx + 82, loc, f"{v:+,}" if v else "0", 10.65, INK, True)
     if i < 2:
         qx, qy, code, added, removed = change_window(masks[1][s], masks[2][s])
-        print("CiF", name, "64 px inset x,y", x0 + qx, y0 + qy, "+", added, "-", removed)
+        print(
+            "CiF", name, "64 px inset x,y", x0 + qx, y0 + qy, "+", added, "-", removed
+        )
         p.high(x + qx * L / 608, y + 14 + qy * L / 608, 64 * L / 608, 64 * L / 608)
         return code, added, removed, name
 
 
 def enlargement(p, j, x, y, res):
     code, a, b, name = res
-    p.panel(y, "cd"[j], "CiF " + name + "   /   64 × 64 enlargement", x, 239, 11.4)
-    draw_change(p, x + 7, y + 14, 128, code)
-    xx = x + 152
-    p.center(xx + 42, y + 26, "Enlargement only", 9.7, INK, True)
-    p.center(xx + 42, y + 44, "Paired − Insert", 10.0, INK)
+    p.panel(y, "cd"[j], "CiF " + name + "     detail", x, 144, 11.65)
+    draw_change(p, x + 8, y + 14, 128, code)
+    xx = x + 154
+    p.center(xx + 41, y, "Pixels", 11.25, INK, True)
     for k, (text, value, c) in enumerate(
         [
             ("Added", a, ADDED),
             ("Removed", b, REMOVED),
-            ("Both positive", int((code == 3).sum()), COMMON),
+            ("Shared", int((code == 3).sum()), COMMON),
         ]
     ):
-        loc = y + 62 + 30 * k
-        p.rect(xx, loc - 5, 11, 10, DARK)
-        p.rect(xx + 2, loc - 3, 7, 6, c)
-        p.text(xx + 15, loc, text, 9.9, INK)
-        p.text(xx + 15, loc + 13, f"{value:,} pixels", 10.0, MID, True)
+        loc = y + 42 + 36 * k
+        p.rect(xx, loc - 6, 12, 12, DARK)
+        p.rect(xx + 2, loc - 4, 8, 8, c)
+        p.text(xx + 16, loc, text, 10.1, INK)
+        p.right(xx + 82, loc, f"{value:,}", 10.4, MID, True)
 
 
 def draw():
@@ -163,43 +164,23 @@ def draw():
     )
     assert len(data) == 4
     p = Plate(
-        6,
-        607,
+        7,
+        564,
         "Paired prediction errors and local changes relative to Insert on four CiF photographs",
         photo=True,
     )
-    p.center(
-        252,
-        9,
-        "Paired predictions on 608 × 608 details at the common cutoff of 0.10",
-        12.25,
-        INK,
-        True,
-    )
-    p.swatch(14, 30, HIT, "True positive (TP)", 10.25)
-    p.swatch(140, 30, MISS, "Missed crack (FN)", 10.25)
-    p.swatch(242, 30, EXCESS, "False positive (FP)", 10.25)
-    p.high(374, 26, 10, 8)
-    p.text(391, 30, "Enlarged area", 10.25)
-    for j, x in enumerate([3, 262]):
-        res = picture(p, j, *data[j], x, 54)
-        enlargement(p, j, x, 234, res)
-        picture(p, j + 2, *data[j + 2], x, 418)
-    p.center(
-        252,
-        394,
-        "Each square maximizes the number of changed predictions in its detail.",
-        10.1,
-        MID,
-    )
-    p.line(3, 405, 500, 405, RULE, 0.68)
-    p.center(
-        252,
-        592,
-        "The underlying photograph is visible at true negatives. Pixel counts at right refer to the labeled grid.",
-        9.75,
-        MID,
-    )
+    p.swatch(6, 9, HIT, "Hit (TP)", 10.5)
+    p.swatch(88, 9, MISS, "Miss (FN)", 10.5)
+    p.swatch(175, 9, EXCESS, "False positive (FP)", 10.5)
+    p.high(291, 5, 12, 9)
+    p.text(311, 9, "64 × 64 detail", 10.5)
+    p.right(499, 9, "Δ = Paired − Insert", 10.5, INK, True)
+    p.line(2, 23, 502, 23, MID, 0.62)
+    for j, x in enumerate([4, 264]):
+        res = picture(p, j, *data[j], x, 41)
+        enlargement(p, j, x, 222, res)
+        picture(p, j + 2, *data[j + 2], x, 397)
+    p.line(2, 380, 502, 380, RULE, 0.75, [3, 3])
     p.finish()
 
 

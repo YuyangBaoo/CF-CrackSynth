@@ -25,7 +25,11 @@ from common import (
 
 
 def draw():
-    p = Plate(3, 586, "Historical transfers from real-only starts at a common false-positive rate")
+    p = Plate(
+        3,
+        586,
+        "Historical transfers from real-only starts at a common false-positive rate",
+    )
     q = {
         (r["source"], r["target"], r["arm"]): float(r["r1"]) * 100
         for r in rows(ORIG / "A/direction.csv")
@@ -35,10 +39,11 @@ def draw():
         for r in rows(ORIG / "A/paired.csv")
         if r["first"] == "v6" and r["group"] == "parent"
     }
-    p.center(252, 9, "Recall at a 1% pixel false-positive rate (%)", 12.4, INK, True)
-    p.center(
-        252, 28, "Rows are sources. Columns are targets. Each cell averages three runs.", 10, MID
-    )
+    p.center(252, 11, "Recall at 1% pixel FPR (%)", 12.55, INK, True)
+    p.text(5, 46, "Source", 9.8, MID, True)
+    p.arrow(20, 56, 20, 71, MID, 0.9, 3.8)
+    p.text(57, 29, "Target", 9.9, MID, True)
+    p.arrow(91, 29, 111, 29, MID, 0.9, 3.8)
     h = 22.4
     d = 27.85
     for j, (m, title) in enumerate(zip(uv, ["Hard", "Insert", "Paired"])):
@@ -69,17 +74,18 @@ def draw():
                     d - 1,
                 )
         av = 100 * float(find("A", arm=m)["r1"])
-        p.center(x + 2.5 * d, 203, f"Mean   {av:.3f}%", 10.6, INK, True)
+        if not j:
+            p.right(50, 203, "Mean", 10.4, MID, True)
+        p.center(x + 2.5 * d, 203, f"{av:.3f}%", 10.9, INK, True)
     x0 = 123
-    for i in range(140):
-        p.rect(x0 + i * 1.8, 218, 1.83, 6, palette(i / 139))
+    p.colorbar(x0, 218, 252, 6)
     p.rect(x0, 218, 252, 6, None, MAJOR, 0.4)
     for i in range(0, 71, 10):
         p.center(x0 + i * 3.6, 233, str(i), 9.25, INK)
     p.center(
         252,
         256,
-        "Paired differences in recall (percentage points, 95% intervals)",
+        "Recall change (percentage points)",
         12.25,
         INK,
         True,
@@ -92,6 +98,7 @@ def draw():
     p.panel(277, "e", "Paired − Insert", k - 4, 158, 11.35)
     p.center(30, 277, "Source", 10.5, INK, True)
     p.center(87, 277, "Target", 10.5, INK, True)
+    p.arrow(53, 277, 64, 277, MID, 0.9, 3.7)
     y0 = 290
     step = 11.95
     bottom = y0 + 21 * step
@@ -101,7 +108,7 @@ def draw():
         if i:
             p.line(6, y - 2 * step, 496, y - 2 * step, SOFT, 0.57)
         for j, t in enumerate([x for x in D if x != s]):
-            p.center(87, y + (j - 1.5) * step, tshort[t], 9.4, MID)
+            p.center(87, y + (j - 1.5) * step, tshort[t], 9.7, MID)
     p.line(6, y0 + 20 * step, 496, y0 + 20 * step, MAJOR, 0.73)
     p.center(57, y0 + 20.56 * step, "Mean", 10.5, INK, True)
     for lx, ux, ticks, ref, c, sym in [
@@ -113,7 +120,12 @@ def draw():
         for i, s in enumerate(D):
             for j, t in enumerate([x for x in D if x != s]):
                 z = stats["direction", s + "_to_" + t, ref]
-                assert ticks[0] <= 100 * float(z["lo95"]) <= 100 * float(z["hi95"]) <= ticks[-1]
+                assert (
+                    ticks[0]
+                    <= 100 * float(z["lo95"])
+                    <= 100 * float(z["hi95"])
+                    <= ticks[-1]
+                )
                 y = y0 + step * (4 * i + j + 0.5)
                 v = ci(p, sc, y, z, c, sym, 2.55, 0.96, 2.52, edge=None)
                 assert abs(q[s, t, "v6"] - q[s, t, ref] - v) < 1e-9
