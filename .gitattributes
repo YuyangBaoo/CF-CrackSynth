@@ -43,3 +43,6 @@ study/carrier_tests/** -text
 study/carrier_tests/**/*.csv whitespace=cr-at-eol
 study/audit_results/** -text
 study/audit_results/**/*.csv whitespace=cr-at-eol
+study/evidence/** -text
+study/evidence/**/*.csv whitespace=cr-at-eol
+study/evidence/groups/*.json whitespace=cr-at-eol

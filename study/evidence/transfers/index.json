@@ -1,0 +1,44 @@
+{
+ "digests": {
+  "contrasts.csv": "daa0231228e7633a6442d258985a96baedd63aa9723d9e8491d05ceb656db7e4",
+  "estimates.csv": "6a75a7ea111d5dc71062e0ec0b50058acc498afe2cd382c98f53e64a24da7060"
+ },
+ "directions": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "10",
+  "12",
+  "13",
+  "14",
+  "20",
+  "21",
+  "23",
+  "24",
+  "30",
+  "31",
+  "32",
+  "34",
+  "40",
+  "41",
+  "42",
+  "43"
+ ],
+ "methods": 92,
+ "n": 5520,
+ "origins": {
+  "history": "9ace208a48b36fa308514bd440cb549138ac94d444f27eb073060dede9e9cc20",
+  "history_b": "53ff1f07c09d6a29c4ea3d3082706f316dff1c3cfd363ece9751f24a3f2714ec",
+  "history_c": "4278b382f30b9b5c2e2ade0e590dc23b4258ce6f3a461bba18dbebd9c978ef22",
+  "history_mix": "2154b7f66c5a80ada1c646344c8a969f36b95a6b47a66e4fd0f37e5229aca614",
+  "past_common": "f6f70045ac5956a147addf20189c155d4c19a9e00df1e96a9e006bfe6889c8c4",
+  "past_labels": "d69df00facb7efec9d2f3d5e2299d325aa6273a3892a36bd2c5f3e1bb1ff748e",
+  "past_mechanism": "038d459d207a41fb10bf39b5592d979811fcac4b94d86f84cbdc9255fdc788f3",
+  "past_mixcommon": "cbd9138397529ae7f8f4bfbbe8dca3eba205d93dd486366ca7df60bc2a5b36b4",
+  "past_single": "f9322ead2bdd399a2e2f2b2a76af80ebe71f0a2bb8f4d6a05ab75c35f50a75ee",
+  "past_strong": "d83f3261c0762924bce56a89d06fb0315904192a01d47c9a86e3123bb90a63cc"
+ },
+ "pairs": 222,
+ "scales": "Fractions. Direction means average three fitted results. Sources and destinations have equal weight. The 95% R1 limits jointly resample filename families within each destination, conditional on these fits. Other metrics are point estimates. No adjustment for selection or multiplicity."
+}

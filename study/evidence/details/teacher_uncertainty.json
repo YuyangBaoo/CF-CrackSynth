@@ -1,0 +1,34 @@
+{
+ "bridge": {
+  "all_teachers": 213,
+  "any_teacher": 253,
+  "contamination_interval": [
+   0.0016178585958326337,
+   0.002854710641117438
+  ],
+  "draws": 10000,
+  "miss_interval": [
+   0.49904721835321764,
+   0.64103563067895
+  ],
+  "photos": 254,
+  "seed": 918753,
+  "unique": 975
+ },
+ "uk": {
+  "all_teachers": 96,
+  "any_teacher": 100,
+  "contamination_interval": [
+   0.004460293679340743,
+   0.007393581427703271
+  ],
+  "draws": 10000,
+  "miss_interval": [
+   0.47812157221874435,
+   0.5760938378270504
+  ],
+  "photos": 100,
+  "seed": 918754,
+  "unique": 100
+ }
+}

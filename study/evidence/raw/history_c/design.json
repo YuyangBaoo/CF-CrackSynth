@@ -1,0 +1,71 @@
+{
+ "arms": [
+  "union_nolog",
+  "union_noratio",
+  "union_nopoint",
+  "union_pos",
+  "union_single",
+  "union_masked",
+  "union_shuffle_masked",
+  "direct_masked",
+  "union_fixed",
+  "direct_fixed",
+  "change",
+  "source_raw",
+  "H_raw",
+  "v6_raw",
+  "st_raw"
+ ],
+ "directions": [
+  "01",
+  "02",
+  "03",
+  "04",
+  "10",
+  "12",
+  "13",
+  "14",
+  "20",
+  "21",
+  "23",
+  "24",
+  "30",
+  "31",
+  "32",
+  "34",
+  "40",
+  "41",
+  "42",
+  "43"
+ ],
+ "draws": "39d86763337a8474b19c0f8aae9eecfdc9c11878fa1a17af642dd788b9effb8f",
+ "facts": {
+  "0": [
+   52,
+   14962,
+   3392910
+  ],
+  "1": [
+   1124,
+   4118473,
+   69543991
+  ],
+  "2": [
+   64,
+   10597,
+   4183707
+  ],
+  "3": [
+   25,
+   27153,
+   1611247
+  ],
+  "4": [
+   93,
+   7572,
+   6087276
+  ]
+ },
+ "n": 900,
+ "runs": "3e8fcfc818958b9c38a8799445148f76e1e4c29fda00e4fcd2c758cfe3376823"
+}
