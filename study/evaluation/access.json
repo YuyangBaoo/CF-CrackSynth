@@ -1,0 +1,76 @@
+{
+ "classification": {
+  "Cracked": {
+   "images": 668,
+   "median_foreground_nonempty": 662,
+   "nonempty": 668,
+   "positive_pixels": 466202
+  },
+  "Uncracked": {
+   "images": 4720,
+   "median_foreground_nonempty": 46,
+   "nonempty": 47,
+   "positive_pixels": 3094
+  }
+ },
+ "classification_link": "7f109ef71a6ab746a56bef1386d99fea22ce5c238af11a6d588b55929db5112b",
+ "commit": "47f671e126429f3e35e5fc47a21a7cfad2234323",
+ "counts": {
+  "bridge": {
+   "ignored": 33105035,
+   "n": 975,
+   "native_area": 3678852861,
+   "native_pos": 11358915,
+   "nonempty": 254,
+   "orientation_changes": 0,
+   "vertices_outside": 7
+  },
+  "bridge_support": {
+   "n": 64,
+   "native_area": 208154833,
+   "orientation_changes": 0
+  },
+  "lsu": {
+   "groups": {
+    "gopro_3ft": 22,
+    "gopro_5ft": 40,
+    "iphone_3ft": 30,
+    "iphone_5ft": 20
+   },
+   "n": 112,
+   "native_area": 928972800,
+   "native_pos": 61707170,
+   "nonempty": 112,
+   "orientation_changes": 0
+  },
+  "lsu_support": {
+   "n": 64,
+   "native_area": 530841600,
+   "orientation_changes": 0
+  },
+  "nccd": {
+   "n": 5388,
+   "native_area": 270348288,
+   "native_pos": 469296,
+   "nonempty": 715,
+   "orientation_changes": 0
+  },
+  "uk": {
+   "n": 100,
+   "native_area": 1225253184,
+   "native_pos": 10416121,
+   "nonempty": 100,
+   "orientation_changes": 0
+  }
+ },
+ "decode": {
+  "numpy": "2.5.1",
+  "pillow": "12.3.0",
+  "python": "3.12.10"
+ },
+ "lock": "001dbe5559fd3b15217c92ed05b46d8cc699cde48da94a4ebd416c99889efa85",
+ "prior_sha256": "d9fef06e411b88fdd0918c8c01c3c13c652c12576e20733b72c28721578e1dd2",
+ "published": "2026-12-30T09:05:19Z",
+ "receipt": "5cabbd398c67b519cf6e3481f79be90ce73d9564047404be9c8807f7f91c5190",
+ "tag": "registered-pairs-v2.0.0"
+}
