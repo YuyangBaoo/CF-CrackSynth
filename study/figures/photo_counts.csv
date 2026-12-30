@@ -1,0 +1,7 @@
+first,second,cutoff,positive,both_higher,both_lower,more_or_equal_tp_fewer_or_equal_fp_one_strict,fewer_or_equal_tp_more_or_equal_fp_one_strict,both_equal,dice_higher,dice_equal,dice_lower,median_dice_change_points,negative,fp_higher_on_negative,fp_equal_on_negative,fp_lower_on_negative
+Paired,Insert,source,374,328,2,11,33,0,333,2,39,0.090508,106,104,0,2
+Paired,Insert,common_0.50,374,246,36,63,29,0,237,8,129,0.004353,106,63,0,43
+Paired,Hard,source,374,307,14,38,15,0,238,2,134,0.179073,106,92,0,14
+Paired,Hard,common_0.50,374,307,10,36,21,0,285,7,82,0.309416,106,90,0,16
+Insert,Hard,source,374,303,15,41,15,0,206,3,165,0.043991,106,91,0,15
+Insert,Hard,common_0.50,374,306,11,35,22,0,286,7,81,0.304674,106,90,0,16

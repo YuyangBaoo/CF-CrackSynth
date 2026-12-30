@@ -4,7 +4,7 @@
 
 [Study and reproduction guide](study/) · [Results by source and target](study/records/analysis/A/direction.csv) · [First CiF decisions](study/records/analysis/C/decision.csv) · [Split map](study/records/catalog/CPENG9187-INDEX.csv) · [Pair replay](study/records/PAIR_REPLAY.md)
 
-[Versioned code, data and weights](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/study-v1.0.0) · [Spatial and operating controls](study/diagnostics/) · [Download guide](study/DOWNLOADS.md)
+[Versioned code, data and weights](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/study-v1.0.0) · [Spatial and operating controls](study/diagnostics/) · [Eight figures and photograph-level checks](study/figures/) · [Download guide](study/DOWNLOADS.md)
 
 ## Recalculate the main comparisons
 

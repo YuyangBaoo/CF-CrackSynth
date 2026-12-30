@@ -8,7 +8,9 @@ For the versioned data and weights, see [the download guide](DOWNLOADS.md). For 
 |---|---|---|
 | Can I recover the main comparisons? | Run `python -B study/check.py` from the repository root. | Standard Python 3.11 or later |
 | Does correct correspondence change the result? | Run `python -B study/diagnostics/check_tables.py` and see the [matched comparisons](diagnostics/rep/report/correspondence.csv). | Standard Python 3.11 or later |
-| Can I inspect the real examples or draw the figures? | See the [illustration and model walkthrough](diagnostics/). | Archives 16, 25 and 27 plus authorized inputs, with 26 if running the example models |
+| How can I redraw the eight figures? | [Current drawing programs and measured examples](figures/) at tag figures-v1.1.0. | Git checkout for Figs. 2–4. Archives 16, 25 and 27 plus provider images for the full set. |
+| How often do gains accompany more false positives? | [Photograph counts](figures/photo_counts.csv) and [verification](figures/photo_counts.py). | Archives 16, 25 and 27. No images or GPU required. |
+| Can I rerun the four image cases? | See the [illustration and model walkthrough](diagnostics/). The six plotting scripts there record the original layout. | Archives 16, 25, 26 and 27 plus authorized inputs. |
 | Can I recover a training pair? | In `study/records`, run `python -B replay_pairs.py inspect`, then follow [the pair guide](records/PAIR_REPLAY.md). | One licensed donor annotation, one target photo and the listed Python packages |
 | Can I refit the models or inspect the split? | Start with the [path and hash map](records/catalog/CPENG9187-INDEX.csv), [environment](records/requirements.txt) and [reconstruction guide](records/RESTORE.md). | A separate working directory, authorized inputs and compatible hardware |
 
