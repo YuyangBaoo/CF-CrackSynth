@@ -31,7 +31,7 @@ from common import (
 def edits(p):
     r = {(m["branch"], m["arm"]): float(m["r1"]) * 100 for m in rows(ORIG / "edit/macro.csv")}
     p.panel(8, "a", "Change from repeating the unaltered image with a zero label")
-    for x, z, c in ((134, "A", REAL), (301, "B", "#778C9B")):
+    for x, z, c in ((134, "A", REAL), (301, "B", "#A7BAC7")):
         p.swatch(
             x,
             28,
@@ -51,7 +51,7 @@ def edits(p):
     ):
         y = 57.5 + 27.5 * i
         p.right(106, y, title, 10.4, INK, True)
-        for j, (key, c) in enumerate([("A", REAL), ("B", "#778C9B")]):
+        for j, (key, c) in enumerate([("A", REAL), ("B", "#A7BAC7")]):
             d = r[key, arm] - r[key, "repeat"]
             yy = y - 5.55 + 11.1 * j
             p.rect(min(sc(0), sc(d)), yy - 4.25, abs(sc(d) - sc(0)), 8.5, c)

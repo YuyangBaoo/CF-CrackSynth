@@ -1,6 +1,6 @@
 # Eight figures for the controlled evaluation of pixel pairing
 
-Use the drawing code at tag **figures-v1.1.0** with the unchanged [study-v1.0.0 data and checkpoints](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/study-v1.0.0). The six-figure scripts in the data archive document the earlier layout. The eight-figure code runs independently of those earlier plotting scripts.
+Use the drawing code at tag **figures-v1.1.1** with the unchanged [study-v1.0.0 data and checkpoints](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/study-v1.0.0). The six-figure scripts in the data archive document the earlier layout. The eight-figure code runs independently of those earlier plotting scripts.
 
 | No. | Question | Data and program |
 |---|---|---|
@@ -55,7 +55,7 @@ python -B "$ROOT/study/figures/build.py"
 
 The renderer checks that the native photograph in Fig. 5 has 653 columns and 490 rows. The lower right area is the replicated last pixel of the photograph. Visible stripes in the other two padded areas follow the last column and row. A separate grid gives the 292 core pixels by block. The display pairs the archived insertion measurements with the photograph before insertion.
 
-In Fig. 6, the first two details come from the lower median change in each direction relative to Hard for class-2-only positives at the first CrackTree260 fit. The mixed-label and negative examples use the lower median reference area and Paired false count, respectively. Within each of the first two 608-pixel details, the marked 64-pixel square maximizes the number of predictions that differ between Insert and Paired. Ties use row and then column order. The square uses no reference information once the detail is fixed. Counts beside the photographs use the whole image. Counts beside the magnifications use only the marked squares. In Fig. 8, each example has the lower median label area in its group. There were 114 photographs gaining a hit and 19 losing one under the fixed allocation. Cells follow the native aspect ratio and each hit is checked against the original label grid.
+For the print version, leaders in Fig. 6 mark example pixels. Each leader is checked against the reference and prediction. Text boxes are placed only on true negatives. In Fig. 6, the first two details come from the lower median change in each direction relative to Hard for class-2-only positives at the first CrackTree260 fit. The mixed-label and negative examples use the lower median reference area and Paired false count, respectively. Within each of the first two 608-pixel details, the marked 64-pixel square maximizes the number of predictions that differ between Insert and Paired. Ties use row and then column order. The square uses no reference information once the detail is fixed. Counts beside the photographs use the whole image. Counts beside the magnifications use only the marked squares. In Fig. 8, each example has the lower median label area in its group. There were 114 photographs gaining a hit and 19 losing one under the fixed allocation. Cells follow the native aspect ratio and each hit is checked against the original label grid.
 
 ## Recalculate the numerical examples
 

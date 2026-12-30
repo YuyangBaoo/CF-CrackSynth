@@ -4,12 +4,12 @@ import numpy as np
 from common import DARK, GOLDD, INK, MID, NAVY, RULE, TEAL, B, Plate, R, pixels, read
 from reportlab.lib.colors import HexColor
 
-ADDED = "#4BE5C0"
-REMOVED = "#FF8565"
-COMMON = "#637484"
-HIT = "#00AD78"
-MISS = "#005EC4"
-EXCESS = "#F17511"
+ADDED = "#7AFFDD"
+REMOVED = "#FF6936"
+COMMON = "#465D6B"
+HIT = "#008B68"
+MISS = "#001C51"
+EXCESS = "#FFB01C"
 
 
 def change_window(u, v, n=64):
@@ -45,6 +45,42 @@ def draw_change(p, x, y, side, code):
             p.c.restoreState()
 
 
+def point_label(p, i, x, y, side, truth, prediction):
+    """Mark one measured pixel with a leader, leaving the mask values untouched."""
+    # Local coordinates within each frozen 608-pixel detail. Text is placed over
+    # background. The pointer stops just short of the selected reference pixel.
+    tag, col, row, lx, ly = [
+        ("TP", 518, 106, 93, 38),
+        ("FP", 92, 45, 36, 31),
+        ("FN", 167, 150, 17, 58),
+        ("FP", 219, 168, 86, 28),
+    ][i]
+    classes = {"TP": (True, True), "FN": (True, False), "FP": (False, True)}
+    assert (truth[row, col], prediction[row, col]) == classes[tag]
+    x1, y1 = (col + 0.5) * side / 608, (row + 0.5) * side / 608
+    occupancy = np.pad((truth | prediction).astype(int).cumsum(0).cumsum(1), [(1, 0)] * 2)
+
+    def acceptable(u, v):
+        a, b = int((u - 11) * 608 / side), int((u + 11) * 608 / side) + 1
+        c, d = int((v - 7) * 608 / side), int((v + 7) * 608 / side) + 1
+        if (u - x1) ** 2 + (v - y1) ** 2 < 18**2 or (u - x1) ** 2 + (v - y1) ** 2 > 54**2:
+            return False
+        return occupancy[d, b] - occupancy[c, b] - occupancy[d, a] + occupancy[c, a] == 0
+
+    _, a, b = min(
+        ((u - lx) ** 2 + (v - ly) ** 2, u, v)
+        for u in range(13, 129)
+        for v in range(9, 133)
+        if acceptable(u, v)
+    )
+    length = float(np.hypot(x1 - a, y1 - b))
+    tx, ty = x + x1 + 1.75 * (a - x1) / length, y + y1 + 1.75 * (b - y1) / length
+    p.arrow(x + a, y + b, tx, ty, "#FFFFFF", 2.5, 5.7)
+    p.arrow(x + a, y + b, tx, ty, INK, 1.03, 4.2)
+    p.rect(x + a - 9.8, y + b - 6.1, 19.6, 12.2, "#FFFFFF", INK, 0.55)
+    p.center(x + a, y + b, tag, 9.2, INK, True)
+
+
 def picture(p, i, r, reg, diff, x, y):
     assert r["uid"] == reg["uid"] == diff["uid"]
     with np.load(B / "cases/checked" / f"{r['zero_index']:03d}.npz") as f:
@@ -71,6 +107,7 @@ def picture(p, i, r, reg, diff, x, y):
     p.panel(y, "abef"[i], "CiF " + name + "   /   " + title, x, 239, 11.65)
     L = 142
     p.img(data, x, y + 14, L, frame=RULE, sample="overlay")
+    point_label(p, i, x, y + 14, L, t, pred)
     xx = x + 152
     p.center(xx + 42, y + 22, "Whole photograph", 9.75, INK, True)
     p.center(xx + 42, y + 38, "Dice" if i != 3 else "False positives", 10.0, MID)
@@ -140,7 +177,7 @@ def draw():
         True,
     )
     p.swatch(14, 30, HIT, "True positive (TP)", 10.25)
-    p.swatch(140, 30, MISS, "Missed crack", 10.25)
+    p.swatch(140, 30, MISS, "Missed crack (FN)", 10.25)
     p.swatch(242, 30, EXCESS, "False positive (FP)", 10.25)
     p.high(374, 26, 10, 8)
     p.text(391, 30, "Enlarged area", 10.25)

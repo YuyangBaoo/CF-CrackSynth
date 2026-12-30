@@ -76,7 +76,7 @@ def scene(p, b, v):
     p.circle(407, 77, 1.65, MID)
     p.center(460, 34, "Eligible pixels", 10.65, INK, True)
     p.gridmap(gridcolor(v, "#8DCDD0", DARK), 430, 46, 60, MAJOR)
-    p.center(460, 118, "61,068 in teal", 9.9, INK)
+    p.center(460, 118, "61,068 pixels", 9.9, INK)
 
 
 def profile(p, b, s):
@@ -114,11 +114,11 @@ def profile(p, b, s):
     for i, c, nm in [(236, NAVY, "Native"), (309, HOT, "Edited")]:
         p.line(i, 202, i + 19, 202, c, 1.3, [3.5, 2] if c == NAVY else None)
         p.text(i + 24, 202, nm, 9.5, INK)
-    p.rect(390, 198, 9, 8, "#DFE6E8")
+    p.rect(390, 198, 9, 8, "#E4EBED")
     p.text(403, 202, "Halo", 9.5, INK)
-    p.rect(439, 198, 9, 8, "#FCE1B2")
+    p.rect(439, 198, 9, 8, "#E8B269")
     p.text(452, 202, "Core", 9.5, INK)
-    for k, c in [(1, "#E4EBED"), (2, "#FCE1B2")]:
+    for k, c in [(1, "#E4EBED"), (2, "#E8B269")]:
         for i, j in np.flatnonzero(np.diff(np.r_[False, regions == k, False])).reshape(-1, 2):
             p.rect(xx(xs[0] + i - 0.5), top, (j - i) * (rt - l) / 49, bot - top, c)
     for y in [0, 64, 128, 192, 255]:

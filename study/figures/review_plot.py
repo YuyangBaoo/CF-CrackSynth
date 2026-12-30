@@ -28,7 +28,7 @@ from common import (
 sys.path.insert(0, str(B / "rep"))
 from workload_cases import select
 
-REF = "#00E6B6"
+REF = "#053D70"
 NOHIT = "#F5F5FF"
 
 
@@ -101,7 +101,7 @@ def keybox(p):
         (364, CROP, "Checked cell with a hit"),
     ]:
         y = 449
-        p.rect(x, y - 6, 16, 12, MID)
+        p.rect(x, y - 6, 16, 12, "#DFE9EB" if c == REF else MID)
         if c == REF:
             p.line(x + 2, y + 3, x + 14, y - 3, c, 1.75)
         else:

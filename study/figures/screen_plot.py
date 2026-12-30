@@ -30,7 +30,7 @@ from common import (
 )
 
 VBG = "#A4D6D8"
-ERR = "#F17822"
+ERR = "#CC500E"
 CUT = GOLD
 
 

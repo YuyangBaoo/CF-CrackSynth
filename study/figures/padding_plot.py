@@ -108,7 +108,7 @@ def scene(p):
     for z in [0, 64, 128, 192, 256]:
         tick(p, l, y + L, L, z, 256)
         tick(p, l, y, L, z, 256, True)
-    p.center(x + L / 2, 263, "Gold outline = original photograph", 10, MID)
+    p.center(x + L / 2, 263, "Outline of original photograph", 10, MID)
     p.center(x + L / 2, 277, "Corner pixel RGB = (227, 253, 218)", 9.7, MID)
     p.center(l + L / 2, 263, "Counts per 32 × 32 block, all 292 in padding", 10, INK)
     p.center(
