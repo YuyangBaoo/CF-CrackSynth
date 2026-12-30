@@ -41,3 +41,5 @@ study/audit_decisions/** -text
 study/audit_decisions/**/*.csv whitespace=cr-at-eol
 study/carrier_tests/** -text
 study/carrier_tests/**/*.csv whitespace=cr-at-eol
+study/audit_results/** -text
+study/audit_results/**/*.csv whitespace=cr-at-eol
