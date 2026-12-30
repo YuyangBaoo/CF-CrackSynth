@@ -37,3 +37,5 @@ study/audit_inputs/** -text
 study/audit_inputs/**/*.csv whitespace=cr-at-eol
 study/audit_windows/** -text
 study/audit_windows/**/*.csv whitespace=cr-at-eol
+study/audit_decisions/** -text
+study/audit_decisions/**/*.csv whitespace=cr-at-eol
