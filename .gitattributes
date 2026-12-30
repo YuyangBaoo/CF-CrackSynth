@@ -18,3 +18,5 @@ study/extract_release.py -text
 study/registration/** -text
 study/evaluation/** -text
 study/evaluation/*.csv whitespace=cr-at-eol
+study/primary/** -text
+study/primary/*.csv whitespace=cr-at-eol
