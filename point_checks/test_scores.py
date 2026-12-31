@@ -46,6 +46,16 @@ def check():
     z[40:106, 72:89] = 9
     ref = (z >= 0).ravel()[cell_ids(shape)]
     assert combine([geometry(ref, z, sites)]) == dict(cldice=1.0, bf1=1.0)
+    outside = far(np.ones((256, 256), bool), sites.cell).ravel()[cell_ids(shape)]
+    total, distant = geometry(ref, z, sites, distant=outside)
+    assert combine([distant]) == dict(cldice=1.0, bf1=1.0)
+    # Four grid cells from the checked cell are censored, five are eligible.
+    t = np.full_like(z, -1)
+    t[0, 4:6] = 1
+    both = (t >= 0).ravel()[cell_ids(shape)]
+    all_counts, away = geometry(both, t, sites, distant=outside)
+    assert all_counts[5] == 8 and away[5] == 4
+    assert (away <= all_counts).all()
     records = [dict(uid=str(i), group=str(i // 4)) for i in range(172)]
     g = worklots("afri", records)
     assert g == worklots("afri", records[::-1]) and len(set(g.values())) == 5

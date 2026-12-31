@@ -15,7 +15,19 @@ For any audit based on that observation, its expected report has the form $u(y_1
 
 The rule above can occur in the fitted correction network. Supply neutral gray intensity 0.5 and five zero detector logits. Query at row 128, column 128 with the neighbouring check at column 129 using zero-based grid coordinates. For each of the three fitted states, a negative reply yields a negative logit and a positive reply yields a positive logit. The symmetric input gives the same result in the opposite direction. This is a controlled test of the readout, without a field photograph or an assumption about the prevalence of such inputs.
 
-## General observability result
+## Which replies can a prediction use?
+
+Let the design assign probability $P(s)$ to a set of checked sites independently of the unknown binary labels. It may depend on the images and fixed models. On a possible draw $s$, let $H_i(s)\subseteq s$ be the replies available to the prediction at each uninspected $i$. The allowed set is fixed by the design, photograph and locations. Response functions on that set can be arbitrary and can depend on $s$. Call a set *observable* if at least one possible draw contains it.
+
+**Joint observation condition.** Every such mapping rule admits a design-unbiased estimate of its missed uninspected count for every fixed binary reference if and only if $\{i\}\cup H_i(s)$ is observable for each possible $(s,i)$ with $i\notin s$.
+
+*Proof.* For the forward construction let $D=\{i\}\cup H_i(s)$, $A_i$ denote an indicator of leaving $i$ unmarked and let $\pi_D=P(D\subseteq S)>0$. A summand in the expected target is $P(s)y_i A_i(s,Y_{H_i(s)})$. On the actual draw $S$ include this summand multiplied by $\mathbf{1}(D\subseteq S)/\pi_D$. It is computable when included and correct in expectation by inverse probability weighting (Horvitz and Thompson, 1952). Sum over possible $(s,i)$. Conversely suppose some $D$ cannot be observed. Use a rule that marks everything except $i$ on draw $s$ when all replies in $H_i(s)$ are positive, and marks everything on other draws. The expected miss is $P(s)\prod_{j\in D} y_j$. Its mixed finite difference on $D$ is $P(s)$. Every possible report misses at least one argument in $D$, so the corresponding mixed difference of its expectation is zero. This proves necessity.
+
+The criterion concerns guarantees across arbitrary response rules. A particular rule may admit additional replies through cancellation. The general construction can be costly. Independent Bernoulli draws allow all replies. An exact budget of $K$ always caps the universally permissible set at $K-1$, since no draw includes $K+1$ sites. Under stratification with one independent check per stratum, omitting the check in each query’s stratum attains this cap. Both designs permit simple implementations.
+
+[The finite test](test_support.py) treats all 255 nonempty families of possible samples on three sites, assigning positive, generally unequal weights. It tests 3,456 draw–site–support choices and 15,360 local rules by multilinear expansion. Exactly 2,784 choices allow all local rules, with 84,480 expectations checked using rational arithmetic. Each of the other 672 choices has a counterexample.
+
+## Observability for one particular rule
 
 Condition on the photographs, trained parameters and known inspection design. Let $Y$ be the fixed binary vector and $S$ a subset selected independently of its unknown values. A method may use $Y_S$ to change the map. Let $G(Y)=E_S[T(S,Y)]$ for a target such as the missed area of that changed map. A design-unbiased audit requires $E_S[\widehat T(S,Y_S)]=G(Y)$ for every binary population. It need not recover the error for a particular draw.
 
@@ -69,4 +81,4 @@ The fits predict with additive signed evidence. Withdraw the contribution of the
 
 ## Related reasoning
 
-The [binary basis](https://assets.cambridge.org/97811070/38325/excerpt/9781107038325_excerpt.pdf) is standard. [Zhang, Sanguiao-Sande and Lee](https://doi.org/10.1177/0282423X241277719) develop design-based prediction and error estimation through sample splitting and averaging. [Wu and Gagnon-Bartsch](https://arxiv.org/abs/1708.01229) give the related leave-one-out adjustment and covariance argument for randomized treatment assignment. Here a reply changes the set marked by the map, and the same draw determines which pixels remain uninspected. That joint target and its efficient implementation motivate the calculation.
+[Horvitz and Thompson](https://doi.org/10.1080/01621459.1952.10483446) give inverse inclusion weighting. The [binary basis](https://assets.cambridge.org/97811070/38325/excerpt/9781107038325_excerpt.pdf) is standard. [Zhang, Sanguiao-Sande and Lee](https://doi.org/10.1177/0282423X241277719) develop design-based prediction and error estimation through sample splitting and averaging. [Wu and Gagnon-Bartsch](https://arxiv.org/abs/1708.01229) give the related leave-one-out adjustment and covariance argument for randomized treatment assignment. Here a reply changes the set marked by the map, and the same draw determines which pixels remain uninspected. That joint target and its efficient implementation motivate the calculation.

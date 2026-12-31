@@ -80,7 +80,7 @@ def summary(hist):
     return out
 
 
-def geometry(y, code, loc):
+def geometry(y, code, loc, *, distant=None):
     """Native skeleton and boundary matching, with measured centres removed from scoring."""
     from scipy import ndimage as ndi
     from skimage.morphology import skeletonize
@@ -112,19 +112,28 @@ def geometry(y, code, loc):
         )
         return int(np.sum(dist <= rad))
 
-    return np.array(
-        [
-            (sp & truth).sum(),
-            sp.sum(),
-            (st & pred).sum(),
-            st.sum(),
-            within(bp, bt),
-            bp.sum(),
-            within(bt, bp),
-            bt.sum(),
-        ],
-        np.int64,
-    )
+    def match(sp, st, bp, bt):
+        return np.array(
+            [
+                (sp & truth).sum(),
+                sp.sum(),
+                (st & pred).sum(),
+                st.sum(),
+                within(bp, bt),
+                bp.sum(),
+                within(bt, bp),
+                bt.sum(),
+            ],
+            np.int64,
+        )
+
+    complete = match(sp, st, bp, bt)
+    if distant is None:
+        return complete
+    assert distant.shape == pred.shape and not distant.ravel()[loc.pixel].any()
+    # Compute the full skeletons and boundaries before censoring. The border
+    # of the unexamined region must never be counted as a crack boundary.
+    return np.stack((complete, match(sp & distant, st & distant, bp & distant, bt & distant)))
 
 
 def combine(values):
