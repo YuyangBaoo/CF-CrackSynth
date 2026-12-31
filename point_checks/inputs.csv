@@ -1,0 +1,10 @@
+panel,doi,file,bytes,checksum,url
+afri,10.5281/zenodo.23735697,AfriCrack.zip,71620815,md5:36cf32c142c9216eeb6d7179e684a52e,https://zenodo.org/records/23735697/files/AfriCrack.zip?download=1
+dense,10.17632/f9pwcwvkvj.1,DenseCrack.zip,196906291,sha256:f30c7f559db4638f750f5be9573801215a9ce20e62ffe020bf0becbaba538731,https://data.mendeley.com/public-files/datasets/f9pwcwvkvj/files/16b0f0f6-2785-4878-bd04-3853bbe19ec3/file_downloaded
+fresh,10.17632/r8zrzk5w8j.2,Fresh_Concrete_Crack_Dataset_v2.zip,163839068,sha256:0c8272767e4d64d17f0927e8e032eb79bd2e91fcd87a44354d111d9ea4628bd5,https://data.mendeley.com/public-files/datasets/r8zrzk5w8j/files/438cd786-eb22-4f49-82eb-15107724ffb6/file_downloaded
+pave,10.17632/8b27pdcxv7.1,images.zip,130749515,sha256:71d6c00dab1b411750ad7fb192b8e32e0f62132bbe538575c93e342583b33969,https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/04aea321-465d-42cb-8eb9-22208c1bd008/file_downloaded
+pave,10.17632/8b27pdcxv7.1,masks.zip,2498002,sha256:9e6c4bff7ee8ddacaee62c7b55791c221dc4a90255bfd8d7b67bf177f2acefd8,https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/4bde850a-bd3f-4a66-a2ff-2c3ed7e3e6ae/file_downloaded
+pave,10.17632/8b27pdcxv7.1,README.txt,11391,sha256:73d5acd0998854c3b5c64b2fb7776f81e59224ba41d04551eecc3376d9aed12b,https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/4fcccfa3-be68-4aa1-9952-ae0f9298d393/file_downloaded
+pave,10.17632/8b27pdcxv7.1,sample_metadata.csv,99396,sha256:0318bc662c740921b4b2d7537c85a18aa509a0b957e046c174cbc125998cb1ed,https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/efd8bb96-ec86-416a-96fa-1940bd26fc63/file_downloaded
+aero,10.17632/2p9ws4v9xb.1,Crack_segmentation.zip,465132147,sha256:bfa65e2781a611ec56840fc7e5b47507e161fae7796e72cac536ead3a9c78b7d,https://data.mendeley.com/public-files/datasets/2p9ws4v9xb/files/e67273df-3ec5-40c0-94a8-d7e32117ea85/file_downloaded
+mixed,10.17632/6x4dzzrs2h.2,HRCDS.zip,204919973,sha256:0582f706a8d3d419f76021ee83a58e80a91c2b56bb4681e43a9089f0756e1bf5,https://data.mendeley.com/public-files/datasets/6x4dzzrs2h/files/474c3c1e-eb1f-4c2e-ae33-27bad59b5350/file_downloaded
