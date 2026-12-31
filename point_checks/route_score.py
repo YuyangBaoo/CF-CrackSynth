@@ -93,9 +93,9 @@ def run(a, panel):
                         zip(y, z, audits, strict=True)
                     ):
                         i = j + sl.start
-                        a = scores.histogram(target, code)
-                        hist[group[i]] += a
-                        cm = a.cumsum(axis=1)
+                        counts_by_bin = scores.histogram(target, code)
+                        hist[group[i]] += counts_by_bin
+                        cm = counts_by_bin.cumsum(axis=1)
                         within[s, im, i] = scores.crossing(cm[0], cm[1], 0.01)
                         m = int(target[0][code < 0].sum())
                         missed[s, im, i] = m
