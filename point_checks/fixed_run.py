@@ -38,7 +38,7 @@ def paths(surveys, quota, panel, k):
     return fields, sites, replies, groups
 
 
-def request(surveys, quota, panel, workers):
+def request(surveys, quota, panel, workers, sizes=SIZES):
     source = surveys / panel
     origin = quota / panel
     (origin / "sites").mkdir(parents=True, exist_ok=True)
@@ -50,7 +50,7 @@ def request(surveys, quota, panel, workers):
     verify(origin / "index.json", sig["index"])
     assert array_digest(z) == sig["values"]
     seals = {}
-    for k in SIZES:
+    for k in sizes:
         name = tag(k)
 
         def locate(i, size=k, group=name):
