@@ -1,5 +1,21 @@
 # CF-CrackSynth
 
+**How much cracking remains undetected after an inspector has corrected the map?**
+
+The [point-check study](point_checks/) uses each reply to correct other locations, then removes its contribution when assessing that reply. With exactly one check per group, a query can use every other group. The implementation shares eight prompt masks across 128 groups and restores the missing point inputs.
+
+[Weights and numerical data](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/point-checks-v1.0.0) · [Audit a photograph](point_checks/FIELD.md) · [Rebuild the experiments](point_checks/REBUILD.md) · [Why groups matter](point_checks/THEORY.md)
+
+On four primary surveys, recall at 1% pixel false-positive rate rose from 73.05% with a guided U-Net to 75.48% with the point network. Sharing checks reduced the mean absolute error in estimated misses by 30.6% compared with an equal split. On three further collections, the eight-mask update reached 77.69% recall versus 75.74% for 128 separate decodes. All replies were simulated from existing annotations.
+
+To check the primary estimates and follow-up comparisons, save NumericalEvidence.zip at the repository root and run with Python and NumPy.
+
+```bash
+python -B -m point_checks.replay NumericalEvidence.zip --verify-all
+```
+
+## Earlier study of synthetic insertions
+
 **When does pairing synthetic cracks help, and can we tell whether to adopt the update before labeling a complete survey?**
 
 A synthetic insertion identifies its own crack pixels. The same wall or road may already contain a crack. The study asks which labels two insertions determine, tests what the training loss adds, and compares two fixed detectors at the same pixel false-positive rate with partial reference labels.

@@ -3,7 +3,9 @@
 # Inputs are described in REBUILD.md. No job runs when this file is imported.
 set -euo pipefail
 : "${WORK:?Set WORK to a private experiment directory}"
-: "${ANCHORS:?Set ANCHORS to the parent of cracktree260/0/anchor.pt}"
+case "${1:-help}" in
+  prepare|predict) : "${ANCHORS:?Set ANCHORS to the parent of cracktree260/0/anchor.pt}";;
+esac
 MAPS="${MAPS:-$WORK/maps}"
 U="${UMIT:-$WORK/U-MiT_best_val.pth}"
 S="${SAM:-$WORK/sam2.1_hiera_small.pt}"
@@ -88,6 +90,12 @@ case "${1:-help}" in
     run spatial "$WORK" "$MAPS" --extra --panels dense
     run spatial "$WORK" "$MAPS" --merge
     run spatial "$WORK" "$MAPS" --extra --panels dense --merge
+    run spatial_controls "$WORK" "$MAPS"
+    run spatial_controls "$WORK" "$MAPS" --merge
+    ;;
+  audit)
+    run direct_pixels "$WORK" "$MAPS"
+    run withdrawal "$WORK" "$MAPS" "$S" "$F" "$WORK/sam_tuned" "$WORK/withdrawal"
     ;;
   report)
     run summarize "$T"
@@ -99,8 +107,15 @@ case "${1:-help}" in
     run decisions "$T"
     run examples "$T"
     run overview "$T"
+    run spatial_controls "$WORK" "$MAPS" --report
+    run lot_misses "$T"
+    run prioritize "$T" --save "$T/reports"
+    ;;
+  audit-report)
+    run compare_pixels "$WORK/independent_replay" "$T"
+    run withdrawal_report "$WORK/withdrawal" "$T"
     ;;
   *)
-    echo 'Usage: bash point_checks/rebuild.sh prepare|predict|seal|score|report' >&2
+    echo 'Usage: bash point_checks/rebuild.sh prepare|predict|seal|score|report|audit|audit-report' >&2
     exit 2;;
 esac

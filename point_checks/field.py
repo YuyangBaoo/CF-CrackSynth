@@ -129,7 +129,14 @@ def apply(path, csv_path, model, seed, device):
         maps, [report] = prediction.survey(net, f, base[None], [loc], [y], fractions={})
         codes = maps["shared"][0]
         numbers = report["shared"]
-    out = path / f"map-{seed}"
+    return deliver(path, csv_path, seed, meta, loc, y, base, codes, numbers)
+
+
+def deliver(path, csv_path, seed, meta, loc, y, base, codes, numbers, *, prefix="map"):
+    uid = meta["uid"]
+    shape = meta["height"], meta["width"]
+    fixed = meta.get("fixed", False)
+    out = path / f"{prefix}-{seed}"
     out.mkdir(exist_ok=False)
     native = cell_ids(shape)
     mask = codes.ravel()[native] >= 0
@@ -149,6 +156,7 @@ def apply(path, csv_path, model, seed, device):
             seed=seed,
             draw=meta["draw"],
             design="fixed" if fixed else "independent",
+            predictor=prefix,
             sites=int(np.prod(shape)),
             checks=len(y),
             hits=int(y.sum()),
@@ -173,6 +181,8 @@ def lot(reports):
         raise ValueError("One record required per independent photograph")
     if len({r["seed"] for r in rows}) != 1:
         raise ValueError("Use a common fitted state")
+    if len({r.get("predictor", "map") for r in rows}) != 1:
+        raise ValueError("Use the same predictor for all photos in a lot")
     totals = {
         k: sum(r[k] for r in rows) for k in ("sites", "checks", "hits", "marked_unchecked")
     }

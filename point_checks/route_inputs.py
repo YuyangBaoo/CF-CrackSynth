@@ -203,8 +203,9 @@ def consecutive(rows):
     return lots
 
 
-def screen(base, out, previous, ext):
-    index = original(previous, ext)
+def screen(base, out, previous, ext, *, index=None):
+    if index is None:
+        index = original(previous, ext)
     seals = {}
     for panel in ORDER:
         folder = base / panel

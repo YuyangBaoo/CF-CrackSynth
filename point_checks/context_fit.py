@@ -65,9 +65,9 @@ def bank(points, contexts, s):
     return items
 
 
-def train(items, mode, s, steps=STEPS):
+def train(items, mode, s, steps=STEPS, builder=Conditional):
     fit.setup(s)
-    model = Conditional(mode).cuda()
+    model = builder(mode).cuda()
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003, weight_decay=0.04)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, steps, eta_min=0.00015)
     rng = np.random.default_rng(163911 + s)
