@@ -388,7 +388,7 @@ def stack(d, x, y, w, small=False):
     for k in range(4):
         y1 = Y[k] + H[k] * 0.23
         if small:
-            line(d, xs[k] + W[k] * 0.5, y1, xs[8 - k] - W[8 - k] * 0.5, y1, "#8DA39F", 0.56)
+            line(d, xs[k] + W[k] * 0.5, y1, xs[8 - k] - W[8 - k] * 0.5, y1, "#9CA8AA", 0.56)
         else:
             arr(
                 d,
@@ -408,7 +408,7 @@ def stack(d, x, y, w, small=False):
         else:
             arr(d, (x1 + 0.2, y1), (x2 - 0.3, y2), cap=3.3, w=0.8)
     for i, (u, v, w0, h0) in enumerate(zip(xs, Y, W, H)):
-        col = "#25343B" if i < 5 or i == 10 else "#35665F"
+        col = "#526066" if i < 5 or i == 10 else "#809092"
         d.box(u - w0 * 0.5, v, w0, h0, col)
         if not small and i < 10:
             # Internal lines distinguish feature blocks from correspondence links.
@@ -497,71 +497,109 @@ def schematic(d, x, y, w, h0, view=None, source=False, mask=False):
         poly([(0.40, 0.57), (0.29, 0.46), (0.25, 0.31), (0.21, 0.28)], FIRE, 1.18)
 
 
+def objective(d, x, y):
+    chunks = [
+        ("S", "TI", 14.7, 0),
+        (" + 0.20 ", "T", 14.2, 0),
+        ("L", "TI", 14.7, 0),
+        ("pair", "T", 10.1, 3.7),
+    ]
+    span = sum(width(t, z, f) for t, f, z, _ in chunks)
+    u = x - span / 2
+    for t, f, z, d0 in chunks:
+        u += d.text(u, y + d0, t, z, f, BLACK, "left")
+
+
 def training(d):
-    with d.group("Training_flow"):
-        heading(d, "a", 3, 9, "Paired training")
-        label(d, 500, 9, "8 labeled images and 8 pairs per update", 10.6, False, SOFT, "right")
-        label(d, 40, 50, "Labeled", 10.9, True)
-        label(d, 40, 63, "source", 10.9, True)
-        h(d, 74, 106, 56)
-        schematic(d, 109, 39, 46, 34, source=True)
-        d.line([(156, 56), (179, 56), (179, 147)], BLACK, 0.8)
-        label(d, 40, 91, "One scene", 10.7, True)
-        schematic(d, 8, 100, 64, 45)
-        line(d, 72.5, 122.5, 87, 122.5, BLACK, 0.78)
-        d.dot(87, 122.5, 1.38, BLACK)
+    with d.group("Two_insertions"):
+        heading(d, "a", 3, 10, "Paired supervision from two insertions")
+        label(
+            d, 500, 10, "8 pairs and 8 labeled source images per step", 10.5, False, SOFT, "right"
+        )
+        label(d, 36, 57, "One scene", 11, True)
+        schematic(d, 5, 70, 62, 43)
+        line(d, 68, 91.5, 80, 91.5, BLACK, 0.82)
+        d.dot(80, 91.5, 1.34, BLACK)
         for k, (v, c) in enumerate([("A", SEA), ("B", FIRE)]):
-            y = 101 + k * 46
-            arr(d, (87, 122.5), (87, y), (106, y))
-            schematic(d, 109, y - 17, 46, 34, v)
-            d.text(103, y - 10, v, 11.8, "TBI", c)
-            line(d, 155.6, y, 179, y, BLACK, 0.8)
-        d.dot(179, 89, 1.35, BLACK)
-        h(d, 179, 200, 89)
-        label(d, 272, 34, "120 epochs on source data", 10.4, False, SOFT)
-        label(d, 272, 50, "Shared U-Net", 11.7, True)
-        stack(d, 199, 62, 141)
-        label(d, 232, 135, "ResNet-18", 10.35, True, BLACK)
-        label(d, 311, 135, "Decoder", 10.9, True, "#285A51")
-        h(d, 342, 359, 80)
-        line(d, 360, 66, 360, 147, BLACK, 0.83)
-        d.dot(360, 80, 1.35, BLACK)
-        schematic(d, 377, 25, 39, 24, source=True, mask=True)
-        label(d, 423, 37, "Source label", 10.4, True, BLACK, "left")
-        arr(d, (396.5, 49.5), (396.5, 56.7), cap=3.8)
-        h(d, 360, 385, 66)
-        val(d, 396.5, 66, "S", 15)
-        line(d, 406, 66, 477, 66, BLACK, 0.84)
-        arr(d, (477, 66), (477, 88))
-        for y, t, col in [(101, "p", SEA), (147, "q", FIRE)]:
-            h(d, 360, 379, y)
-            val(d, 387, y - 1, t, 14.5, col)
-            d.line([(395, y), (404, y), (404, 124)], BLACK, 0.81)
-        h(d, 404, 413.5, 124)
-        d.text(450, 100, "A, B", 11.5, "TI", BLACK)
-        arr(d, (450, 108), (450, 115.5), cap=3.4)
-        d.text(428, 123, "0.20", 12.3, "T", BLACK)
-        val(d, 447, 123, "L", 14.25)
-        d.text(452, 127, "pair", 10, "T", BLACK, "left")
-        line(d, 471, 124, 477, 124, BLACK, 0.8)
-        arr(d, (477, 124), (477, 105))
-        d.dot(477, 96.5, 7.1, BLACK, True)
-        d.text(477, 96, "+", 13.8, "T", BLACK)
-        d.line([(485, 96.5), (496, 96.5), (496, 169), (421, 169)], BLACK, 0.81)
-        label(d, 381, 169, "100 updates", 11, False, BLACK)
-        arr(d, (343, 169), (271, 169), (271, 146))
-        line(d, 2, 186, 502, 186)
+            y = 58 + k * 67
+            arr(d, (80, 91.5), (80, y), (96, y))
+            schematic(d, 99, y - 20, 51, 40, v)
+            d.text(105.4, y - 13, v, 11.4, "TBI", c)
+            arr(d, (151, y), (164, y), (164, 91.5), (173, 91.5))
+        label(d, 207, 57, "Shared U-Net", 10.9, True, SOFT)
+        stack(d, 176, 70, 63, True)
+        label(d, 207, 125, "ResNet-18", 10.3, False, SOFT)
+        line(d, 240, 91.5, 249, 91.5, BLACK, 0.8)
+        d.dot(249, 91.5, 1.29, BLACK)
+        for k, (v, c) in enumerate([("p", SEA), ("q", FIRE)]):
+            y = 58 + 67 * k
+            arr(d, (249, 91.5), (249, y), (262, y))
+            d.text(270, y, v, 14.1, "TBI", c)
+            arr(d, (277, y), (283, y), (283, 80 if k == 0 else 104), c=c, w=0.89, cap=4.3)
+        d.text(275, 91.5, "L", 14.1, "TI", BLACK)
+        d.text(287.7, 95.5, "pair", 10.15, "T", BLACK)
+        d.line([(315, 58), (311, 58), (311, 145), (315, 145)], SOFT, 0.61)
+        h(d, 311, 299, 91.5)
+    with d.group("Supervision_by_core_coverage"):
+        # Core status gives a constraint on the two labels, not the numeric scores.
+        label(d, 320, 42, "Core", 10.85, True, BLACK, "left")
+        label(d, 450, 42, "Allowed pairs", 10.85, True)
+        line(d, 315, 57, 500, 57, SOFT, 0.6)
+        for j, (en, co, points) in enumerate(
+            [
+                ("A only", SEA, [(1, 0), (1, 1)]),
+                ("B only", FIRE, [(0, 1), (1, 1)]),
+                ("Both", "#A94E71", [(1, 1)]),
+                ("Neither", BLACK, [(0, 0), (1, 1)]),
+            ]
+        ):
+            y = 68.3 + j * 22
+            if j == 3:
+                d.box(315, y - 10, 185, 20, "#EBF0F0")
+            d.box(319, y - 3, 6, 6, co)
+            label(d, 331, y, en, 10.8, j == 3, BLACK, "left")
+            for k, flags in enumerate(points):
+                if k == 1:
+                    label(d, 449.5, y, "or", 10.2, False, SOFT)
+                first = 443.5 if len(points) == 1 else 414 + k * 59
+                for m, flag in enumerate(flags):
+                    d.dot(first + 12 * m, y, 3.25, BLACK, not flag)
+        line(d, 315, 145.5, 500, 145.5, SOFT, 0.6)
+        d.dot(331, 166, 3.15, BLACK)
+        label(d, 340, 166, "Crack", 10.55, False, BLACK, "left")
+        d.dot(412, 166, 3.15, BLACK, True)
+        label(d, 421, 166, "Background", 10.55, False, BLACK, "left")
+        label(d, 5, 166, "Total loss", 10.8, True, BLACK, "left")
+        objective(d, 102, 166)
+        arr(d, (148, 166), (176, 166), w=0.8, cap=4.2)
+        label(d, 187, 166, "100 weight updates", 10.75, False, BLACK, "left")
+        line(d, 2, 181, 502, 181)
 
 
 def example(d, data):
     (a, b), base, z = data[:3]
-    with d.group("Training_example"):
-        heading(d, "b", 3, 201, "The same existing crack in both views")
-        label(d, 500, 201, "CFD 094, before updating", 10.8, False, SOFT, "right")
+    # Intentionally demonstrate the opposed directions with an actual conflicting pair.
+    # Coordinates count from zero. Only the edited scores and core indicators enter the calculation.
+    i, j = 122, 135
+    p, q = z.astype("float64")
+    assert not (a[i, j] or b[i, j]) and (round(p[i, j], 2), round(q[i, j], 2)) == (0.70, 0.27)
+    u = ~a & ~b
 
-        # Display derived numerical fields as cell grids with exact uniform sites.
+    def coef(p, q, a):
+        hit = (p * a).sum()
+        den = hit + 0.27 * (p * (1 - q) * u).sum() + 0.73 * ((1 - p) * a).sum() + 1e-6
+        return u.sum() * 0.27 * (hit + 1e-6) / (den**2)
+
+    ka, kb = coef(p, q, a), coef(q, p, b)
+    sv = p[i, j] * q[i, j] + (1 - p[i, j]) * (1 - q[i, j])
+    test = (1 + ka * sv) / (2 + (ka + kb) * sv)
+    assert q[i, j] < test and p[i, j] > 1 - test and abs(test - 0.354) < 0.001
+    with d.group("Measured_scores_at_one_existing_crack_pixel"):
+        heading(d, "b", 3, 196, "Three training signals at one crack pixel")
+        label(d, 500, 196, "CFD 094, before updating", 10.65, False, SOFT, "right")
+
         def grid(v):
-            return np.repeat(np.repeat(v[36:236, 28:228], 2, 0), 2, 1)
+            return np.repeat(np.repeat(v[36:236, 28:228], 3, 0), 3, 1)
 
         def sw(z):
             return np.rint(
@@ -571,47 +609,60 @@ def example(d, data):
         am = sw(base)
         am[a] = rgba(MINT)
         am[b] = rgba(WARM)
-        am[a & b] = rgba("#ED8092")
-        for j, (x, en, v) in enumerate(
-            [
-                (4, "Inserted cores", am),
-                (111, "Score after A", sw(z[0])),
-                (218, "Score after B", sw(z[1])),
-            ]
-        ):
+        am[a & b] = rgba("#EE94BD")
+
+        def chartlabel(k, x):
+            if k == 0:
+                label(d, x, 217, "Inserted cores", 10.75, True)
+            else:
+                left = width("Score", 11, "TB")
+                label(d, x - 7, 217, "Score", 11, True)
+                d.text(
+                    x + left / 2 + 1.7,
+                    217,
+                    "p" if k == 1 else "q",
+                    12.6,
+                    "TBI",
+                    SEA if k == 1 else FIRE,
+                )
+
+        for k, (x, m) in enumerate([(4, am), (106, sw(p)), (208, sw(q))]):
             ss = 94
-            yy = 233
-            label(d, x + ss / 2, 221, en, 10.95, True)
-            d.image(["core_overlay", "score_A", "score_B"][j], grid(v), x, yy, ss, False)
-            u = x + (185 + 0.5 - 28) * ss / 200
-            v1 = yy + (131 + 0.5 - 36) * ss / 200
-            arr(d, (u + 7.5, v1 - 16), (u + 1.1, v1 - 2.5), c=WHITE, w=0.95, cap=4.4)
-        line(d, 324, 215, 324, 327)
-        label(d, 338, 221, "Core", 10.7, True, BLACK, "left")
-        label(d, 451, 221, "Labels in A, B", 10.7, True)
-        line(d, 335, 232, 500, 232)
-        for i, (en, clr, items) in enumerate(
-            [
-                ("Neither", COLD, [(0, 0), (1, 1)]),
-                ("A only", MINT, [(1, 0), (1, 1)]),
-                ("B only", WARM, [(0, 1), (1, 1)]),
-                ("Both", "#ED8092", [(1, 1)]),
-            ]
+            yy = 230
+            chartlabel(k, x + ss / 2)
+            d.image(["core_overlay", "score_A", "score_B"][k], grid(m), x, yy, ss, False)
+            cx = x + (j + 0.5 - 28) * ss / 200
+            cy = yy + (i + 0.5 - 36) * ss / 200
+            d.box(cx - 4, cy - 4, 8, 8, None, WHITE, 0.68)
+            arr(d, (cx + 14.5, cy - 20), (cx + 3.8, cy - 5.4), c=WHITE, w=0.94, cap=4.8)
+        line(d, 311, 211, 311, 325)
+    with d.group("Direction_of_negative_logit_gradients"):
+        # Horizontal shifts are signs only. The endpoints are not post-training scores.
+        l = 380
+        r = 498
+        first = l + (r - l) * p[i, j]
+        second = l + (r - l) * q[i, j]
+        for t, co, x, num in [("q", FIRE, second, q[i, j]), ("p", SEA, first, p[i, j])]:
+            d.text(x - 15, 217, t, 12.4, "TBI", co)
+            d.text(x + 6, 217, "= %.2f" % num, 10.65, "TB", co)
+        for k, (en, sgn) in enumerate(
+            [("Direct", (-1, -1)), ("Confidence", (-1, 1)), ("Paired", (1, -1))]
         ):
-            y = 244 + i * 18.5
-            d.box(338, y - 3.2, 6.4, 6.4, clr)
-            label(d, 350, y, en, 10.3, False, BLACK, "left")
-            for j, v in enumerate(items):
-                x = 451 if len(items) == 1 else (428, 474)[j]
-                for dx, y0 in zip([-6, 6], v):
-                    d.dot(x + dx, y, 3.34, BLACK, not y0)
-            if len(items) == 2:
-                label(d, 451, y - 0.3, "or", 10.3, False, SOFT)
-        line(d, 335, 310, 500, 310)
-        for x, u, v in [(341, "Crack", 0), (415, "Background", 1)]:
-            d.dot(x, 321, 3.25, BLACK, v)
-            label(d, x + 9, 321, u, 10.4, False, SOFT, "left")
-        line(d, 2, 340, 502, 340)
+            y = 240 + 27 * k
+            if k == 2:
+                d.box(315, y - 11, 186, 22, "#EBF0F0")
+            label(d, 318, y, en, 10.85, k == 2, BLACK, "left")
+            line(d, l, y, r, y, "#BBC6C8", 0.65)
+            for idx, (x, co, s) in enumerate([(second, FIRE, sgn[0]), (first, SEA, sgn[1])]):
+                if not idx:
+                    d.box(x - 2.38, y - 2.38, 4.76, 4.76, co)
+                else:
+                    d.dot(x, y, 2.6, co)
+                arr(d, (x + 2.5 * s, y), (x + 18.5 * s, y), c=co, w=1.53, cap=6.55)
+        label(d, 318, 317, "Direction", 10.6, False, SOFT, "left")
+        label(d, l, 317, "Lower", 10.6, False, SOFT, "left")
+        label(d, r, 317, "Higher", 10.6, False, SOFT, "right")
+        line(d, 2, 336, 502, 336)
 
 
 def inference(d, data):
@@ -629,21 +680,17 @@ def inference(d, data):
         return a
 
     with d.group("Single_image_inference"):
-        heading(d, "c", 3, 356, "Single-image inference")
-        label(d, 52, 381, "Masonry 041", 10.9, True)
+        heading(d, "c", 3, 351, "Single-image inference")
+        label(d, 57, 373, "Masonry 041", 10.8, True)
         d.image(
             "Masonry_041",
             np.asarray(Image.fromarray(rgb).resize((1024, 768), Image.Resampling.LANCZOS)),
             4,
-            395,
-            96,
+            385,
+            106,
         )
-        h(d, 102, 116, 431)
-        label(d, 149, 381, "Fixed U-Net", 10.8, True)
-        stack(d, 117, 413, 65, True)
-        label(d, 149, 480, "Filtered input", 10.3, False, SOFT)
-        h(d, 184, 196, 431)
-        label(d, 246, 381, "Crack score", 10.9, True)
+        h(d, 115, 142, 424)
+        label(d, 201, 373, "Crack score", 10.85, True)
         c = (
             (
                 rgba(COLD).astype(float)
@@ -652,24 +699,9 @@ def inference(d, data):
             .round()
             .astype("uint8")
         )
-        d.image("output_score", c[selector], 198, 395, 96, False)
-    with d.group("Two_cutoffs_on_the_same_ranking"):
-        line(d, 300, 352, 300, 488)
-        heading(d, "d", 307, 356, "Two cutoffs, one score map")
-        for x, u, v, key in [
-            (306, "Source cutoff 0.15", src, "source_mask"),
-            (406, "1% survey FPR", perf, "comparison_mask"),
-        ]:
-            label(d, x + 48, 381, u, 10.75, True)
-            d.image(key, showmask(v), x, 395, 96, False)
-        for x, color, en in [(324, "#5AF5BC", "Crack hit"), (409, "#FF982F", "False alarm")]:
-            d.box(x, 476.5, 7, 7, color, SOFT, 0.35)
-            label(d, x + 12, 480, en, 10.45, False, BLACK, "left")
-
-
-def shading(d):
-    with d.group("Probability_scale"):
-        x = 222
+        d.image("output_score", c[selector], 148, 385, 106, False)
+        label(d, 57, 480, "One forward pass", 10.3, False, SOFT)
+        x = 177
         y = 477.5
         for j in range(64):
             v = (
@@ -681,15 +713,26 @@ def shading(d):
         d.box(x, y, 48, 5, None, SOFT, 0.38)
         d.text(x - 7, 480, "0", 10, "T", SOFT)
         d.text(x + 55, 480, "1", 10, "T", SOFT)
+    with d.group("Two_cutoffs_on_the_same_ranking"):
+        line(d, 267, 346, 267, 488)
+        heading(d, "d", 279, 351, "Two cutoffs for the same scores")
+        for x, u, v, key in [
+            (279, "Source cutoff 0.15", src, "source_mask"),
+            (394, "1% survey FPR", perf, "comparison_mask"),
+        ]:
+            label(d, x + 53, 373, u, 10.75, True)
+            d.image(key, showmask(v), x, 385, 106, False)
+        for x, color, en in [(302, "#5AF5BC", "Crack hit"), (409, "#FF982F", "False alarm")]:
+            d.box(x, 476.5, 7, 7, color, SOFT, 0.35)
+            label(d, x + 12, 480, en, 10.45, False, BLACK, "left")
 
 
 def draw():
     data = audit()
     title = "Paired training and single-image inference"
-    note = "(a) Training diagram. (b) Generated cores and scores only, case CFD 094, source CrackLS315 seed 0. (c,d) Masonry 041, source CrackTree260, seed 0. Native-pixel masks mark true and false positives at the fixed source cutoff and at 1% FPR over the survey. K. A. Storey and A. L. Snowball (2026), Annotated image dataset of masonry building cracks. https://doi.org/10.5281/zenodo.18458458. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Photograph shown at reduced scale. Outputs compared to the provider annotations."
+    note = "(a) Training diagram. (b) Generated cores and scores only, output gradients evaluated for a single pair at row 122 and column 135 (zero-based), case CFD 094, source CrackLS315 seed 0. (c,d) Masonry 041, source CrackTree260, seed 0. Native-pixel masks mark true and false positives at the fixed source cutoff and at 1% FPR over the survey. K. A. Storey and A. L. Snowball (2026), Annotated image dataset of masonry building cracks. https://doi.org/10.5281/zenodo.18458458. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Photograph shown at reduced scale. Outputs compared to the provider annotations."
     d = Sheet("Fig2", 504, 491, title, note)
     training(d)
     example(d, data)
     inference(d, data)
-    shading(d)
     d.finish()

@@ -57,6 +57,10 @@ def collect(folder):
         agreed = original_outside & (score_a > 0) & (score_b > 0)
         assert not np.any(records["influence"][j, :, 0] & agreed)
         assert agreed[131, 185] and maps["base"][131, 185] > 8
+        # The current example illustrates conflicting scores, conditional on the chosen pair.
+        assert original_outside[122, 135]
+        assert not records["influence"][j, :, 0, 122, 135].any()
+        assert score_a[122, 135] > 0 > score_b[122, 135]
         other = (score_a > 0) & (score_b > 0) & ~(a | b | labels)
         assert (original_outside.sum(), agreed.sum(), other.sum()) == (578, 156, 17)
         info = dict(slots=records["slots"], overlaps=counts, base=maps["base"], responses=maps["responses"][j],

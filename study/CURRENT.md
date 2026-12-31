@@ -1,6 +1,6 @@
 # Reproducing paired insertion and partial-label verification
 
-Start from the full source tree at [paired-insertion-v2.1.1](https://github.com/YuyangBaoo/CF-CrackSynth/tree/paired-insertion-v2.1.1) or a later version. The numerical results use that version. For the training and inference diagram, use [the updated figure instructions](plates/README.md) in this checkout. The [earlier study](README.md) and the [original code](../LEGACY.md) remain available. They use different methods and samples.
+The original [paired-insertion-v2.1.1 release](https://github.com/YuyangBaoo/CF-CrackSynth/tree/paired-insertion-v2.1.1) preserves the fitted states, protocols and primary numerical record. This checkout adds [matched control checks](control_checks/) and [updated figure sources](plates/README.md). The [earlier study](README.md) and the [original code](../LEGACY.md) use different methods and samples.
 
 ## A first check without any downloads
 
@@ -15,9 +15,10 @@ For the numerical checks we used CPython 3.12 with NumPy, SciPy, Pillow and Duck
 ```sh
 python -m pip install numpy scipy pillow duckdb
 python -B study/check_current.py --numerical
+python -B study/control_checks/verify_controls.py
 ```
 
-The [driver](check_current.py) lists each check. It invokes each script in a separate process and stops at the first failure. The numerical checks also reconstruct the registered field contrasts and run simulated examples with tied scores and partial observations. They read the included records, without provider photographs, network access or a GPU. Files with trained states are needed only for prediction or parameter checks.
+The [driver](check_current.py) lists each check. It invokes each script in a separate process and stops at the first failure. The numerical checks also reconstruct the registered field contrasts and run simulated examples with tied scores and partial observations. They read the included records, without provider photographs, network access or a GPU. Files with trained states are needed only for prediction or parameter checks. The [control checks](control_checks/) read the frozen records in this checkout and test the scan over the false-positive rate interval. The separate two-archive option in that guide also regenerates the survey draws and continuous comparisons.
 
 ## Find a number
 
