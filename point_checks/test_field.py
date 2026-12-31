@@ -15,7 +15,7 @@ from .history import color_key
 from .proposal import cell_ids
 
 
-def example(root, folder, device, detector=None):
+def example(root, folder, device, detector=None, fixed=False):
     rng = np.random.default_rng(722)
     reports = []
     for index, shape in enumerate(((277, 358), (120, 771))):
@@ -35,8 +35,8 @@ def example(root, folder, device, detector=None):
                 np.array(im.resize((256, 256), Image.Resampling.BILINEAR)),
                 z,
             )
-        directory = root / str(index)
-        loc = field.request(directory, *args, 32, 0)
+        directory = root / ("fixed" if fixed else "independent") / str(index)
+        loc = field.request(directory, *args, 32, 0, fixed)
         table = directory / "checks.csv"
         with table.open() as stream:
             records = list(csv.DictReader(stream))
@@ -71,7 +71,10 @@ def example(root, folder, device, detector=None):
         readout = np.array(Image.open(target.parent / "marked.png")) > 0
         inspect = np.array(Image.open(target.parent / "inspected.png")) > 0
         assert inspect.sum() == result["checks"] == len(loc.pixel)
-        np.testing.assert_array_equal(np.flatnonzero(inspect), loc.pixel)
+        np.testing.assert_array_equal(np.flatnonzero(inspect), np.sort(loc.pixel))
+        assert ("miss_diag" in result) == (not fixed)
+        if fixed:
+            assert len(records) == 32
         np.testing.assert_array_equal(readout[inspect], line[inspect])
         np.testing.assert_array_equal(readout[~inspect], output[~inspect])
         assert result["marked_unchecked"] == output[~inspect].sum()
@@ -79,6 +82,11 @@ def example(root, folder, device, detector=None):
     lot = field.lot(reports)
     assert np.isclose(
         lot["miss"]["estimated_pixels"], sum(read(p)["miss_estimate"] for p in reports)
+    )
+    assert ("estimated_squared_error" in lot["miss"]) == (not fixed)
+    assert np.isclose(
+        lot["estimated_fewer_background_pixels"],
+        lot["gain"]["estimated_pixels"] - lot["changed_marked"],
     )
     assert lot["sites"] == 277 * 358 + 120 * 771
     try:
@@ -103,3 +111,4 @@ if __name__ == "__main__":
     setup(0)
     with TemporaryDirectory() as tmp:
         example(Path(tmp), args.fitted, args.device, args.detector)
+        example(Path(tmp), args.fitted, args.device, args.detector, True)

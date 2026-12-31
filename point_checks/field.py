@@ -14,7 +14,7 @@ import numpy as np
 import torch
 from PIL import Image
 
-from . import detectors, fit, prediction
+from . import detectors, fit, fixed_count, prediction
 from .audit import quantize
 from .design import Plan
 from .files import file_sha, read, save, verify
@@ -42,8 +42,18 @@ def draw(uid, shape, z, expected, draw_id):
     return choose(shape, q, plan.key("survey", uid))
 
 
-def request(path, uid, shape, rgb, z, expected, draw_id):
-    loc = draw(uid, shape, z, expected, draw_id)
+def design(uid, shape, z, expected, draw_id, fixed):
+    if not fixed:
+        return None, draw(uid, shape, z, expected, draw_id)
+    if draw_id < 0 or expected < 2:
+        raise ValueError("Use a nonnegative draw number and at least two checks")
+    return fixed_count.plan(
+        shape, z, expected, f"interlace-v1|survey|{uid}|count-{expected}-{draw_id}"
+    )
+
+
+def request(path, uid, shape, rgb, z, expected, draw_id, fixed=False):
+    _, loc = design(uid, shape, z, expected, draw_id, fixed)
     path.mkdir(parents=True, exist_ok=False)
     np.savez(path / "inputs.npz", rgb=rgb, z=z)
     save(
@@ -53,6 +63,7 @@ def request(path, uid, shape, rgb, z, expected, draw_id):
             height=int(shape[0]),
             width=int(shape[1]),
             expected=expected,
+            fixed=fixed,
             draw=draw_id,
             inputs=file_sha(path / "inputs.npz"),
         ),
@@ -97,7 +108,8 @@ def apply(path, csv_path, model, seed, device):
     with np.load(path / "inputs.npz", allow_pickle=False) as cache:
         rgb, z = cache["rgb"], cache["z"]
     shape = meta["height"], meta["width"]
-    loc = draw(uid, shape, z, meta["expected"], meta["draw"])
+    fixed = meta.get("fixed", False)
+    group, loc = design(uid, shape, z, meta["expected"], meta["draw"], fixed)
     y = replies(csv_path, uid, loc)
     matched = set()
     for line in Path(__file__).with_name("weights.sha256").read_text().splitlines():
@@ -110,8 +122,13 @@ def apply(path, csv_path, model, seed, device):
     net = fit.restore(model, "learned", seed, device)
     f = prediction.prepare_features(rgb[None], z[None], device)
     base = quantize(z.astype("float32").mean(axis=0))
-    maps, [report] = prediction.survey(net, f, base[None], [loc], [y], fractions={})
-    codes = maps["shared"][0]
+    if fixed:
+        codes = fixed_count.predict(net, f, [loc], [y], [group])["stratum"][0]
+        numbers = fixed_count.audit(areas(shape), base, codes, loc, y)
+    else:
+        maps, [report] = prediction.survey(net, f, base[None], [loc], [y], fractions={})
+        codes = maps["shared"][0]
+        numbers = report["shared"]
     out = path / f"map-{seed}"
     out.mkdir(exist_ok=False)
     native = cell_ids(shape)
@@ -123,6 +140,7 @@ def apply(path, csv_path, model, seed, device):
     Image.fromarray(delivered).save(out / "marked.png")
     Image.fromarray(marked.astype(np.uint8) * 255).save(out / "inspected.png")
     np.savez_compressed(out / "grids.npz", detector=base, corrected=codes)
+    change = int(np.sum(mask & ~marked)) - int(np.sum((base.ravel()[native] >= 0) & ~marked))
     save(
         out / "audit.json",
         dict(
@@ -130,15 +148,19 @@ def apply(path, csv_path, model, seed, device):
             expected=meta["expected"],
             seed=seed,
             draw=meta["draw"],
-            sites=report["sites"],
-            checks=report["checks"],
-            hits=report["hits"],
+            design="fixed" if fixed else "independent",
+            sites=int(np.prod(shape)),
+            checks=len(y),
+            hits=int(y.sum()),
+            changed_marked=change,
+            saved_background_estimate=numbers["gain_estimate"] - change,
             marked_unchecked=int(np.sum(mask & ~marked)),
             reply_file=file_sha(csv_path),
             **{
-                part + "_" + name: report["shared"][part + "_" + name]
+                part + "_" + name: numbers[part + "_" + name]
                 for name in ("estimate", "diag", "interaction")
                 for part in PARTS
+                if (part + "_" + name) in numbers
             },
         ),
     )
@@ -155,18 +177,20 @@ def lot(reports):
         k: sum(r[k] for r in rows) for k in ("sites", "checks", "hits", "marked_unchecked")
     }
     totals["photos"] = len(rows)
+    totals["changed_marked"] = sum(r["changed_marked"] for r in rows)
+    totals["estimated_fewer_background_pixels"] = sum(
+        r["saved_background_estimate"] for r in rows
+    )
     totals["unchecked"] = totals["sites"] - totals["checks"]
     for key in PARTS:
         est = sum(r[key + "_estimate"] for r in rows)
-        diag = sum(r[key + "_diag"] for r in rows)
-        pair = sum(r[key + "_interaction"] for r in rows)
-        totals[key] = dict(
-            estimated_pixels=est,
-            per_10000=10000 * est / totals["sites"],
-            estimated_squared_error=diag + pair,
-            diagonal=diag,
-            interaction=pair,
-        )
+        totals[key] = dict(estimated_pixels=est, per_10000=10000 * est / totals["sites"])
+        if all(key + "_diag" in r for r in rows):
+            diag = sum(r[key + "_diag"] for r in rows)
+            pair = sum(r[key + "_interaction"] for r in rows)
+            totals[key].update(
+                estimated_squared_error=diag + pair, diagonal=diag, interaction=pair
+            )
     return totals
 
 
@@ -177,7 +201,11 @@ def main():
     a.add_argument("photo", type=Path)
     a.add_argument("checkpoint", type=Path)
     a.add_argument("directory", type=Path)
-    a.add_argument("--expected", type=int, default=128)
+    size = a.add_mutually_exclusive_group()
+    size.add_argument("--expected", type=int, default=128)
+    size.add_argument(
+        "--exact", type=int, help="Draw exactly this many and omit the query's stratum"
+    )
     a.add_argument("--draw", type=int, default=0)
     b = commands.add_parser("map", help="Produce the map and numerical audit")
     b.add_argument("directory", type=Path)
@@ -192,7 +220,13 @@ def main():
     fit.setup(0)
     if p.mode == "request":
         item = from_photo(p.photo, p.checkpoint, p.device)
-        loc = request(p.directory, *item, p.expected, p.draw)
+        loc = request(
+            p.directory,
+            *item,
+            p.expected if p.exact is None else p.exact,
+            p.draw,
+            p.exact is not None,
+        )
         print("Requested", len(loc.pixel), "pixels in", p.directory / "checks.csv")
     elif p.mode == "map":
         audit = apply(p.directory, p.csv, p.fitted, p.seed, p.device)
