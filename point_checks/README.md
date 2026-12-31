@@ -1,5 +1,7 @@
 # Point checks for cross-domain crack maps
 
+See the [new shared-mask routing experiment](ROUTING.md) for a follow-up using a separate group of archives.
+
 Given a photograph and a fixed detector, the objective is to correct a crack map with spot checks and to estimate how much crack area the corrected map still misses. A single learned comparison assigns six weights to each query–check pair. Each reply contributes to a positive or a negative sum. Withdrawing that contribution lets the same model evaluate a checked location without using its own reply. A second withdrawal measures dependence between two checks.
 
 [External evaluation protocol](PROTOCOL.md) · [Provider files](inputs.csv) · [Training images](sources.csv) · [Weight hashes](weights.sha256) · [Earlier automatic study](../study/CURRENT.md)
