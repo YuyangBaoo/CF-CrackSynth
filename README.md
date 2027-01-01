@@ -14,6 +14,12 @@ To check the primary estimates and follow-up comparisons, save NumericalEvidence
 python -B -m point_checks.replay NumericalEvidence.zip --verify-all
 ```
 
+### Same checks with a source-tuned SAM 2 decoder
+
+The [paired replay](paired_replay/) compares the same tuned decoder with and without a learned eight-mask update. On the first point draw, recall at 1% pixel false-positive rate rose from 77.67% to 79.39%. At zero logit the update missed fewer crack pixels and marked less background on average. It also produced more small, wholly false regions. The replay includes operating cutoffs, review lists and estimates of missed area. It reuses the existing surveys and adds no independent test.
+
+[Download the numerical replay](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/point-checks-v1.1.0) and extract it in a separate folder. From that folder run `python -B verify.py` with Python 3.12 and NumPy 2.x.
+
 ## Earlier study of synthetic insertions
 
 **When does pairing synthetic cracks help, and can we tell whether to adopt the update before labeling a complete survey?**
