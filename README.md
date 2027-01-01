@@ -1,5 +1,13 @@
 # CF-CrackSynth
 
+## Can the same checks improve the map and measure the remaining misses?
+
+The [latest study](region_review/) follows the changes in unchecked crack pixels, marked background and wholly false regions. On 3,930 newly evaluated photographs, recall at 1% pixel FPR increased from 85.47% with the source-tuned SAM 2 decoder to 86.50% with the update. At the operating points, recall rose from 74.21% to 74.89%, background FPR fell from 0.3823% to 0.3674% and wholly false regions fell from 2.017 to 0.878 per photograph. The decoder with the same region selection gave 1.252. The responses are simulated from public annotations.
+
+[Download both CPU replays](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/point-checks-v1.2.0) · [Earlier incomplete four-outcome test](common_mask/) · [New prospective rule](region_review/FOLLOWUP.md) · [Results and ablations](region_review/REPORTING.md)
+
+## Earlier point-check studies
+
 **How much cracking remains undetected after an inspector has corrected the map?**
 
 The [point-check study](point_checks/) uses each reply to correct other locations, then removes its contribution when assessing that reply. With exactly one check per group, a query can use every other group. The implementation shares eight prompt masks across 128 groups and restores the missing point inputs.

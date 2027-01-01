@@ -37,6 +37,14 @@ def summarize(x):
     return [float(x[0]),*np.percentile(x[1:],[1.25,98.75,2.5,97.5]).tolist()]
 
 
+def paired_summary(key,x):
+    if np.isfinite(x).all():return summarize(x)
+    # Precision is undefined on an empty predicted mask. The four decision
+    # endpoints must remain finite in every replicate. Never discard a draw.
+    assert key=="precision" and np.isfinite(x[0]) and not np.isinf(x).any()
+    return [float(x[0]),None,None,None,None]
+
+
 def means(stuff):
     return {key:np.mean([v[key]for v in stuff],0) for key in stuff[0]}
 
@@ -77,13 +85,16 @@ def report(r):
           for i,name in enumerate(NAMES)}
     diff={}
     for i,name in enumerate(NAMES[:-1]):
-        part={key:summarize(x[:,-1]-x[:,i])for key,x in r.items() if not key.startswith("pair")}
+        part={key:paired_summary(key,x[:,-1]-x[:,i])for key,x in r.items() if not key.startswith("pair")}
         prefix=f"pair{i}_"
         for key,x in r.items():
             if key.startswith(prefix):
                 part[key[len(prefix):]]=[*x[0].tolist(),*summarize(x[:,1]-x[:,0])]
         diff[name]=part
     result=dict(values=vals,changes=diff)
+    undef={name:int(np.isnan(r["precision"][:,i]-r["precision"][:,-1]).sum())
+           for i,name in enumerate(NAMES[:-1])}
+    if any(undef.values()):result["precision_undefined_replicates"]=undef
     if len(r["r1"])>1:
         result["criterion"]={k:{a:bool(diff[k][a][1]>0 if a in ("r1","recall")else diff[k][a][2]<0)
                                   for a in TARGETS}for k in NAMES[:2]}

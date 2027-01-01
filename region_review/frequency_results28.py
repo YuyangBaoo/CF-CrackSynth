@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,json,hashlib
 import numpy as np
-from results28 import TEST,point,interpolate,lots,means,resampling,summarize,TARGETS,ratio
+from results28 import TEST,point,interpolate,lots,means,resampling,summarize,TARGETS,ratio,paired_summary
 
 
 def read(path):
@@ -62,7 +62,8 @@ def report(rows):
     x,y=map(means,rows)
     return dict(fraction={k:float(v[0])for k,v in x.items()},
                 assigned={k:float(v[0])for k,v in y.items()},
-                changes={k:summarize(v-x[k])for k,v in y.items()})
+                precision_undefined_replicates=int(np.isnan(y["precision"]-x["precision"]).sum()),
+                changes={k:paired_summary(k,v-x[k])for k,v in y.items()})
 
 
 if __name__=="__main__":
