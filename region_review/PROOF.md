@@ -1,0 +1,13 @@
+# Sharp additional false-region count
+
+**Proof correction.** The [dated plan](https://github.com/YuyangBaoo/CF-CrackSynth/blob/c75e2bb50ca971d43fa0b3594537191dccc1fba0/region_review/FOLLOWUP.md) has the correct formula but its equality example omits mergers. If one retained region joins two complete components of the direct mask, making the entire retained region background makes both original components false. That assignment gives a difference of −1 even though the maximum is zero. Here is the complete construction. It does not change a rule, calculation, endpoint or decision.
+
+Use the common graph of valid cells. Every such cell has at least one unchecked native pixel. At a given level retain a selection of whole connected components. Call a retained component unprotected when it does not contain an entire connected component of the direct mask C. Let E count the unprotected retained components. A component is false if all unchecked pixels it covers are background.
+
+**Upper bound.** Any false retained region that contains an entire component of C forces at least one false component of C. Choose one such component for each of these false retained regions. The choices are distinct since the retained regions are disjoint. Subtracting the false count in C therefore leaves at most E.
+
+**Attainment.** Assign background to all unchecked native pixels in the union U of the unprotected retained components, and assign crack to every other unchecked pixel. No component of C lies in U. If one did, connectivity would force it to lie in a single unprotected component, a contradiction. Every component of C therefore has a crack pixel. Each protected retained component has a crack pixel too, even if it contains several components of C. Exactly E retained components are false and none of the original components is false. This reference attains the bound.
+
+One can make the same witness sparse by assigning a crack pixel outside U in each component of C and background everywhere else. Each protected proposal then contains at least one such crack. The maximum is over arbitrary binary references on unchecked pixels. It need not describe a typical annotation.
+
+**Verification.** In this directory run `python -B witness28.py` with NumPy and SciPy. For every pair of six-cell masks and every selection of proposal components the script compares the count to the maximum over all 64 references. The corrected construction attains the maximum in all 9,280 selections. The original example misses the maximum in 75. The code also checks 4,096 random domains with missing cells. The original exhaustive score test in [check_rule.py](check_rule.py) already checked the formula against all assignments independently of either construction.

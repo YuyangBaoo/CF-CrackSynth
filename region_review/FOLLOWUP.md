@@ -1,3 +1,5 @@
+> **Proof correction after scoring.** See [PROOF.md](PROOF.md) for the equality construction when regions merge. The original record below is preserved. The decision rule and all computations remain unchanged.
+
 # Prospective decision on reviewing proposed crack regions
 
 ## Motivation and status
