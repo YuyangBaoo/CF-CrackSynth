@@ -20,6 +20,8 @@ The original [plan](FOLLOWUP.md) identifies the two required controls and both p
 
 All eight prespecified intervals favored R on the photographic mean. [Read the paired intervals and qualifications](REPORTING.md), including the uniform-charge control that produced fewer false components, what happens at a fixed cutoff or list length, the accuracy of the paired audit, the separate 150-image laser stress test and a reporting correction for undefined secondary precision.
 
+A [post hoc operating-point comparison](THRESHOLDS.md) gives the decoder access to the dense labels, four recorded rules and a free allocation of the same false-pixel budget among lots. It includes a second calculation that verifies every optimized bound.
+
 ## CPU replay from the released numbers
 
 Download [RegionReviewReplay.zip](https://github.com/YuyangBaoo/CF-CrackSynth/releases/download/point-checks-v1.2.0/RegionReviewReplay.zip). Check [its SHA-256](RegionReviewReplay.sha256) and extract in a private directory. From RegionReviewReplay, using Python 3.12 and NumPy 2.x, run
