@@ -2,9 +2,13 @@
 
 ## Can the same checks improve the map and measure the remaining misses?
 
-The [latest study](region_review/) follows the changes in unchecked crack pixels, marked background and wholly false regions. On 3,930 newly evaluated photographs, recall at 1% pixel FPR increased from 85.47% with the source-tuned SAM 2 decoder to 86.50% with the update. At the operating points, recall rose from 74.21% to 74.89%, background FPR fell from 0.3823% to 0.3674% and wholly false regions fell from 2.017 to 0.878 per photograph. The decoder with the same region selection gave 1.252. The responses are simulated from public annotations.
+The [point-check method](region_review/) uses the same observations to correct a crack map and estimate the crack area it still misses. We simulated an average of 128 checks per photograph using published annotations for 3,930 photographs from two archives.
 
-[Download both CPU replays](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/point-checks-v1.2.0) · [Earlier incomplete four-outcome test](common_mask/) · [New prospective rule](region_review/FOLLOWUP.md) · [Results and ablations](region_review/REPORTING.md)
+- **Detection.** At a 1% pixel false-positive rate, recall rose from 85.47% with a fine-tuned SAM 2 decoder to 86.50% with the update. Applying the same region selection to both methods gave a gain of 0.993 percentage points.
+- **False alarms.** At the default cutoff, the false-positive rate rose from 0.3823% to 0.3868%. With cutoffs set on other photographs in each lot, the update reached 74.89% recall at a 0.3674% false-positive rate. With the same region selection, wholly false regions fell from 1.252 to 0.878 per photograph.
+- **Missed area.** On the first draw, withholding each confirmed crack point in turn reduced the mean absolute error from 22.38 to 6.27 missed crack pixels per 10,000 pixels (72%) compared with checking the map directly at those points.
+
+[Download both CPU replays](https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/point-checks-v1.2.0) · [Results and ablations](region_review/REPORTING.md) · [Test plan](region_review/FOLLOWUP.md) · [Earlier shared-mask test](common_mask/)
 
 ## Earlier point-check studies
 
@@ -34,7 +38,7 @@ The [paired replay](paired_replay/) compares the same tuned decoder with and wit
 
 A synthetic insertion identifies its own crack pixels. The same wall or road may already contain a crack. The study asks which labels two insertions determine, tests what the training loss adds, and compares two fixed detectors at the same pixel false-positive rate with partial reference labels.
 
-[Study guide](study/CURRENT.md) · [Six figures](study/plates/) · [Split index](study/records/catalog/CPENG9187-INDEX.csv) · [Downloads and hashes](study/archives.csv) · [Earlier demonstration](LEGACY.md)
+[Study guide](study/CURRENT.md) · [Six figures from the earlier study](study/plates/) · [Split index](study/records/catalog/CPENG9187-INDEX.csv) · [Downloads and hashes](study/archives.csv) · [Earlier demonstration](LEGACY.md)
 
 ## Check the reported decisions
 

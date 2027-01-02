@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "CF-CrackSynth: Controlled evaluation of pixel pairing in cross-domain crack segmentation"
-message: "Cite this software and identify the version used. The study directory contains the controlled evaluation."
+title: "CF-CrackSynth: Correcting and auditing crack maps with point checks"
+message: "For the point-check study, cite this software release. For an earlier analysis, cite the release used to reproduce it."
 type: software
 authors:
   - family-names: Bao
     given-names: Yuyang
-version: study-v1.0.0
-date-released: "2026-12-30"
-url: "https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/study-v1.0.0"
+version: point-checks-v1.2.0
+date-released: "2027-01-01"
+url: "https://github.com/YuyangBaoo/CF-CrackSynth/releases/tag/point-checks-v1.2.0"
 repository-code: "https://github.com/YuyangBaoo/CF-CrackSynth"
 license: MIT
